@@ -26,6 +26,7 @@ out="$HOME/storage/eai-track1/$(basename "$PWD")/results"
 mkdir -p "$MPLCONFIGDIR"
 hostname
 case "$stage" in
+    repair-dagger1|repair-ik) entry=cluster.sort_repair ;;
     sim|real|mixed) entry=cluster.train_suite ;;
     *) entry=cluster.final_stage ;;
 esac

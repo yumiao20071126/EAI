@@ -489,6 +489,10 @@ class SO101Env(gym.Env):
         # Place the *measured* console reset pose before the first observation
         # and latency buffer, not by teleporting the arm after reset.
         initial = (options or {}).get("start_state", {})
+        # Only the virtual console can request jaw saturation. Keep the sampled
+        # calibration error and report the actual reading at the mechanical stop.
+        allow_jaw_stop = (options or {}).get("allow_jaw_stop", False)
+        self.reset_jaw_stop_deg = {}
         for attempt in range(100):
             pr, pg, yaw_r, yaw_g, q_noise = self._sample_init(rng_init)
             hr, hg = self.cube_half["red"], self.cube_half["green"]
@@ -506,6 +510,12 @@ class SO101Env(gym.Env):
                     raise ValueError("Expected a finite six-joint start_state per arm")
                 sl = slice(0, 6) if side == "left" else slice(6, 12)
                 q0[sl] = np.asarray(measured) - self.joint_offset[sl]
+                jaw = sl.stop - 1
+                if allow_jaw_stop and self.jlo[jaw] <= measured[5] <= self.jhi[jaw]:
+                    stopped = np.clip(q0[jaw], self.jlo[jaw], self.jhi[jaw])
+                    if stopped != q0[jaw]:
+                        self.reset_jaw_stop_deg[side] = float(np.rad2deg(stopped - q0[jaw]))
+                        q0[jaw] = stopped
             if np.any(q0 < self.jlo) or np.any(q0 > self.jhi):
                 raise ValueError("Specified start pose outside the URDF limits")
             for k, s in enumerate(("left", "right")):
@@ -602,7 +612,7 @@ class SO101Env(gym.Env):
     def _info(self, success):
         return {"success": bool(success), "priv": self.priv_state(), "task": self.task, "seed": self._seed,
                 "step": self._step, "arm_contact": self.arm_contact, "arm_contact_ever": self.arm_contact_ever,
-                "reset_resamples": self.reset_resamples}
+                "reset_resamples": self.reset_resamples, "reset_jaw_stop_deg": self.reset_jaw_stop_deg.copy()}
 
     # ------------------------------------------------------------------ success
     def _cube_released(self, c, con):

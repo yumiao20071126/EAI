@@ -37,7 +37,7 @@ def run(task, spec, adapter, seed, condition, budget, capture=None):
             scales = {s + "_arm": np.ones(6) for s in sides}
             adapter.reset(task)
         home = {side: profile.arms[side].to_ik(spec.homes[side + "_arm"]) for side in sides}
-        obs, _ = env.reset(seed=seed, options={"start_state": home})
+        obs, initial = env.reset(seed=seed, options={"start_state": home, "allow_jaw_stop": True})
         clearance = ArmClearance(env.model) if task == "sort" else None
         min_dist = clearance(env.data.qpos)[0] if clearance else None
         last = None
@@ -84,6 +84,7 @@ def run(task, spec, adapter, seed, condition, budget, capture=None):
                     seconds=round((frame + 1) / RATE, 2), success=bool(success),
                     min_hull_mm=None if min_dist is None else round(min_dist * 1000, 1),
                     arm_contact=env.arm_contact_ever, reset_resamples=env.reset_resamples,
+                    reset_jaw_stop_deg=initial["reset_jaw_stop_deg"],
                     policy_ms_p95=round(float(np.percentile(milliseconds, 95)), 2),
                     policy_ms_max=round(max(milliseconds), 2), attempts=control.diag["attempts"],
                     board=control.diag.get("board"), last_event=control.events[-1:] or None)
