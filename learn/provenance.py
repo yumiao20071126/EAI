@@ -29,6 +29,8 @@ def code_id():
         if not f.name.startswith(".") and f.suffix in (".stl", ".npz"):
             h.update(str(f.relative_to(ROOT)).encode())
             h.update(digest(f).encode())
+    for f in sorted((ROOT / "track1_reference_scripts/calibration/robot_joints").glob("eai-robot-bi-follower_*.json")):
+        h.update(f.read_bytes())
     for f in (os.environ.get("TRACK1_IK_CONFIG") or ROOT / "sim2real/calibration.json",
               os.environ.get("SO101_URDF") or ROOT / "track1_reference_scripts/assets/SO101/so101.urdf"):
         h.update(Path(f).read_bytes())
@@ -53,6 +55,7 @@ def guard(directory, description):
 
 def collection_key(cfg):
     return dict(config=asdict(cfg), code=code_id(),
+                reset_bank_sha256=digest(cfg.reset_bank) if cfg.reset_bank else None,
                 student_sha256=digest(cfg.student_ckpt) if cfg.student_ckpt else None)
 
 

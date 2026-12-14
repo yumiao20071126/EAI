@@ -73,7 +73,15 @@ def main():
     setup_env_vars(1, pick_egl_device=False)
     # Training and offline scoring use CUDA in isolated processes. During
     # closed-loop evaluation EGL owns the GPU and the small policy runs on CPU.
-    suite = Suite(args.task, args.work, args.output, os.environ.get("TRACK1_RUN_ID", PROTOCOL))
+    run_id = os.environ.get("TRACK1_RUN_ID", PROTOCOL)
+    bank = None
+    if os.environ.get("TRACK1_CALIBRATED") == "1":
+        if run_id == PROTOCOL:
+            raise ValueError("Use a separate run ID for the calibrated comparison")
+        bank = args.work / run_id / args.task / "profiles" / f"{args.task}.json"
+        if not bank.is_file():
+            raise FileNotFoundError(bank)
+    suite = Suite(args.task, args.work, args.output, run_id, reset_bank=bank)
     stage = args.stage
     if stage in ("ik", "hybrid"):
         from cluster.console_benchmark import benchmark

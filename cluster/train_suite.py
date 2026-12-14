@@ -112,7 +112,7 @@ def offline(task, checkpoint, heldout, *, device="cuda:0"):
 
 
 class Suite:
-    def __init__(self, task, work, output, run_id=PROTOCOL):
+    def __init__(self, task, work, output, run_id=PROTOCOL, *, reset_bank=None):
         if not run_id or not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_.-]*", run_id):
             raise ValueError("Expected a single run directory name")
         if task not in TASKS:
@@ -122,16 +122,23 @@ class Suite:
         self.output = output / run_id / task
         self.output.mkdir(parents=True, exist_ok=True)
         self.real = self.work / "real"
+        self.reset_bank = reset_bank
         self.seed = 32000 + TASKS.index(task) * 4000
 
-    def demos(self, name, dynamics=False, student=None, iteration=0):
+    def demos(self, name, dynamics=False, student=None, iteration=0, *, sample_count=None):
         dest = self.work / "sim" / name
         count = 400 if self.task == "sort" else 300
+        calibrated = dynamics and self.reset_bank is not None
+        total = sample_count if sample_count is not None else (150 if iteration else count)
+        if total < 1:
+            raise ValueError("Expected at least one episode")
         config = CollectConfig(task=self.task, out_dir=str(dest),
-                  seed_start=self.seed + 600 * iteration, num_episodes=count if not iteration else 150,
+                  seed_start=self.seed + 600 * iteration, num_episodes=total,
                   actor="mixture" if student else "dart", student_ckpt=str(student) if student else None,
                   beta=.35 if iteration == 1 else 0., student_n_exec=2, perturb="mix",
-                  backend="cluster.dynamics" if dynamics else "so101sim", store_aux=False,
+                  backend="cluster.calibrated" if calibrated else "cluster.dynamics" if dynamics else "so101sim",
+                  reset_bank=str(self.reset_bank) if calibrated else None,
+                  expert_variant="handover" if calibrated and self.task == "sort" else "v1", store_aux=False,
                   noise_std=.02, num_workers=WORKERS, image_size=SIZE, render_full_res=True)
         guard(dest, collection_key(config))
         result = collect(config)
@@ -141,6 +148,9 @@ class Suite:
             result = collect(config)
         if result["errors"] or result["episodes"] != config.num_episodes:
             raise RuntimeError(f"Incomplete data collection at {dest}")
+        if calibrated:
+            from cluster.quality import audit
+            result["quality"] = audit(config)
         write_json(self.output / f"{name}_collection.json", result)
         return dest
 

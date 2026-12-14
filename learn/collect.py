@@ -17,6 +17,7 @@ Example:
 from __future__ import annotations
 
 import dataclasses
+import json
 import multiprocessing as mp
 import os
 import sys
@@ -61,6 +62,7 @@ class CollectConfig:
     cameras: Optional[Tuple[str, ...]] = None   # None -> task default (lift/stack: front+right_wrist; sort: all)
     max_steps: Optional[int] = None
     backend: str = "so101sim"             # or "mock"
+    reset_bank: Optional[str] = None      # explicit opt-in for cluster.calibrated
     # storage
     img_format: Literal["jpg", "raw"] = "jpg"
     jpeg_quality: int = 90
@@ -76,21 +78,22 @@ _W: Dict = {}
 
 
 def _init_worker(backend: str, task: str, image_size, cameras, max_steps, worker: bool = True,
-                 expert_variant: str = "v1"):
+                 expert_variant: str = "v1", reset_bank=None):
     if worker:
         setup_env_vars(1)
     _W.clear()
     _W.update(backend=backend, task=task, image_size=tuple(image_size) if image_size else None,
               cameras=tuple(cameras), max_steps=max_steps, envs={}, students={}, expert=None,
-              expert_variant=expert_variant)
+              expert_variant=expert_variant, reset_bank=reset_bank)
 
 
 def _get_env(perturb_name: str):
     envs = _W["envs"]
     if perturb_name not in envs:
         sim = get_sim(_W["backend"])
+        options = {"reset_bank": _W["reset_bank"]} if _W["reset_bank"] else {}
         envs[perturb_name] = make_env_retry(sim, task=_W["task"], image_size=_W["image_size"], cameras=_W["cameras"],
-                                            perturb=make_perturb(sim, perturb_name), max_steps=_W["max_steps"])
+                                            perturb=make_perturb(sim, perturb_name), max_steps=_W["max_steps"], **options)
     return envs[perturb_name]
 
 
@@ -201,6 +204,9 @@ def run_episode(job: Dict) -> Dict:
         "actor": np.str_(actor), "beta": np.float32(job.get("beta", 1.0)), "noise_std": np.float32(sigma),
         "cameras": np.array(list(cams)),
     }
+    if hasattr(env, "episode_metadata"):
+        # Audit information only. ChunkDataset does not put this into model inputs.
+        out["domain_json"] = np.str_(json.dumps(env.episode_metadata(), allow_nan=False))
     if job["store_aux"] and aux_keys is not None:
         out["aux"] = np.stack(auxs).astype(np.float32)
         out["aux_keys"] = np.array(aux_keys)
@@ -267,6 +273,8 @@ def summarize_dir(out: Path) -> Dict:
 
 
 def collect(cfg: CollectConfig) -> Dict:
+    if (cfg.backend == "cluster.calibrated") != bool(cfg.reset_bank):
+        raise ValueError("cluster.calibrated requires a task-specific reset bank")
     out = Path(cfg.out_dir)
     out.mkdir(parents=True, exist_ok=True)
     if cfg.actor in ("student", "mixture") and not cfg.student_ckpt:
@@ -276,14 +284,14 @@ def collect(cfg: CollectConfig) -> Dict:
     t0 = time.time()
     results, errors = [], []
     initargs = (cfg.backend, cfg.task, None if cfg.render_full_res else cfg.image_size, cams, cfg.max_steps, True,
-                cfg.expert_variant)
+                cfg.expert_variant, cfg.reset_bank)
     if cfg.verbose:
         print(f"[collect] {cfg.task} actor={cfg.actor} expert={cfg.expert_variant} perturb={cfg.perturb} episodes={len(jobs)} "
               f"(skipped {cfg.num_episodes - len(jobs)} existing) workers={cfg.num_workers} -> {out}", flush=True)
     if jobs:
         nw = max(1, min(cfg.num_workers, len(jobs), 8))
         if nw == 1:
-            _init_worker(*initargs[:5], worker=False, expert_variant=cfg.expert_variant)
+            _init_worker(*initargs[:5], worker=False, expert_variant=cfg.expert_variant, reset_bank=cfg.reset_bank)
             it = map(_safe_run, jobs)
             pool = None
         else:

@@ -4,6 +4,8 @@ import os
 import subprocess
 from unittest.mock import patch
 
+import pytest
+
 from cluster.final_stage import recipe
 from cluster.train_suite import Suite
 
@@ -34,7 +36,8 @@ def test_transfer_runs_share_the_verified_parent_but_not_their_data(tmp_path):
     assert init["init"] == suite.work / "models/dagger1/ckpt_last.pt"
 
 
-def test_final_graph_waits_for_gpu_check_and_rejects_duplicates(tmp_path):
+@pytest.mark.parametrize("variant", ["baseline", "calibrated"])
+def test_final_graph_waits_for_gpu_check_and_rejects_duplicates(tmp_path, variant):
     script = Path(__file__).resolve().parents[1] / "cluster/submit_final.sh"
     for relative in ("robot_console/scripts/robot_console.py", "logs/eai-gl-check-42.log",
                      f"storage/eai-track1/{tmp_path.name}/dataset.zip"):
@@ -45,8 +48,9 @@ def test_final_graph_waits_for_gpu_check_and_rejects_duplicates(tmp_path):
     fake.write_text('#!/bin/bash\necho "$@" >> submissions\nwc -l < submissions | tr -d " "\n')
     fake.chmod(0o700)
     def run():
-        return subprocess.run(["bash", str(script), "42"], cwd=tmp_path,
-                              env=dict(os.environ, PATH=f"{tmp_path}:/bin:/usr/bin", HOME=str(tmp_path)),
+        return subprocess.run(["bash", str(script), "42", variant], cwd=tmp_path,
+                              env=dict(os.environ, PATH=f"{tmp_path}:/bin:/usr/bin", HOME=str(tmp_path),
+                                       TRACK1_RUN_ID=""),
                               capture_output=True, text=True)
     assert run().returncode != 0 and not (tmp_path / "submissions").exists()
     (tmp_path / "logs/eai-gl-check-42.log").write_text("EAI_RENDER_PROBE_OK\n")
@@ -55,13 +59,18 @@ def test_final_graph_waits_for_gpu_check_and_rejects_duplicates(tmp_path):
     entries = [line.split("\t") for line in (tmp_path / "submitted.tsv").read_text().splitlines()]
     jobs = {name: jid for name, jid, parents in entries}
     calls = (tmp_path / "submissions").read_text().splitlines()
-    assert len(entries) == len(calls) == 17
+    assert len(entries) == len(calls) == (11 if variant == "calibrated" else 17)
     for name, jid, parents in entries:
         call = calls[int(jid) - 1]
         if parents:
             assert f"--dependency=aftercorr:{parents} " in call
     dep = {name: parents for name, jid, parents in entries}
+    if variant == "calibrated":
+        assert dep["servo144"] == jobs["prepare"]
+        assert not {"ik", "plain", "real144"}.intersection(jobs)
+    else:
+        assert not dep["servo144"]
     assert dep["hybrid"] == jobs["mixed144"]
     assert dep["mixed144"] == dep["finetune144"] == jobs["dagger2"] + ":" + jobs["prepare"]
     assert dep["dagger2"] == jobs["dagger1"] and dep["dagger1"] == jobs["servo144"]
-    assert run().returncode != 0 and len((tmp_path / "submissions").read_text().splitlines()) == 17
+    assert run().returncode != 0 and len((tmp_path / "submissions").read_text().splitlines()) == len(calls)

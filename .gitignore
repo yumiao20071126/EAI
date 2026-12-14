@@ -20,6 +20,10 @@ htmlcov/
 .DS_Store
 Thumbs.db
 /output/track1_visual_ik.zip
+/output/track1_calibrated_sample.zip
+/output/track1_calibrated_sample.partial.zip
+/output/track1_sample_view.html
+/output/track1_calibrated_audit.json
 /output/track1_visual_ik_demo.mp4
 
 # Training data, checkpoints and per-episode output
