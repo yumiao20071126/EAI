@@ -2,8 +2,10 @@
 from __future__ import annotations
 
 import argparse
+from concurrent.futures import ProcessPoolExecutor
 import faulthandler
 import json
+import multiprocessing as mp
 import os
 from pathlib import Path
 import time
@@ -17,7 +19,46 @@ import so101sim
 CONDITIONS = ("nominal", "real_perturb", "hard_perturb")
 
 
-def run_episode(env, policy, seed, clearance=None):
+def _load_policy(ckpt, task, device, mode, n_exec):
+    """Initializer of the single inference worker. It never opens a GL context."""
+    global _student
+    from learn.policy import LearnedPolicy
+    _student = LearnedPolicy(str(ckpt), task=task, device=device, num_threads=1, n_exec=n_exec)
+    if _student.meta.get("task") not in (task, None) or _student.cameras != DEFAULT_CAMERAS[task]:
+        raise ValueError("Checkpoint task or cameras do not match this rollout")
+    if mode == "hybrid":
+        from sim2real.guided import GuidedPolicy
+        _student = GuidedPolicy(task, _student)
+    elif mode != "raw":
+        raise ValueError(mode)
+
+
+def _infer(obs):
+    if obs is None:
+        _student.reset()
+        return None, {}
+    return _student.get_action(obs), _student.diagnostics
+
+
+class IsolatedPolicy:
+    """Keep EGL readback and CUDA inference in distinct processes on the allocation."""
+    def __init__(self, ckpt, task, device, mode, n_exec):
+        # Forking a process with an active renderer can inherit invalid GL state.
+        self.pool = ProcessPoolExecutor(max_workers=1, mp_context=mp.get_context("spawn"),
+                                        initializer=_load_policy, initargs=(ckpt, task, device, mode, n_exec))
+
+    def reset(self):
+        _, self.diagnostics = self.pool.submit(_infer, None).result()
+
+    def get_action(self, obs):
+        action, self.diagnostics = self.pool.submit(_infer, obs).result()
+        return action
+
+    def close(self):
+        self.pool.shutdown(wait=True, cancel_futures=True)
+
+
+def run_episode(env, policy, seed, clearance=None, on_progress=None):
     obs, _ = env.reset(seed=seed)
     policy.reset()
     task = env.task
@@ -28,6 +69,7 @@ def run_episode(env, policy, seed, clearance=None):
     clipped = steps = 0
     closest = 0.15
     start = time.monotonic()
+    last_report = start
     while steps < env.max_steps:
         chunk = np.asarray(policy.get_action(obs), dtype=np.float32)
         if chunk.ndim != 2 or chunk.shape[1] != 12 or len(chunk) < 1 or not np.isfinite(chunk).all():
@@ -41,6 +83,9 @@ def run_episode(env, policy, seed, clearance=None):
             clipped += int(hit.any())
             obs, _, success, timeout, info = env.step(target)
             steps += 1
+            if on_progress and time.monotonic() - last_report >= 5:
+                on_progress(seed, steps)
+                last_report = time.monotonic()
             for arm, color in sides:
                 p = info["priv"]
                 f = flags[color]
@@ -73,8 +118,12 @@ def evaluate(task, ckpt, dest, condition, seeds, method, device="cuda:0", mode="
     folder = dest / "episodes" / condition
     guard(folder, key)
     rows = []
-    env = None
-    def arm_watchdog():
+    env = policy = None
+
+    def arm_watchdog(seed=None, steps=0):
+        # Limit time without progress, not total duration of a long Sort episode.
+        if seed is not None:
+            print(f"Progress {task}/{condition} seed={seed} steps={steps}", flush=True)
         if watchdog:
             faulthandler.dump_traceback_later(watchdog, exit=True)
     try:
@@ -88,31 +137,28 @@ def evaluate(task, ckpt, dest, condition, seeds, method, device="cuda:0", mode="
                 arm_watchdog()
                 if env is None:
                     print("Opening renderer", task, condition, flush=True)
-                    # Create GL before touching CUDA. Never launch concurrent EGL workers.
+                    # The parent is the only renderer. Only public observations
+                    # go to the worker, never the environment or evaluation info.
                     env = so101sim.make_env(task, image_size=None, cameras=DEFAULT_CAMERAS[task],
                                              perturb=make_perturb(so101sim, condition))
                     prox = ArmClearance(env.model) if task == "sort" else None
                     print("Loading policy", mode, device, flush=True)
-                    from learn.policy import LearnedPolicy
-                    policy = LearnedPolicy(str(ckpt), task=task, device=device, num_threads=1, n_exec=n_exec)
-                    if policy.meta.get("task") not in (task, None) or policy.cameras != DEFAULT_CAMERAS[task]:
-                        raise ValueError("Checkpoint task or cameras do not match this rollout")
-                    if mode == "hybrid":
-                        from sim2real.guided import GuidedPolicy
-                        policy = GuidedPolicy(task, policy)
-                    elif mode != "raw":
-                        raise ValueError(mode)
-                row = run_episode(env, policy, seed, prox)
+                    policy = IsolatedPolicy(ckpt, task, device, mode, n_exec)
+                row = run_episode(env, policy, seed, prox, on_progress=arm_watchdog)
                 write_json(path, row)
                 print(task, method, mode, condition, seed, row["success"], row["steps"],
                       "clipped", row["clipped_steps"], row["objects"], flush=True)
                 faulthandler.cancel_dump_traceback_later()
             rows.append(row)
     finally:
-        if env is not None:
-            arm_watchdog()
-            env.close()
-        faulthandler.cancel_dump_traceback_later()
+        arm_watchdog()
+        try:
+            if policy is not None:
+                policy.close()
+            if env is not None:
+                env.close()
+        finally:
+            faulthandler.cancel_dump_traceback_later()
     n = len(rows)
     k = sum(r["success"] for r in rows)
     summary = dict(**key, episodes=n, successes=k, success_rate=k / n,
