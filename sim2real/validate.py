@@ -20,12 +20,10 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def run(task, spec, adapter, seed, condition, budget, capture=None):
-    import mujoco
-
     profile = load_profile()
     sides = ("left", "right") if task == "sort" else ("right",)
     cams = ("front",) + tuple(s + "_wrist" for s in sides)
-    env = make_env(task, image_size=None, cameras=cams, max_steps=RATE * budget,
+    env = make_env(task, image_size=None, cameras=cams, max_steps=RATE * budget, control_hz=RATE,
                    perturb=getattr(PerturbConfig, condition)())
     try:
         if hasattr(adapter, "set_normalized_scales"):
@@ -38,13 +36,8 @@ def run(task, spec, adapter, seed, condition, budget, capture=None):
         else:
             scales = {s + "_arm": np.ones(6) for s in sides}
             adapter.reset(task)
-        env.reset(seed=seed)
-        for side in sides:
-            q = profile.arms[side].to_ik(spec.homes[side + "_arm"])
-            env.data.qpos[env.qadr[side]] = q - env.joint_offset[SL[side]]
-        env.data.qvel[:] = 0
-        mujoco.mj_forward(env.model, env.data)
-        obs = env._obs()
+        home = {side: profile.arms[side].to_ik(spec.homes[side + "_arm"]) for side in sides}
+        obs, _ = env.reset(seed=seed, options={"start_state": home})
         clearance = ArmClearance(env.model) if task == "sort" else None
         min_dist = clearance(env.data.qpos)[0] if clearance else None
         last = None
@@ -79,8 +72,6 @@ def run(task, spec, adapter, seed, condition, budget, capture=None):
             target = np.r_[obs["state"]["left_arm"], obs["state"]["right_arm"]]
             for side, q in zip(sides, command):
                 target[SL[side]] = profile.arms[side].to_ik(q)
-            # 500 Hz physics, alternating 16/17 substeps to average exactly 30 Hz.
-            env.n_substeps = round((frame + 1) / (RATE * env.model.opt.timestep)) - round(frame / (RATE * env.model.opt.timestep))
             obs, _, success, timeout, _ = env.step(target)
             if clearance:
                 min_dist = min(min_dist, clearance(env.data.qpos)[0])
@@ -92,6 +83,7 @@ def run(task, spec, adapter, seed, condition, budget, capture=None):
         return dict(task=task, condition=condition, seed=seed, frames=frame + 1,
                     seconds=round((frame + 1) / RATE, 2), success=bool(success),
                     min_hull_mm=None if min_dist is None else round(min_dist * 1000, 1),
+                    arm_contact=env.arm_contact_ever, reset_resamples=env.reset_resamples,
                     policy_ms_p95=round(float(np.percentile(milliseconds, 95)), 2),
                     policy_ms_max=round(max(milliseconds), 2), attempts=control.diag["attempts"],
                     board=control.diag.get("board"), last_event=control.events[-1:] or None)
@@ -118,7 +110,8 @@ def main():
         for task in args.tasks:
             result = run(task, TASKS[task], adapter, seed, args.condition, args.seconds)
             print(json.dumps(result), flush=True)
-            ok &= result["success"] and (result["min_hull_mm"] is None or result["min_hull_mm"] >= 10)
+            ok &= result["success"] and not result["arm_contact"] and (
+                result["min_hull_mm"] is None or result["min_hull_mm"] >= 10)
     return 0 if ok else 1
 
 

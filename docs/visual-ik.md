@@ -1,8 +1,21 @@
-# Track 1 · SO-101 视觉 IK 部署
+# Track 1 · SO-101 视觉 IK 与混合策略部署
 
-把压缩包整体解压，控制台选择 **track1_visual_ik/dummy_eval.py**。保留同级目录和 URDF。使用官方控制台连接设备，策略本身只接收 RGB、任务提示和关节位置，返回目标关节位置。依赖只有 NumPy 和 OpenCV。没有训练、权重、串口驱动或 CUDA 依赖。
+把压缩包整体解压，控制台选择 **track1_visual_ik/dummy_eval.py**。保留同级目录和 URDF。两种策略都只接收 RGB、任务提示和关节位置，返回目标关节位置。默认视觉 IK 只依赖 NumPy 和 OpenCV，无需权重或 CUDA。
 
 **状态**　已验证课程控制台的录像和虚拟从臂模式，并做了 MuJoCo 闭环检查。没有连接真实机械臂。配置来自课程演示数据，需在实际机器上核对左右标定、腕部画面方向、夹爪读数和现场限时。
+
+## 策略选择
+
+默认 `TRACK1_POLICY=ik`。可选 `hybrid` 由视觉 IK 决定阶段、抓取与放置时机，BC 仅在方向一致且目标接近时微调正在运动的关节。每个关节每个关键帧的修正最多 0.65°。请单列混合策略的成绩。
+
+混合模式额外需要 PyTorch（本地验证为 2.8，使用 CPU）和对应任务的可信权重。按 `weights/lift/ckpt_last.pt`、`weights/stack/ckpt_last.pt`、`weights/sort/ckpt_last.pt` 放置，权重不随部署包分发。缺少文件、任务元数据冲突或相机顺序错误时，检查会报错。下面的命令在第一节设置好路径后运行。
+
+```bash
+TRACK1_POLICY=hybrid TRACK1_CKPT_DIR="$PWD/weights" \
+  python "$CONSOLE" "$POLICY" --headless --simulate --recordings "$PWD/eai" --task stack --operation check
+```
+
+同样的两个环境变量也适用于仓库中的 `python -m sim2real.validate`。切换模式后重新启动控制台并先做预检。
 
 ## v2 变更（12 月 14 日）
 
@@ -60,7 +73,7 @@ python "$CONSOLE" "$POLICY" --no-normalized
 以下命令在源码仓库根目录执行，部署包不含仿真器和测试依赖。将 `--console` 指向课程压缩包的解压目录。macOS 需要可用的 CGL 图形会话，Linux 使用 EGL。不要把 sim 的 `real` 扰动记作真机成绩。
 
 ```bash
-python -m pip install -r sim2real/requirements.txt av pyarrow scipy gymnasium mujoco==4.0.1 pytest
+python -m pip install -r sim2real/requirements.txt av pyarrow scipy gymnasium mujoco==4.0.1 pytest 'torch>=2.6'
 python -m pytest -q tests
 python -m sim2real.audit_demos ../dataset.zip
 python -m sim2real.validate --console ../robot_console --seeds 37 38 39

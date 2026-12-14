@@ -25,4 +25,6 @@ for i in {1..120}; do
     sleep 10
 done
 echo "a5fdbe5774d60cdd3e1e1791410e44f163126ab122407b45e706768b72ad71b8  $archive" | sha256sum -c -
-srun python -m cluster.prepare_real "$archive" "$task" "$PWD/work/$task/real"
+run_id="${TRACK1_RUN_ID:-joint-path-v2}"
+[[ "$run_id" =~ ^[a-zA-Z0-9][a-zA-Z0-9_.-]*$ ]] || exit 2
+srun python -m cluster.prepare_real "$archive" "$task" "$PWD/work/$run_id/$task/real"

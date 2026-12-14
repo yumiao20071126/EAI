@@ -4,7 +4,10 @@ from __future__ import annotations
 import argparse
 import os
 from pathlib import Path
+import re
 import shutil
+import subprocess
+import sys
 
 import numpy as np
 import torch
@@ -12,7 +15,9 @@ import torch
 from learn.collect import CollectConfig, collect
 from learn.common import write_json, setup_env_vars
 from learn.dataset import ChunkDataset, DataConfig
-from learn.evaluate import EvalConfig, evaluate
+from learn.provenance import cached_training, collection_key, finish_training, guard
+from learn.joint_space import PROTOCOL, corrected_episode
+from cluster.rollout import CONDITIONS
 from learn.models import ModelConfig
 from learn.policy import LearnedPolicy
 from learn.train import TrainConfig, train_subprocess
@@ -25,10 +30,15 @@ LOW = (96, 128)
 WORKERS = 1
 
 
-def parameters(task, paths, dest, size=SIZE, init=None, epochs=16, lr=3e-4):
+def parameters(task, paths, dest, size=SIZE, init=None, epochs=16, lr=3e-4,
+               joint_targets="motion", recovery_noise_rad=0.01):
+    """The course training entry point explicitly opts into the repaired convention."""
+    if task not in TASKS or joint_targets not in ("bounded", "motion"):
+        raise ValueError("The training suite requires a valid task and a constrained target mode")
     return TrainConfig(data_dirs=tuple(map(str, paths)), out_dir=str(dest),
                        model=ModelConfig(image_size=size, chunk=10),
-                       data=DataConfig(image_size=size, aux_keys=(), decode_threads=4),
+                       data=DataConfig(image_size=size, aux_keys=(), decode_threads=4, joint_targets=joint_targets),
+                       recovery_noise_rad=recovery_noise_rad,
                        right_only=task != "sort", aux_weight=0., seed=17,
                        batch_size=64, epochs=epochs, max_steps=12000 if init is None else 5000,
                        lr=lr, warmup_steps=150, default_n_exec=2, num_threads=4,
@@ -36,29 +46,55 @@ def parameters(task, paths, dest, size=SIZE, init=None, epochs=16, lr=3e-4):
                        device="cuda:0", require_cuda=True, gpu_mem_cap_mb=24576)
 
 
-def offline(task, checkpoint, heldout):
-    """First-action error on held-out recordings, separately for joint and gripper."""
-    policy = LearnedPolicy(str(checkpoint), task=task, device="cuda:0")
-    data = ChunkDataset([str(heldout)], DataConfig(image_size=policy.image_size, aux_keys=()))
-    errors = []
-    with torch.inference_mode():
-        for batch in data.iterate(np.arange(len(data)), 64, False, np.random.default_rng(17), drop_last=False):
-            rgb = batch["images"].cuda().float() / 255
-            state = policy.norm.norm(batch["state"].cuda(), "state")
-            out = policy.model(rgb, state, batch["task"].cuda())
-            pred = policy.norm.unnorm(out["action"], "act")[:, 0]
-            errors.append((pred.cpu() - batch["target"][:, 0]).abs().numpy())
-    diffs = np.concatenate(errors)[:, 0 if task == "sort" else 6:]
-    grip = np.arange(diffs.shape[1]) % 6 == 5
-    return dict(frames=len(diffs), episodes=len(data.ep_len), arm_mae_deg=float(np.rad2deg(diffs[:, ~grip]).mean()),
-                jaw_mae_rad=float(diffs[:, grip].mean()))
+def _errors(difference, task):
+    diff = np.abs(difference[:, 0 if task == "sort" else 6:])
+    grip = np.arange(diff.shape[1]) % 6 == 5
+    return dict(arm_mae_deg=float(np.rad2deg(diff[:, ~grip]).mean()),
+                jaw_mae_rad=float(diff[:, grip].mean()))
+
+
+def offline(task, checkpoint, heldout, *, device="cuda:0"):
+    """Teacher-forced observations, but the same emitted chunks as closed-loop inference."""
+    policy = LearnedPolicy(str(checkpoint), task=task, device=device, num_threads=1)
+    data = ChunkDataset([str(heldout)], DataConfig(image_size=policy.image_size, aux_keys=(), decode_threads=1))
+    if policy.cameras != data.cameras or policy.meta.get("task") not in (None, task):
+        raise ValueError("Mismatched held-out cameras or checkpoint task")
+    predictions, labels = [], []
+    for start, length, meta in zip(data.ep_start, data.ep_len, data.ep_meta):
+        if meta["task"] != task or meta["actor"] != "real":
+            raise ValueError("Expected real held-out data for the requested task")
+        policy.reset()
+        states, targets = (a[start:start + length] for a in (data.states, data.actions))
+        if policy.corrected:
+            states, targets = corrected_episode(states, targets, task, use_motion=policy.joint_targets == "motion",
+                                                bounds=policy.bounds)
+        labels.append(targets)
+        t = 0
+        while t < length:
+            images = data.load_images(np.array([start + t]))[0]
+            obs = {"images": dict(zip(data.cameras, images)),
+                   "state": {"left_arm": states[t, :6], "right_arm": states[t, 6:]}, "prompt": task}
+            actions = policy.get_action(obs)[:length - t]
+            if not len(actions) or not np.isfinite(actions).all():
+                raise ValueError("Invalid emitted policy chunk")
+            predictions.append(actions)
+            t += len(actions)
+    pred = np.concatenate(predictions)
+    return dict(frames=len(pred), episodes=len(labels), joint_targets=policy.joint_targets,
+                protocol="executed chunks on recorded observations",
+                **_errors(pred - np.concatenate(labels), task),
+                vs_original_commands=_errors(pred - data.actions, task))
 
 
 class Suite:
-    def __init__(self, task, work, output):
+    def __init__(self, task, work, output, run_id=PROTOCOL):
+        if not run_id or not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_.-]*", run_id):
+            raise ValueError("Expected a single run directory name")
+        if task not in TASKS:
+            raise ValueError("Unknown task")
         self.task = task
-        self.work = work / task
-        self.output = output / task
+        self.work = work / run_id / task
+        self.output = output / run_id / task
         self.output.mkdir(parents=True, exist_ok=True)
         self.real = self.work / "real"
         self.seed = 32000 + TASKS.index(task) * 4000
@@ -72,10 +108,11 @@ class Suite:
                   beta=.35 if iteration == 1 else 0., student_n_exec=2, perturb="mix",
                   backend="cluster.dynamics" if dynamics else "so101sim", store_aux=False,
                   noise_std=.02, num_workers=WORKERS, image_size=SIZE, render_full_res=True)
+        guard(dest, collection_key(config))
         result = collect(config)
         if result["errors"] or result["episodes"] != config.num_episodes:
             # collect() skips complete episode files. Retry only missing seeds,
-            # in new renderer processes, before rejecting a partial batch.
+            # before rejecting a partial batch.
             result = collect(config)
         if result["errors"] or result["episodes"] != config.num_episodes:
             raise RuntimeError(f"Incomplete data collection at {dest}")
@@ -85,31 +122,38 @@ class Suite:
     def fit(self, name, paths, **kwargs):
         dest = self.work / "models" / name
         cfg = parameters(self.task, paths, dest, **kwargs)
-        # Resume evaluation after an EGL failure without retraining a completed
-        # model. Each suite has a unique, immutable per-run work directory.
-        if (dest / "train_result.json").is_file() and (dest / "ckpt_last.pt").is_file():
-            print("Reusing completed training", dest, flush=True)
-            return dest / "ckpt_last.pt"
-        trained = train_subprocess(cfg)
-        if not trained["meta"]["device"].startswith("cuda") or not trained["steps"]:
-            raise RuntimeError("Expected nonempty GPU training")
-        checkpoint = Path(trained["ckpt"])
+        trained = cached_training(cfg)
+        if trained is None:
+            trained = train_subprocess(cfg)
+            finish_training(cfg, trained)
+        else:
+            print("Verified cached training", dest, flush=True)
+        checkpoint = dest / "ckpt_last.pt"
         archive = self.output / name
         archive.mkdir(exist_ok=True)
-        for item in ("ckpt_last.pt", "ckpt_best.pt", "config.json", "log.json", "train_result.json"):
+        for item in ("ckpt_last.pt", "ckpt_best.pt", "config.json", "log.json", "recipe.json", "completed.json"):
             shutil.copyfile(dest / item, archive / item)
+        write_json(archive / "train_result.json", trained)
         return checkpoint
 
     def benchmark(self, name, path, with_real=False):
         if with_real:
             write_json(self.output / name / "heldout.json", offline(self.task, path, self.real / "heldout"))
-        for condition in ("nominal", "real_perturb", "hard_perturb"):
-            result = evaluate(EvalConfig(task=self.task, policy="learned", ckpt=str(path), method=name,
-                         seed_start=101000, num_episodes=50, num_workers=WORKERS, n_exec=2,
-                         condition=condition, full_res=True, device="cuda:0"))
-            if any(e["steps"] < 0 for e in result["per_episode"]):
-                raise RuntimeError("Evaluation had infrastructure errors")
-            write_json(self.output / name / f"{condition}.json", result)
+        # One fresh GL process per condition. A failed process retries only
+        # missing seeds; errors and watchdog exits never become task failures.
+        for condition in CONDITIONS:
+            command = [sys.executable, "-m", "cluster.rollout", self.task, str(path), str(self.output / name),
+                       "--method", name, "--conditions", condition]
+            for attempt in range(2):
+                try:
+                    result = subprocess.run(command, timeout=5400)
+                except subprocess.TimeoutExpired:
+                    print(f"Timeout in {name}/{condition} attempt {attempt+1}", flush=True)
+                    continue
+                if result.returncode == 0:
+                    break
+            else:
+                raise RuntimeError(f"Evaluation failed twice: {name} {condition}")
 
     def sim_suite(self):
         plain = self.demos("plain")
@@ -131,7 +175,13 @@ class Suite:
 
     def mixed_suite(self):
         sim = self.work / "sim"
-        init = self.work / "models/dagger2/ckpt_last.pt"
+        parent = self.work / "models/dagger2"
+        prev = self.work / "models/dagger1/ckpt_last.pt"
+        parent_cfg = parameters(self.task, [sim / "servo", sim / "rollout1", sim / "rollout2"],
+                                parent, init=prev, epochs=8, lr=1.5e-4)
+        if not (parent / "completed.json").is_file() or not cached_training(parent_cfg):
+            raise ValueError("Missing verified DAgger parent from the same run")
+        init = parent / "ckpt_last.pt"
         # Use new sim samples + actual commands. This is a fresh internal
         # checkpoint, not a dependency on the team's missing midterm weights.
         mixed = self.fit("mixed144", [sim / "servo", self.real / "train"],
@@ -146,12 +196,13 @@ def main():
     parser.add_argument("task", choices=TASKS)
     parser.add_argument("work", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--run-id", default=os.environ.get("TRACK1_RUN_ID", PROTOCOL))
     args = parser.parse_args()
     if not torch.cuda.is_available() or not os.environ.get("SLURM_JOB_ID"):
         raise RuntimeError("This job requires a Slurm GPU allocation")
     setup_env_vars(1, pick_egl_device=False)
     print(args, torch.cuda.get_device_name(0), torch.cuda.mem_get_info(0), flush=True)
-    suite = Suite(args.task, args.work, args.output)
+    suite = Suite(args.task, args.work, args.output, args.run_id)
     getattr(suite, args.stage + "_suite")()
     print("EAI_DONE", args.stage, args.task, flush=True)
 

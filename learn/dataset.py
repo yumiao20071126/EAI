@@ -66,11 +66,18 @@ class Normalizer:
 
     @staticmethod
     def compute(state: np.ndarray, rel: np.ndarray, aux: Optional[np.ndarray],
-                state_floor=0.02, arm_floor=0.01, grip_floor=0.02, aux_floor=0.005) -> "Normalizer":
+                state_floor=0.02, arm_floor=0.01, grip_floor=0.02, aux_floor=0.005, valid=None) -> "Normalizer":
         d = {"state_mean": state.mean(0), "state_std": np.maximum(state.std(0), state_floor)}
         floor = np.where(ARM_MASK, arm_floor, grip_floor).astype(np.float32)
-        d["act_mean"] = rel.mean(0)
-        d["act_std"] = np.maximum(rel.std(0), floor[None])
+        if valid is None:
+            means, stds = rel.mean(0), rel.std(0)
+        else:
+            # A horizon with no valid supervision uses first-step statistics.
+            slots = [rel[mask, k] if mask.any() else rel[:, 0] for k, mask in enumerate(valid.T)]
+            means = np.stack([values.mean(0) for values in slots])
+            stds = np.stack([values.std(0) for values in slots])
+        d["act_mean"] = means
+        d["act_std"] = np.maximum(stds, floor[None])
         if aux is not None and aux.shape[1] > 0:
             d["aux_mean"] = aux.mean(0)
             d["aux_std"] = np.maximum(aux.std(0), aux_floor)
@@ -82,6 +89,9 @@ class Normalizer:
 class DataConfig:
     cameras: Optional[Tuple[str, ...]] = None   # None -> cameras stored in the first episode
     chunk: int = 10
+    # Existing runs retain their original conventions. Corrections are
+    # episode-local and applied before both normalization and chunk assembly.
+    joint_targets: Literal["original", "bounded", "motion"] = "original"
     image_size: Optional[Tuple[int, int]] = None  # resize stored images to this (None = as stored)
     drop_failed_demos: bool = True               # drop unsuccessful episodes collected by expert/dart actors
     drop_failed_all: bool = False                # drop ALL unsuccessful episodes (not recommended for DAgger)
@@ -103,6 +113,8 @@ class DataConfig:
 class ChunkDataset:
     def __init__(self, dirs: Sequence[str], cfg: DataConfig = DataConfig(), verbose: bool = True):
         self.cfg = cfg
+        if cfg.joint_targets != "original" and cfg.chunk_target == "integrated":
+            raise ValueError("Integrated deltas bypass the bounded absolute trajectory")
         files: List[Path] = []
         for d in dirs:
             fs = sorted(Path(d).glob("ep_*.npz"))
@@ -122,6 +134,12 @@ class ChunkDataset:
             with np.load(f) as z:
                 actor = str(z["actor"]) if "actor" in z else "expert"
                 succ = bool(z["success"])
+                # Do not teach successful but colliding demonstrations. Keep
+                # student rollouts for DAgger recovery supervision.
+                if (cfg.joint_targets != "original" and actor in ("expert", "dart")
+                        and bool(z.get("arm_contact", False))):
+                    n_drop += 1
+                    continue
                 if (not succ) and (cfg.drop_failed_all or (cfg.drop_failed_demos and actor in ("expert", "dart"))):
                     n_drop += 1
                     continue
@@ -140,9 +158,21 @@ class ChunkDataset:
                         imgs[c] = ("raw", z[f"img_{c}"], None)
                 st = z["state"].astype(np.float32)
                 ea = z["expert_action"].astype(np.float32)
+                if T < 1 or st.shape != (T, 12) or ea.shape != st.shape:
+                    raise ValueError(f"Invalid episode length or joint shape in {f}")
+                if not np.isfinite(st).all() or not np.isfinite(ea).all():
+                    raise ValueError(f"Non-finite observations or labels in {f}")
+                if cfg.joint_targets != "original":
+                    from learn.joint_space import corrected_episode
+                    if cfg.joint_targets not in ("bounded", "motion"):
+                        raise ValueError("Unknown joint target representation")
+                    st, ea = corrected_episode(st, ea, str(z["task"]),
+                                               use_motion=actor == "real" and cfg.joint_targets == "motion")
                 src = z["src"].astype(np.int64) if "src" in z else np.zeros(T, np.int64)
                 aux = self._select_aux(z, T)
                 task = str(z["task"])
+                if task not in TASKS or src.shape != (T,):
+                    raise ValueError(f"Invalid task or source flags in {f}")
                 self.ep_meta.append({"file": str(f), "T": T, "success": succ, "actor": actor, "task": task,
                                      "seed": int(z["seed"])})
             e = len(self.ep_imgs)
@@ -159,6 +189,13 @@ class ChunkDataset:
             raise ValueError("all episodes were filtered out")
         self.states = np.concatenate(states)
         self.actions = np.concatenate(acts)
+        self.reachable = np.ones(len(self.states), dtype=bool)
+        if cfg.joint_targets != "original":
+            from learn.joint_space import STEP
+            # A fast recorded jump can put the frame's tracking interval and
+            # the previous command's slew interval entirely out of overlap.
+            # Preserve the timeline, but never teach the resulting lag as a goal.
+            self.reachable = np.all(np.abs(self.actions - self.states) <= STEP + 1e-6, axis=1)
         self.aux = np.concatenate(auxs) if auxs[0] is not None else np.zeros((len(self.states), 0), np.float32)
         self.ep_id = np.concatenate(ep_ids)
         self.t = np.concatenate(ts)
@@ -185,6 +222,9 @@ class ChunkDataset:
         self.image_size = tuple(cfg.image_size) if cfg.image_size else stored_hw
         self.sample_idx = np.arange(len(self.states))[:: max(1, cfg.frame_stride)] if cfg.frame_stride > 1 \
             else np.arange(len(self.states))
+        self.sample_idx = self.sample_idx[self.reachable[self.sample_idx]]
+        if not len(self.sample_idx):
+            raise ValueError("No reachable action windows")
         self._pool = ThreadPoolExecutor(cfg.decode_threads) if cfg.decode_threads > 1 else None
         if verbose:
             print(f"[data] {len(self.ep_len)} episodes ({n_drop} dropped), {len(self.states)} frames, cams={self.cameras}, "
@@ -246,16 +286,18 @@ class ChunkDataset:
 
     def loss_mask(self, idx: np.ndarray) -> np.ndarray:
         """bool [B,K]: True = element is a valid training target (padding handled separately)."""
+        valid = self.reachable[self.chunk_idx[idx]]
         if self.cfg.chunk_target == "mask_student":
-            return ~self.student_win[idx]
-        return np.ones((len(idx), self.cfg.chunk), bool)
+            valid &= ~self.student_win[idx]
+        return valid
 
     def compute_normalizer(self, idx: Optional[np.ndarray] = None, max_samples: int = 200000) -> Normalizer:
-        idx = np.arange(self.num_frames) if idx is None else np.asarray(idx)
+        idx = self.sample_idx if idx is None else np.asarray(idx)
         if len(idx) > max_samples:
             idx = np.random.default_rng(0).choice(idx, max_samples, replace=False)
         rel = self.rel_targets(idx)
-        return Normalizer.compute(self.states[idx], rel, self.aux[idx] if self.aux.shape[1] else None)
+        mask = self.loss_mask(idx) if self.cfg.joint_targets != "original" else None
+        return Normalizer.compute(self.states[idx], rel, self.aux[idx] if self.aux.shape[1] else None, valid=mask)
 
     def split_episodes(self, val_frac: float = 0.05, seed: int = 0, min_val: int = 1) -> Tuple[np.ndarray, np.ndarray]:
         """Return (train_sample_idx, val_sample_idx) split by episode."""

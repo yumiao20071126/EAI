@@ -11,6 +11,8 @@ FILES = [
     "so101sim/__init__.py", "so101sim/layout.py",
     "sim2real/__init__.py", "sim2real/adapter.py", "sim2real/board.py", "sim2real/controller.py",
     "sim2real/calibration.py", "sim2real/calibration.json", "sim2real/requirements.txt",
+    "sim2real/guided.py", "learn/__init__.py", "learn/policy.py", "learn/train.py",
+    "learn/models.py", "learn/common.py", "learn/dataset.py", "learn/joint_space.py",
     "track1_reference_scripts/assets/SO101/so101.urdf",
 ]
 

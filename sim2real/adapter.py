@@ -28,6 +28,8 @@ RATE = 30
 class DummyPolicyConfig:
     policy_type: str = "single_arm"
     calibration: str | None = None
+    strategy: str | None = None
+    checkpoint_dir: str | None = None
 
     def __post_init__(self):
         if self.policy_type not in ("single_arm", "dual_arm"):
@@ -54,6 +56,10 @@ class DummyPolicy:
     def reset(self, **kwargs):
         self.profile = load_profile(self.config.calibration)
         self.controller = None
+        self.strategy = self.config.strategy or os.environ.get("TRACK1_POLICY", "ik")
+        if self.strategy not in ("ik", "hybrid"):
+            raise ValueError("TRACK1_POLICY must be ik or hybrid")
+        self.policy = None
         self.last = self.pending = None
         self.start = self.end = None
         self.previous_keyframe = None
@@ -142,13 +148,34 @@ class DummyPolicy:
                 rgb[key] = rgb[key][::-1, ::-1]
         return np.stack(measured), {"images": rgb, "state": ik, "prompt": observation["prompt"]}
 
+    def _build_policy(self, task):
+        if self.strategy == "ik":
+            self.controller = ConsoleIK(task, self.profile)
+            self.policy = self.controller
+            return
+        # The standard IK path remains free of PyTorch and checkpoints.
+        directory = self.config.checkpoint_dir or os.environ.get("TRACK1_CKPT_DIR")
+        if not directory:
+            raise ValueError("Hybrid requires TRACK1_CKPT_DIR/<task>/ckpt_last.pt")
+        path = Path(directory).expanduser() / task / "ckpt_last.pt"
+        if not path.is_file():
+            raise FileNotFoundError(f"Missing {task} checkpoint: {path}")
+        from learn.policy import LearnedPolicy
+        from learn.common import DEFAULT_CAMERAS
+        from .guided import GuidedPolicy
+        student = LearnedPolicy(str(path), task=task, n_exec=1, device="cpu", num_threads=1)
+        if student.meta.get("task", task) != task or student.cameras != DEFAULT_CAMERAS[task]:
+            raise ValueError(f"Checkpoint does not match the task or camera order of {task}")
+        self.policy = GuidedPolicy(task, student, profile=self.profile)
+        self.controller = self.policy.reference
+
     def _next(self, obs):
         # 20 Hz keyframes resampled at 30 Hz. Integer phase avoids drift.
         self.phase += int(HZ)
         if self.phase > RATE:
             self.phase -= RATE
             self.start = self.end
-            target = self.controller.get_action(obs)[0]
+            target = self.policy.get_action(obs)[0]
             keyframe = np.stack([target[SL[s]] for s in self.sides])
             converted = np.stack([self.profile.arms[s].to_console(q) for s, q in zip(self.sides, keyframe)])
             # Preserve the actual hold target even if feedback lies outside the
@@ -172,7 +199,7 @@ class DummyPolicy:
             self._lift_scale()
         measured, obs = self._observation(observation)
         if self.controller is None:
-            self.controller = ConsoleIK(task, self.profile)
+            self._build_policy(task)
             if self.normalized:
                 for side, scale in zip(self.sides, self.scales):
                     solver = self.controller.ik[side]
@@ -181,6 +208,8 @@ class DummyPolicy:
                     solver.hi = np.minimum(solver.hi, np.deg2rad(100 * scale[:5] + offset))
                     if np.any(PARK_RAD < solver.lo) or np.any(PARK_RAD > solver.hi):
                         raise ValueError("Park outside follower calibration range")
+            if self.strategy == "hybrid":
+                self.policy.sync_limits()
             self.last = np.clip(measured, LOW, HIGH)
             self.end = self.last.copy()
         elif self.controller.task != task:

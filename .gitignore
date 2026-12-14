@@ -23,6 +23,10 @@ Thumbs.db
 /output/track1_visual_ik_demo.mp4
 
 # Training data, checkpoints and per-episode output
+/work/
+/weights/
+/logs/
+/submitted.tsv
 /exp/**/ckpt/
 /exp/**/checkpoints/
 /exp/**/*.pt

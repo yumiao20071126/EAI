@@ -19,7 +19,7 @@ from . import layout as L
 from .scene import ARM_JOINTS, build_mjcf
 
 CONTROL_DT = 0.05  # 20 Hz
-HOME = np.array([0.0, -1.44, 0.6, 1.6, 0.0, 0.0], dtype=np.float64)   # per-arm home pose (rad)
+HOME = np.r_[L.PARK_RAD, 0.]   # per-arm home pose (rad)
 GRIPPER_OPEN = 0.7      # rad, jaw opening used by the expert (~6 cm gap)
 GRIPPER_CLOSED = -0.1   # rad, commanded when squeezing (actuator torque-limited)
 MAX_STEPS = {"lift": 300, "stack": 400, "sort": 600}
@@ -85,8 +85,15 @@ class SO101Env(gym.Env):
     def __init__(self, task: str = "lift", image_size: Optional[Sequence[int]] = (96, 128),
                  cameras: Sequence[str] = CAMERAS, distort_front: bool = True,
                  perturb: Optional[PerturbConfig] = None, max_steps: Optional[int] = None,
-                 render: bool = True):
+                 render: bool = True, control_hz: int = 20, arm_contacts: Optional[bool] = None):
         assert task in MAX_STEPS, task
+        if control_hz not in (20, 30):
+            raise ValueError("Control rate must be 20 or 30 Hz")
+        self.control_hz = control_hz
+        self.metadata = dict(type(self).metadata, render_fps=control_hz)
+        self.arm_contacts = task == "sort" if arm_contacts is None else arm_contacts
+        self.arm_contact = False
+        self.arm_contact_ever = False
         self.task = task
         self.image_size = tuple(image_size) if image_size is not None else (L.FRONT_H, L.FRONT_W)
         self.cameras = tuple(cameras)
@@ -94,13 +101,14 @@ class SO101Env(gym.Env):
             assert c in CAMERAS, c
         self.distort_front = distort_front
         self.perturb = perturb if perturb is not None else PerturbConfig.none()
-        self.max_steps = max_steps if max_steps is not None else MAX_STEPS[task]
+        self.max_steps = max_steps if max_steps is not None else round(MAX_STEPS[task] * control_hz / 20)
         self.do_render = render
 
-        self.model = mujoco.MjModel.from_xml_string(build_mjcf())
+        self.model = mujoco.MjModel.from_xml_string(build_mjcf(arm_contacts=self.arm_contacts))
         self.data = mujoco.MjData(self.model)
         m = self.model
-        self.n_substeps = int(round(CONTROL_DT / m.opt.timestep))
+        self._ticks = 1.0 / (control_hz * m.opt.timestep)
+        self.n_substeps = round(self._ticks)
         self.qadr = {s: np.array([m.jnt_qposadr[m.joint(f"{s}/{j}").id] for j in ARM_JOINTS]) for s in ("left", "right")}
         self.dadr = {s: np.array([m.jnt_dofadr[m.joint(f"{s}/{j}").id] for j in ARM_JOINTS]) for s in ("left", "right")}
         self.act_ids = {s: np.array([m.actuator(f"{s}/{j}").id for j in ARM_JOINTS]) for s in ("left", "right")}
@@ -113,6 +121,9 @@ class SO101Env(gym.Env):
         self.pad_gid = {s: (m.geom(f"{s}/fixed_pad").id, m.geom(f"{s}/moving_pad").id) for s in ("left", "right")}
         self.robot_gids = {s: set(i for i in range(m.ngeom) if m.body(m.geom_bodyid[i]).name.startswith(s + "/")
                                   and m.geom_contype[i] != 0) for s in ("left", "right")}
+        self._arm_ids = np.zeros(m.ngeom, dtype=np.int8)
+        self._arm_ids[list(self.robot_gids["left"])] = -1
+        self._arm_ids[list(self.robot_gids["right"])] = 1
         self.grasp_sid = {s: m.site(f"{s}/grasp").id for s in ("left", "right")}
         self.tcp_sid = {s: m.site(f"{s}/tcp").id for s in ("left", "right")}
         self.grip_bid = {s: m.body(f"{s}/gripper_link").id for s in ("left", "right")}
@@ -170,7 +181,7 @@ class SO101Env(gym.Env):
                 "left_arm": gym.spaces.Box(-np.inf, np.inf, (6,), dtype=np.float32),
                 "right_arm": gym.spaces.Box(-np.inf, np.inf, (6,), dtype=np.float32),
             }),
-            "prompt": gym.spaces.Text(max_length=256),
+            "prompt": gym.spaces.Text(max_length=256, charset=frozenset("".join(PROMPTS.values()))),
         })
         self.joint_offset = np.zeros(12)
         self.cube_half = {"red": L.CUBE_HALF, "green": L.CUBE_HALF}
@@ -437,19 +448,23 @@ class SO101Env(gym.Env):
         yaw_r = rng.uniform(-np.pi / 4, np.pi / 4)
         yaw_g = rng.uniform(-np.pi / 4, np.pi / 4)
         q_noise = rng.uniform(-0.03, 0.03, 12)
-        if self.task == "lift":
-            pr = sample_in("right", 0.02)
-            pg = None
-        else:
-            box, min_d = ("right", 0.05) if self.task == "stack" else ("middle", 0.045)
-            for _ in range(1000):
-                pr = sample_in(box, 0.02)
-                pg = sample_in(box, 0.02)
-                if np.linalg.norm(pr - pg) >= min_d:
-                    break
-        return pr, pg, yaw_r, yaw_g, q_noise
+        # Use a common worst-case footprint so the same seed still produces
+        # matched layouts under nominal, real and hard conditions.
+        half = max(0.017, *self.cube_half.values())
+        box = "middle" if self.task == "sort" else "right"
+        separation = max(0.05 if self.task == "stack" else 0.045, 2 * np.sqrt(2) * half)
+        for _ in range(1000):
+            pr = sample_in(box, 0.02)
+            pg = None if self.task == "lift" else sample_in(box, 0.02)
+            if pg is not None and np.linalg.norm(pr - pg) < separation:
+                continue
+            if all(L.in_box(p, box, half * (abs(np.cos(yaw)) + abs(np.sin(yaw))))
+                   for p, yaw in ((pr, yaw_r), (pg, yaw_g)) if p is not None):
+                return pr, pg, yaw_r, yaw_g, q_noise
+        raise ValueError("No valid initial placement for the configured cube sizes")
 
     def reset(self, *, seed: Optional[int] = None, options: Optional[dict] = None):
+        super().reset(seed=seed)
         if seed is None:
             seed = int(np.random.SeedSequence().generate_state(1)[0]) if self._seed is None else self._seed + 1
         self._seed = int(seed)
@@ -463,19 +478,41 @@ class SO101Env(gym.Env):
 
         m, d = self.model, self.data
         mujoco.mj_resetData(m, d)
-        pr, pg, yaw_r, yaw_g, q_noise = self._sample_init(rng_init)
-        hr, hg = self.cube_half["red"], self.cube_half["green"]
-        self._set_cube("red", [pr[0], pr[1], hr], yaw_r)
-        if pg is None:
-            self._set_cube("green", _PARK["green"], 0.0)
-            self.active_cubes = ("red",)
+        # Place the *measured* console reset pose before the first observation
+        # and latency buffer, not by teleporting the arm after reset.
+        initial = (options or {}).get("start_state", {})
+        for attempt in range(100):
+            pr, pg, yaw_r, yaw_g, q_noise = self._sample_init(rng_init)
+            hr, hg = self.cube_half["red"], self.cube_half["green"]
+            self._set_cube("red", [pr[0], pr[1], hr], yaw_r)
+            if pg is None:
+                self._set_cube("green", _PARK["green"], 0.0)
+                self.active_cubes = ("red",)
+            else:
+                self._set_cube("green", [pg[0], pg[1], hg], yaw_g)
+                self.active_cubes = ("red", "green")
+            q0 = np.concatenate([HOME, HOME]) + q_noise
+            q0[5] = q0[11] = 0.0
+            for side, measured in initial.items():
+                if side not in self.qadr or np.shape(measured) != (6,) or not np.isfinite(measured).all():
+                    raise ValueError("Expected a finite six-joint start_state per arm")
+                sl = slice(0, 6) if side == "left" else slice(6, 12)
+                q0[sl] = np.asarray(measured) - self.joint_offset[sl]
+            if np.any(q0 < self.jlo) or np.any(q0 > self.jhi):
+                raise ValueError("Specified start pose outside the URDF limits")
+            for k, s in enumerate(("left", "right")):
+                d.qpos[self.qadr[s]] = q0[6 * k:6 * k + 6]
+            mujoco.mj_forward(m, d)
+            if not initial:
+                break
+            if self._arms_touch():
+                raise ValueError("Arms overlap at reset")
+            flags = self.grasp_flags()
+            if not any(flags[f"{s}_touch_{c}"] for s in self.qadr for c in self.active_cubes):
+                break
         else:
-            self._set_cube("green", [pg[0], pg[1], hg], yaw_g)
-            self.active_cubes = ("red", "green")
-        q0 = np.concatenate([HOME, HOME]) + q_noise
-        q0[5] = q0[11] = 0.0
-        for k, s in enumerate(("left", "right")):
-            d.qpos[self.qadr[s]] = q0[6 * k:6 * k + 6]
+            raise ValueError("Failed to place cubes clear of the start pose")
+        self.reset_resamples = attempt
         # servo targets: hold the current (measured) pose
         self._last_action = (q0 + self.joint_offset).astype(np.float32)
         self._apply_action(self._last_action)
@@ -485,6 +522,7 @@ class SO101Env(gym.Env):
             mujoco.mj_step(m, d)
         self._step = 0
         self._stable = 0
+        self.arm_contact = self.arm_contact_ever = self._arms_touch()
         obs = self._obs()
         k = int(self.perturb.obs_latency_steps)
         if k > 0:
@@ -498,6 +536,8 @@ class SO101Env(gym.Env):
     # ------------------------------------------------------------------ step
     def _apply_action(self, action):
         a = np.asarray(action, dtype=np.float64).reshape(12)
+        if not np.isfinite(a).all():
+            raise ValueError("Non-finite joint target")
         target = np.clip(a - self.joint_offset, self.jlo, self.jhi)
         self.data.ctrl[self.act_ids["left"]] = target[:6]
         self.data.ctrl[self.act_ids["right"]] = target[6:]
@@ -509,8 +549,13 @@ class SO101Env(gym.Env):
         if self.perturb.servo_deadband_deg > 0:
             self._apply_deadband()
         m, d = self.model, self.data
+        self.arm_contact = False
+        self.n_substeps = round((self._step + 1) * self._ticks) - round(self._step * self._ticks)
         for _ in range(self.n_substeps):
             mujoco.mj_step(m, d)
+            if self.arm_contacts and not self.arm_contact:
+                self.arm_contact = self._arms_touch()
+        self.arm_contact_ever |= self.arm_contact
         self._step += 1
         success = self._check_success()
         terminated = bool(success)
@@ -540,9 +585,16 @@ class SO101Env(gym.Env):
                 "state": {"left_arm": qm[:6].copy(), "right_arm": qm[6:].copy()},
                 "prompt": PROMPTS[self.task]}
 
+    def _arms_touch(self):
+        if not self.arm_contacts or not self.data.ncon:
+            return False
+        pairs = self.data.contact.geom
+        return bool(np.any(self._arm_ids[pairs[:, 0]] * self._arm_ids[pairs[:, 1]] == -1))
+
     def _info(self, success):
         return {"success": bool(success), "priv": self.priv_state(), "task": self.task, "seed": self._seed,
-                "step": self._step}
+                "step": self._step, "arm_contact": self.arm_contact, "arm_contact_ever": self.arm_contact_ever,
+                "reset_resamples": self.reset_resamples}
 
     # ------------------------------------------------------------------ success
     def _cube_released(self, c, con):
@@ -578,16 +630,23 @@ class SO101Env(gym.Env):
             ok = (dxy < 0.015 and abs(dz - hz) < 0.004 and touching and self._cube_released("red", con)
                   and self._resting_on_table("green", con) and v < 0.05)
             self._stable = self._stable + 1 if ok else 0
-            return self._stable >= 10
+            return self._stable * 20 >= 10 * self.control_hz
         if self.task == "sort":
             pr, _ = self.cube_pose("red")
             pg, _ = self.cube_pose("green")
-            ok = (L.in_box(pr, "right") and L.in_box(pg, "left")
+            ok = (self._inside_target("red", pr, "right") and self._inside_target("green", pg, "left")
                   and self._resting_on_table("red", con) and self._resting_on_table("green", con)
                   and self._cube_released("red", con) and self._cube_released("green", con))
             self._stable = self._stable + 1 if ok else 0
-            return self._stable >= 3
+            return self._stable * 20 >= 3 * self.control_hz
         raise ValueError(self.task)
+
+    def _inside_target(self, color, center, box):
+        # The full rotated cube must be inside the tape, not only its centre.
+        rotation = self.data.xmat[self.cube_bid[color]].reshape(3, 3)
+        dx, dy = self.cube_half[color] * np.abs(rotation[:2]).sum(axis=1)
+        x0, x1, y0, y1 = L.BOXES[box]
+        return x0 + dx <= center[0] <= x1 - dx and y0 + dy <= center[1] <= y1 - dy
 
     def close(self):
         for r in self._renderers.values():
@@ -606,8 +665,10 @@ def _copy_obs(obs):
 
 
 def make_env(task: str = "lift", image_size=(96, 128), cameras=CAMERAS, distort_front: bool = True,
-             perturb: Optional[PerturbConfig] = None, max_steps: Optional[int] = None, render: bool = True):
+             perturb: Optional[PerturbConfig] = None, max_steps: Optional[int] = None, render: bool = True,
+             control_hz: int = 20, arm_contacts: Optional[bool] = None):
     """Create the SO-101 tabletop env. image_size=None -> 480x640. render=False skips all rendering (fast)."""
     os.environ.setdefault("MUJOCO_GL", "egl")
     return SO101Env(task=task, image_size=image_size, cameras=cameras, distort_front=distort_front,
-                    perturb=perturb, max_steps=max_steps, render=render)
+                    perturb=perturb, max_steps=max_steps, render=render,
+                    control_hz=control_hz, arm_contacts=arm_contacts)

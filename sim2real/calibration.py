@@ -11,13 +11,13 @@ import numpy as np
 from baseline.calib import calibration_from_layout
 from baseline.kinematics import make_T, rpy_to_R
 from baseline.policy import Calibration
+from so101sim.layout import PARK_RAD
 
 # The follower bus constrains the normalized jaw to [0,100] even though the
 # course adapter itself also accepts negative percentages.
 LOW = np.array([-110., -100., -97., -95., -158., 0.])
 HIGH = np.array([110., 100., 97., 95., 163., 100.])
 JAW_RAD = np.array([-0.15, 0.19, 0.90])  # IK close, 3 cm cube held, approach
-PARK_RAD = np.array([0., -1.44, 0.60, 1.48, 0.])
 
 
 def vector(value, size, name):

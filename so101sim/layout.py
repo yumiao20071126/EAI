@@ -18,6 +18,9 @@ import numpy as np
 
 TAPE_W = 0.018          # tape width
 TAPE_H = 0.001          # tape (visual) thickness
+# Common arm parking pose in URDF radians. Allows reset jitter and the
+# wrist's calibration offset without starting against the positive stop.
+PARK_RAD = np.array([0., -1.44, 0.60, 1.48, 0.])
 
 # Box inner regions: (xmin, xmax, ymin, ymax) in the SIM frame (y = -y_SPEC).
 BOXES = {

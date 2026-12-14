@@ -170,11 +170,12 @@ def run_episode(job: Dict) -> Dict:
         elif actor == "student":
             a, src = student.step(obs), 1
         elif actor == "mixture":
-            a_s = student.step(obs)
             if rng.uniform() < job["beta"]:
                 a = noisy if job["noise_in_mixture"] else a_exp
+                # Do not resume an old student chunk after teacher intervention.
+                student.record_override(a)
             else:
-                a, src = a_s, 1
+                a, src = student.step(obs), 1
         else:
             raise ValueError(actor)
         a = np.asarray(a, np.float32).reshape(12)
@@ -195,6 +196,7 @@ def run_episode(job: Dict) -> Dict:
         "action": np.stack(exec_acts).astype(np.float32),
         "src": np.asarray(srcs, np.uint8),
         "success": np.bool_(success), "success_step": np.int64(success_step), "steps": np.int64(T),
+        "arm_contact": np.bool_(info.get("arm_contact_ever", False)),
         "seed": np.int64(seed), "task": np.str_(_W["task"]), "prompt": np.str_(prompt), "perturb": np.str_(pert),
         "actor": np.str_(actor), "beta": np.float32(job.get("beta", 1.0)), "noise_std": np.float32(sigma),
         "cameras": np.array(list(cams)),
@@ -244,18 +246,23 @@ def _jobs(cfg: CollectConfig, out: Path) -> List[Dict]:
 
 def summarize_dir(out: Path) -> Dict:
     eps = sorted(out.glob("ep_*.npz"))
-    succ, steps, pert = [], [], []
+    succ, steps, pert, contacts = [], [], [], []
     for p in eps:
         try:
             with np.load(p) as z:
-                succ.append(bool(z["success"]))
-                steps.append(int(z["steps"]))
-                pert.append(str(z["perturb"]))
-        except Exception:
-            pass
+                success, length, condition = bool(z["success"]), int(z["steps"]), str(z["perturb"])
+                contact = bool(z.get("arm_contact", False))
+                succ.append(success)
+                steps.append(length)
+                pert.append(condition)
+                contacts.append(contact)
+        except Exception as exc:
+            raise ValueError(f"Invalid saved episode {p}") from exc
     n = len(succ)
     return {"episodes": n, "successes": int(np.sum(succ)), "success_rate": float(np.mean(succ)) if n else 0.0,
             "frames": int(np.sum(steps)) if n else 0, "mean_steps": float(np.mean(steps)) if n else 0.0,
+            "arm_contact_episodes": sum(contacts),
+            "successes_without_arm_contact": sum(s and not c for s, c in zip(succ, contacts)),
             "n_real": int(sum(p == "real" for p in pert)), "disk_mb": dir_size_mb(out)}
 
 

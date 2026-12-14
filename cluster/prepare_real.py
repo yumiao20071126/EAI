@@ -11,11 +11,18 @@ import numpy as np
 import pyarrow.parquet as pq
 
 from learn.common import DEFAULT_CAMERAS, pack_jpegs, write_json
+from learn.provenance import code_id, digest, guard
 from sim2real.audit_demos import demo_scale
-from sim2real.calibration import load_profile
+from sim2real.calibration import JAW_RAD, PARK_RAD, load_profile
 
 SIZE = (144, 192)
 EXCLUDE = {"sort": {4: "hand in frame", 18: "red not sorted", 29: "incomplete 23-frame episode"}}
+
+
+def sample_indices(length):
+    """Nearest recorded 30 Hz frame for each 20 Hz tick within one episode."""
+    samples = np.floor(np.arange(0, length, 1.5) + .5).astype(int)
+    return samples[samples < length]
 
 
 def to_sim(array, profile):
@@ -24,14 +31,14 @@ def to_sim(array, profile):
     array = np.asarray(array, dtype=np.float64)
     if array.ndim != 2 or array.shape[1] not in (6, 12) or not np.isfinite(array).all():
         raise ValueError("Invalid joint series")
-    out = np.tile([0., -1.44, .6, 1.6, 0., 0.] * 2, (len(array), 1))
+    out = np.tile(np.r_[PARK_RAD, 0.], (len(array), 2))
     for side, start in (("left", 0), ("right", 6)):
         if side == "left" and array.shape[1] == 6:
             continue
         arm = profile.arms[side]
         raw = array[:, -6:] if side == "right" else array[:, :6]
         out[:, start:start+5] = np.deg2rad(raw[:, :5] * demo_scale(side) + arm.offset)
-        out[:, start+5] = np.interp(raw[:, 5], arm.gripper, [-.15, .19, .90])
+        out[:, start+5] = np.interp(raw[:, 5], arm.gripper, JAW_RAD)
     return out.astype(np.float32)
 
 
@@ -59,6 +66,7 @@ def decode(z, video, indices, flip):
 def convert(dataset, task, directory, limit=None):
     cv2.setNumThreads(1)
     directory = Path(directory)
+    guard(directory, dict(dataset=digest(dataset), code=code_id(), task=task, limit=limit))
     profile = load_profile()
     prefix = f"eai/{task}/"
     cameras = DEFAULT_CAMERAS[task]
@@ -78,8 +86,7 @@ def convert(dataset, task, directory, limit=None):
             for e in episodes:
                 eid = e["episode_index"]
                 # Nearest recorded frame for every 50 ms control tick, within this episode.
-                samples[eid] = np.floor(np.arange(0, e["length"], 1.5) + .5).astype(int)
-                samples[eid] = samples[eid][samples[eid] < e["length"]]
+                samples[eid] = sample_indices(e["length"])
                 file = prefix + "data/chunk-%03d/file-%03d.parquet" % (e["data/chunk_index"], e["data/file_index"])
                 if file not in data:
                     cols = ["episode_index", "frame_index", "observation.state", "action"]

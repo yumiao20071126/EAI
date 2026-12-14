@@ -22,6 +22,7 @@ if __package__ in (None, ""):
 from learn.collect import CollectConfig, collect
 from learn.common import dir_size_mb, write_json
 from learn.evaluate import EvalConfig, evaluate
+from learn.provenance import cached_training, collection_key, finish_training, guard
 from learn.train import TrainConfig, train, train_subprocess
 
 
@@ -83,7 +84,6 @@ def run_dagger(cfg: DaggerConfig) -> List[Dict]:
     log_path = out / "dagger_log.json"
     import json
     log: List[Dict] = json.load(open(log_path)) if log_path.exists() else []
-    write_json(out / "dagger_config.json", dataclasses.asdict(cfg))
     last = cfg.iterations if cfg.stop_iter is None else min(cfg.iterations, cfg.stop_iter)
     for i in range(cfg.start_iter, last + 1):
         rec: Dict = {"iter": i, "task": cfg.task}
@@ -112,25 +112,28 @@ def run_dagger(cfg: DaggerConfig) -> List[Dict]:
                                  render_full_res=cfg.render_full_res, jpeg_quality=cfg.jpeg_quality, student_n_exec=cfg.student_n_exec, student_temporal_ensemble=cfg.student_temporal_ensemble,
                                  expert_variant=cfg.expert_variant)
             rec["beta"] = beta
+        guard(_data_dir(cfg, i), collection_key(ccfg))
         summ = collect(ccfg)
+        if summ["errors"] or summ["episodes"] != ccfg.num_episodes:
+            raise RuntimeError(f"Incomplete collection at iteration {i}")
         rec["collect"] = {k: summ[k] for k in ("episodes", "successes", "success_rate", "frames", "mean_steps", "disk_mb")}
         rec["collect_time_s"] = time.time() - t0
         # ---------------------------------------------------------------- train
         t0 = time.time()
         dirs = tuple(str(_data_dir(cfg, j)) for j in range(i + 1) if _data_dir(cfg, j).exists())
         cdir = _ckpt_dir(cfg, i)
-        if (cdir / "ckpt_last.pt").exists() and (cdir / "DONE").exists():
-            print(f"[dagger] iter {i}: checkpoint exists, skipping training", flush=True)
-            rec["train"] = {"skipped": True}
-        else:
-            tcfg = dataclasses.replace(cfg.train, data_dirs=dirs, out_dir=str(cdir))
-            if i > 0:
-                tcfg = dataclasses.replace(tcfg, epochs=cfg.epochs_per_iter, max_steps=cfg.iter_max_steps,
-                                           init_ckpt=str(_ckpt_dir(cfg, i - 1) / "ckpt_last.pt") if cfg.warm_start else None)
+        tcfg = dataclasses.replace(cfg.train, data_dirs=dirs, out_dir=str(cdir))
+        if i > 0:
+            tcfg = dataclasses.replace(tcfg, epochs=cfg.epochs_per_iter, max_steps=cfg.iter_max_steps,
+                                      init_ckpt=str(_ckpt_dir(cfg, i - 1) / "ckpt_last.pt") if cfg.warm_start else None)
+        tr = cached_training(tcfg)
+        if tr is None:
             tr = train_subprocess(tcfg) if cfg.train_in_subprocess else train(tcfg)
+            finish_training(tcfg, tr)
             (cdir / "DONE").touch()
-            rec["train"] = {"steps": tr["steps"], "final_val": tr["final_val"], "frames": tr["meta"]["frames"],
-                            "episodes": tr["meta"]["episodes"]}
+        rec["train"] = {"steps": tr["steps"], "final_val": tr["final_val"], "frames": tr["meta"]["frames"],
+                        "episodes": tr["meta"]["episodes"]}
+        write_json(out / "dagger_config.json", dataclasses.asdict(cfg))
         rec["train_time_s"] = time.time() - t0
         # ---------------------------------------------------------------- validate
         t0 = time.time()

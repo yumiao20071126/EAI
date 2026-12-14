@@ -83,9 +83,10 @@ with `camera_params("front")` lands within 0.1–0.2 % of the image width of the
 ## Scene / physics / control
 
 * Robots: built directly from `assets/SO101/so101.urdf` (kinematics, inertials, joint limits); meshes converted to binary,
-  decimated copies in `so101sim/assets/meshes/` (originals untouched; `tools/convert_meshes.py`). Meshes are visual only.
-  Contacts use primitive boxes: one pad per jaw (friction 1.2, condim 4), palm/housing/wrist boxes; cubes condim 4, friction
-  0.8; elliptic cones, impratio 10, noslip 2. **Robot-robot contacts are disabled** (arms can pass through each other).
+  decimated copies in `so101sim/assets/meshes/`. Sort enables cross-arm convex mesh contacts by default.
+  Use `arm_contacts=False` to isolate the effect of this setting. The fields `arm_contact` and `arm_contact_ever`
+  report contact during the last control interval and the entire episode respectively. Cube and table contacts
+  still use primitive pads and boxes. Historical numbers below used the earlier contact and reset settings.
 * Gripper: positive = open. Jaw gap ≈ 1.8 cm at 0, 3.8 cm at 0.3, 5.6 cm at 0.6, 7.7 cm at 1.0 rad; a 3 cm cube is held at
   ≈0.18 rad. `so101sim.GRIPPER_OPEN = 0.7`, `GRIPPER_CLOSED = -0.1` (force-limited actuator ±0.45 N·m ≈ 7 N squeeze).
 * Sites per arm (`<side>/grasp`, `<side>/tcp`, camera `<side>/wrist_cam`): `grasp` is at gripper_link (0.0125, 0, -0.088),
@@ -96,15 +97,19 @@ with `camera_params("front")` lands within 0.1–0.2 % of the image width of the
   Measured (tests/test_physics.py): a 0.1 rad step on 5 joints is 70 % done after one control step, 95 % after two, error
   < 0.0003 rad after 5; holding error at HOME 0.00025 rad; resting cube drift 0.05 mm / 10 s; a grasped cube survives an
   aggressive ±0.5–0.8 rad sinusoidal swing in 10/10 trials (nominal and real) with ≤ 2.5 mm slip relative to the gripper.
-* `HOME` (per arm) = `[0, -1.44, 0.6, 1.6, 0, 0]`: arm raised, grasp site ~17 cm above the table pointing forward-down (wrist
-  camera sees the workspace). Reset: both arms at HOME + U(±0.03) rad joint noise (gripper 0).
+* Each arm starts at `HOME = [0, -1.44, 0.6, 1.48, 0, 0]` plus U(±0.03) rad joint noise (gripper 0).
+  The console harness passes measured joint positions via `reset(options={"start_state": {"right": q}})`
+  before physics settling and observation buffering. Each value is a six-element vector in radians.
 * Initial states: lift — red uniformly in the right box with 2 cm margin, yaw U(−45°,45°) (green parked off-camera at
   (0.55,-1.1)). stack — red & green in the right box (2 cm margin), center distance ≥ 5 cm. sort — red & green in the middle box
-  (2 cm margin), ≥ 4.5 cm apart. All yaws U(−45°,45°).
+  (2 cm margin), ≥ 4.5 cm apart. All yaws U(−45°,45°). Sampling also checks the rotated footprint of
+  each cube and a minimum separation of two circumscribed radii for a 17 mm half-width.
 * Success: **lift** lowest cube corner ≥ 5 cm above the table. **stack** red–green xy offset < 1.5 cm, |z gap − (h_r+h_g)| < 4 mm,
-  red touching green, red touching no robot geom, green resting on the table, red speed < 5 cm/s — for 10 consecutive steps.
-  **sort** red center inside the right box inner region and green center inside the left box, both resting on the table
-  (|z−h| < 4 mm, speed < 5 cm/s, table contact) and touching no robot geom — for 3 consecutive steps.
+  red touching green, red touching no robot geom, green resting on the table, red speed < 5 cm/s for 0.5 s.
+  **sort** requires the full rotated footprints inside the corresponding boxes (red right, green left), both resting
+  on the table (|z−h| < 4 mm, speed < 5 cm/s, table contact) and released for at least 0.15 s.
+  At 20 Hz Stack and Sort require 10 and 3 consecutive frames respectively. At 30 Hz they require 15 and 5.
+  The environment alternates 16 and 17 physics substeps at 30 Hz to avoid accumulating timing error.
 
 ## Cameras
 

@@ -1,7 +1,7 @@
 """Build the MuJoCo MJCF model of the dual SO-101 tabletop scene directly from the reference URDF.
 
 The URDF kinematics/inertials are converted body-by-body (two copies with prefixes `left/` and `right/`).
-Robot meshes are visual-only; contact with cubes/table uses hand-placed primitive pads on the two jaws plus
+Robot meshes optionally collide with the opposite arm. Cube/table contacts use primitive pads on the two jaws plus
 a few boxes approximating the gripper housing (much more stable grasps than mesh convex hulls).
 """
 from __future__ import annotations
@@ -68,9 +68,13 @@ def _mesh_name(fname):
     return os.path.splitext(os.path.basename(fname))[0]
 
 
-def _arm_xml(prefix: str, base_pos, base_quat=(1, 0, 0, 0)) -> str:
+def _arm_xml(prefix: str, base_pos, base_quat=(1, 0, 0, 0), *, arm_contacts=False) -> str:
     links, joints, children = _load_urdf()
     out = []
+    # Only the opposite arm can contact a link's convex mesh. Table and cube
+    # contacts still use the original pads/hulls; no new self collisions.
+    own, other = (8, 16) if prefix == "left/" else (16, 8)
+    pair_mask = f'contype="{own}" conaffinity="{other}" ' if arm_contacts else ""
 
     def link_geoms(lname, indent):
         l = links[lname]
@@ -82,7 +86,7 @@ def _arm_xml(prefix: str, base_pos, base_quat=(1, 0, 0, 0)) -> str:
                 continue
             mat = vis.find("material").get("name") if vis.find("material") is not None else "printed"
             mat = "servo" if mat == "sts3215" else "printed"
-            s.append(f'{indent}<geom class="visual" type="mesh" mesh="{_mesh_name(mesh.get("filename"))}" '
+            s.append(f'{indent}<geom class="visual" {pair_mask}type="mesh" mesh="{_mesh_name(mesh.get("filename"))}" '
                      f'material="{mat}" pos="{_fmt(xyz)}" quat="{_fmt(_quat_from_rpy(rpy))}"/>')
         inert = l.find("inertial")
         if inert is not None:
@@ -154,7 +158,7 @@ def _arm_xml(prefix: str, base_pos, base_quat=(1, 0, 0, 0)) -> str:
     return "\n".join(out)
 
 
-def build_mjcf(offwidth: int = 1280, offheight: int = 1024) -> str:
+def build_mjcf(offwidth: int = 1280, offheight: int = 1024, *, arm_contacts=False) -> str:
     # macOS archive copies can add AppleDouble sidecars (._*.stl).
     meshes = sorted(f for f in os.listdir(MESH_DIR) if not f.startswith(".") and f.endswith(".stl"))
     mesh_assets = "\n".join(f'    <mesh name="{os.path.splitext(f)[0]}" file="{f}"/>' for f in meshes)
@@ -171,8 +175,8 @@ def build_mjcf(offwidth: int = 1280, offheight: int = 1024) -> str:
     qf = Rot.from_matrix(Rmj).as_quat()
     front_quat = [qf[3], qf[0], qf[1], qf[2]]
 
-    left = _arm_xml("left/", L.ROBOT_BASE["left"])
-    right = _arm_xml("right/", L.ROBOT_BASE["right"])
+    left = _arm_xml("left/", L.ROBOT_BASE["left"], arm_contacts=arm_contacts)
+    right = _arm_xml("right/", L.ROBOT_BASE["right"], arm_contacts=arm_contacts)
     h = L.CUBE_HALF
     xml = f"""<mujoco model="so101_dual_tabletop">
   <compiler angle="radian" meshdir="{MESH_DIR}" autolimits="true"/>

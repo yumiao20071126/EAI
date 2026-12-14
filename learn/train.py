@@ -56,6 +56,7 @@ class TrainConfig:
     pad_weight: float = 1.0                  # weight of padded (beyond episode end) chunk steps
     chunk_decay: float = 0.0                 # w_k = exp(-decay k)
     state_noise: float = 0.0                 # Gaussian noise added to normalized proprio input (train only)
+    recovery_noise_rad: float = 0.0          # perturb arm angles and adjust relative labels to keep absolute goals
     log_every: int = 100
     save_every_epochs: int = 5
     # policy execution defaults written into the checkpoint
@@ -75,8 +76,33 @@ def _loss_fn(pred, target, kind):
     return F.smooth_l1_loss(pred, target, reduction="none", beta=0.5)
 
 
+def recovery_sample(state, relative, noise, right_only, bounds=None):
+    """Jitter the input while preserving the absolute path and reachable first step."""
+    if bounds is not None:
+        lower, upper, step = (value.to(state) for value in bounds)
+        first = relative[:, 0]
+        noise = noise.clamp(min=torch.maximum(lower - state, first - step),
+                            max=torch.minimum(upper - state, first + step))
+    noise = noise.clone()
+    noise[:, 5::6] = 0  # jaw commands are absolute
+    if right_only:
+        noise[:, :6] = 0
+    return state + noise, relative - noise[:, None]
+
+
 def load_checkpoint(path: str, map_location="cpu") -> Dict:
-    return torch.load(path, map_location=map_location, weights_only=False)
+    # Historical normalization statistics are NumPy float32 arrays. Allow just
+    # that representation, without falling back to unrestricted pickle loading.
+    try:
+        from numpy._core.multiarray import _reconstruct
+    except ImportError:
+        from numpy.core.multiarray import _reconstruct
+    with torch.serialization.safe_globals([
+        np.ndarray, np.dtype, type(np.dtype("float32")), _reconstruct,
+        (_reconstruct, "numpy.core.multiarray._reconstruct"),
+        (_reconstruct, "numpy._core.multiarray._reconstruct"),
+    ]):
+        return torch.load(path, map_location=map_location, weights_only=True)
 
 
 def build_model_from_ckpt(ck: Dict, use_ema: bool = True) -> Tuple[Policy, Normalizer]:
@@ -109,6 +135,8 @@ class _EMA:
 
 def train(cfg: TrainConfig) -> Dict:
     t_start = time.time()
+    if not math.isfinite(cfg.recovery_noise_rad) or cfg.recovery_noise_rad < 0:
+        raise ValueError("Expected nonnegative finite recovery noise")
     torch.set_num_threads(cfg.num_threads)
     torch.manual_seed(cfg.seed)
     rng = np.random.default_rng(cfg.seed)
@@ -118,7 +146,12 @@ def train(cfg: TrainConfig) -> Dict:
         raise ValueError("--data-dirs required")
 
     ds = ChunkDataset(cfg.data_dirs, dataclasses.replace(cfg.data, chunk=cfg.model.chunk), verbose=cfg.verbose)
+    tasks = sorted({e["task"] for e in ds.ep_meta})
+    if cfg.right_only and "sort" in tasks:
+        raise ValueError("Sort requires a dual-arm model")
     tr_idx, va_idx = ds.split_episodes(cfg.val_frac, seed=cfg.seed)
+    if not len(tr_idx):
+        raise ValueError("No training frames left after splitting episodes")
     init = load_checkpoint(cfg.init_ckpt) if cfg.init_ckpt else None
     aux_dim = ds.aux.shape[1] if cfg.aux_weight > 0 else 0
     mcfg = dataclasses.replace(cfg.model, cameras=tuple(ds.cameras), image_size=tuple(ds.image_size), aux_dim=aux_dim)
@@ -128,6 +161,12 @@ def train(cfg: TrainConfig) -> Dict:
         mcfg = ModelConfig(**{k: (tuple(v) if isinstance(v, list) else v) for k, v in icfg.items()})
         if tuple(mcfg.cameras) != tuple(ds.cameras):
             raise ValueError(f"init ckpt cameras {mcfg.cameras} != data cameras {ds.cameras}")
+        if tuple(mcfg.image_size) != tuple(ds.image_size) or mcfg.chunk != ds.cfg.chunk:
+            raise ValueError("Initialization checkpoint has incompatible resolution or horizon")
+        if cfg.keep_stats and init.get("meta", {}).get("joint_targets", "original") != cfg.data.joint_targets:
+            raise ValueError("Cannot reuse normalization across different target conventions")
+        if init.get("meta", {}).get("task") not in (None, *tasks):
+            raise ValueError("Initialization checkpoint task does not match training data")
         aux_dim = mcfg.aux_dim
         if mcfg.aux_dim and mcfg.aux_dim != ds.aux.shape[1]:
             raise ValueError(f"aux dim mismatch: ckpt {mcfg.aux_dim} vs data {ds.aux.shape[1]}")
@@ -159,8 +198,15 @@ def train(cfg: TrainConfig) -> Dict:
         return cfg.lr * (cfg.min_lr_frac + (1 - cfg.min_lr_frac) * 0.5 * (1 + math.cos(math.pi * p)))
 
     K = mcfg.chunk
+    recovery_bounds = None
+    if cfg.recovery_noise_rad and cfg.data.joint_targets != "original":
+        from learn.joint_space import STEP, limits
+        recovery_bounds = tuple(torch.tensor(x, dtype=torch.float32, device=device) for x in (*limits(), STEP))
     kw = torch.exp(-cfg.chunk_decay * torch.arange(K, dtype=torch.float32)).view(1, K, 1)
-    meta = {"right_only": cfg.right_only, "n_params": count_params(model), "frames": ds.num_frames, "train_frames": len(tr_idx), "val_frames": len(va_idx),
+    meta = {"task": tasks[0] if len(tasks) == 1 else None,
+            "unreachable_frames": int((~ds.reachable).sum()),
+            "right_only": cfg.right_only, "joint_targets": cfg.data.joint_targets,
+            "n_params": count_params(model), "frames": ds.num_frames, "train_frames": len(tr_idx), "val_frames": len(va_idx),
             "episodes": len(ds.ep_len), "device": str(device), "steps_per_epoch": steps_per_epoch,
             "aux_keys": ds.aux_keys if aux_dim else [], "data_dirs": list(cfg.data_dirs)}
     write_json(out / "config.json", {"train": dataclasses.asdict(cfg), "model": dataclasses.asdict(mcfg), "meta": meta})
@@ -175,11 +221,15 @@ def train(cfg: TrainConfig) -> Dict:
         imgs = b["images"].float().div_(255.0)
         if train_mode:
             imgs = augment_images(imgs, cfg.aug)
-        s = norm.norm(b["state"], "state")
+        observed, relative = b["state"], b["target"]
+        if train_mode and cfg.recovery_noise_rad:
+            noise = torch.randn_like(observed) * cfg.recovery_noise_rad
+            observed, relative = recovery_sample(observed, relative, noise, cfg.right_only, recovery_bounds)
+        s = norm.norm(observed, "state")
         if train_mode and cfg.state_noise > 0:
             s = s + torch.randn_like(s) * cfg.state_noise
         o = mdl(imgs, s, b["task"])
-        tgt = norm.norm(b["target"], "act")
+        tgt = norm.norm(relative, "act")
         w = kw.to(tgt.device) * (torch.where(b["pad"], cfg.pad_weight, 1.0) * b["valid"].float()).unsqueeze(-1)
         active = slice(6, None) if cfg.right_only else slice(None)
         diff = _loss_fn(o["action"][..., active], tgt[..., active], cfg.loss)
@@ -190,8 +240,8 @@ def train(cfg: TrainConfig) -> Dict:
             l_aux = F.mse_loss(o["aux"], norm.norm(b["aux"], "aux"))
             loss = loss + cfg.aux_weight * l_aux
         with torch.no_grad():
-            pred_abs = from_rel(norm.unnorm(o["action"][:, 0:1], "act"), b["state"])
-            tgt_abs = from_rel(b["target"][:, 0:1], b["state"])
+            pred_abs = from_rel(norm.unnorm(o["action"][:, 0:1], "act"), observed)
+            tgt_abs = from_rel(relative[:, 0:1], observed)
             err0 = (pred_abs[..., active] - tgt_abs[..., active]).abs().mean()
         return loss, {"loss": loss.item(), "act": l_act.item(), "aux": l_aux.item(), "err0_rad": err0.item()}
 

@@ -23,6 +23,6 @@ export MUJOCO_GL=egl PYOPENGL_PLATFORM=egl
 export MPLCONFIGDIR="$PWD/work/mpl-$SLURM_JOB_ID"
 export PYTHONDONTWRITEBYTECODE=1
 out="$HOME/storage/eai-track1/$(basename "$PWD")/results"
-mkdir -p "$out/$task" "$MPLCONFIGDIR"
+mkdir -p "$MPLCONFIGDIR"
 hostname
 srun python -m cluster.train_suite "$stage" "$task" "$PWD/work" "$out"
