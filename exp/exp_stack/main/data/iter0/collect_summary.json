@@ -1,0 +1,51 @@
+{
+  "episodes": 296,
+  "successes": 265,
+  "success_rate": 0.8952702702702703,
+  "frames": 41522,
+  "mean_steps": 140.27702702702703,
+  "n_real": 150,
+  "disk_mb": 307.2323751449585,
+  "config": {
+    "task": "stack",
+    "out_dir": "exp/exp_stack/main/data/iter0",
+    "seed_start": 10000,
+    "num_episodes": 300,
+    "actor": "dart",
+    "noise_std": 0.02,
+    "noise_corr": 0.0,
+    "noise_scale_range": [
+      0.5,
+      1.5
+    ],
+    "noise_gripper_std": 0.0,
+    "noise_in_mixture": false,
+    "student_ckpt": null,
+    "beta": 0.5,
+    "student_n_exec": null,
+    "student_temporal_ensemble": null,
+    "perturb": "mix",
+    "image_size": [
+      96,
+      128
+    ],
+    "render_full_res": false,
+    "cameras": null,
+    "max_steps": null,
+    "backend": "so101sim",
+    "img_format": "jpg",
+    "jpeg_quality": 90,
+    "store_aux": true,
+    "overwrite": false,
+    "num_workers": 6,
+    "stop_after_success_steps": 0,
+    "verbose": true
+  },
+  "new_episodes": 296,
+  "errors": 4,
+  "wall_time_s": 315.17399168014526,
+  "cameras": [
+    "front",
+    "right_wrist"
+  ]
+}

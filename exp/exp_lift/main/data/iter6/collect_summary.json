@@ -1,0 +1,51 @@
+{
+  "episodes": 300,
+  "successes": 300,
+  "success_rate": 1.0,
+  "frames": 13157,
+  "mean_steps": 43.85666666666667,
+  "n_real": 150,
+  "disk_mb": 95.29488372802734,
+  "config": {
+    "task": "lift",
+    "out_dir": "exp/exp_lift/main/data/iter6",
+    "seed_start": 7000,
+    "num_episodes": 300,
+    "actor": "student",
+    "noise_std": 0.02,
+    "noise_corr": 0.0,
+    "noise_scale_range": [
+      0.5,
+      1.5
+    ],
+    "noise_gripper_std": 0.0,
+    "noise_in_mixture": false,
+    "student_ckpt": "exp/exp_lift/main/ckpt/iter5/ckpt_last.pt",
+    "beta": 0.0,
+    "student_n_exec": null,
+    "student_temporal_ensemble": null,
+    "perturb": "mix",
+    "image_size": [
+      96,
+      128
+    ],
+    "render_full_res": false,
+    "cameras": null,
+    "max_steps": null,
+    "backend": "so101sim",
+    "img_format": "jpg",
+    "jpeg_quality": 90,
+    "store_aux": true,
+    "overwrite": false,
+    "num_workers": 6,
+    "stop_after_success_steps": 0,
+    "verbose": true
+  },
+  "new_episodes": 300,
+  "errors": 0,
+  "wall_time_s": 32.38890218734741,
+  "cameras": [
+    "front",
+    "right_wrist"
+  ]
+}

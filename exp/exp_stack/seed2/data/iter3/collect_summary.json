@@ -1,0 +1,51 @@
+{
+  "episodes": 150,
+  "successes": 144,
+  "success_rate": 0.96,
+  "frames": 15230,
+  "mean_steps": 101.53333333333333,
+  "n_real": 75,
+  "disk_mb": 115.57551097869873,
+  "config": {
+    "task": "stack",
+    "out_dir": "exp/exp_stack/seed2/data/iter3",
+    "seed_start": 13600,
+    "num_episodes": 150,
+    "actor": "mixture",
+    "noise_std": 0.02,
+    "noise_corr": 0.0,
+    "noise_scale_range": [
+      0.5,
+      1.5
+    ],
+    "noise_gripper_std": 0.0,
+    "noise_in_mixture": false,
+    "student_ckpt": "exp/exp_stack/seed2/ckpt/iter2/ckpt_last.pt",
+    "beta": 0.125,
+    "student_n_exec": null,
+    "student_temporal_ensemble": null,
+    "perturb": "mix",
+    "image_size": [
+      96,
+      128
+    ],
+    "render_full_res": false,
+    "cameras": null,
+    "max_steps": null,
+    "backend": "so101sim",
+    "img_format": "jpg",
+    "jpeg_quality": 90,
+    "store_aux": true,
+    "overwrite": false,
+    "num_workers": 2,
+    "stop_after_success_steps": 0,
+    "verbose": true
+  },
+  "new_episodes": 150,
+  "errors": 0,
+  "wall_time_s": 78.48226499557495,
+  "cameras": [
+    "front",
+    "right_wrist"
+  ]
+}
