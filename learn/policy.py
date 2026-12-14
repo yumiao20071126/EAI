@@ -93,7 +93,10 @@ class LearnedPolicy:
         tid = torch.tensor([TASKS.index(task) if task in TASKS else 0], device=self.device)
         o = self.model(imgs, self.norm.norm(s, "state"), tid)
         rel = self.norm.unnorm(o["action"], "act")
-        return from_rel(rel, s)[0].cpu().numpy().astype(np.float32)
+        targets = from_rel(rel, s)[0].cpu().numpy().astype(np.float32)
+        if self.meta.get("right_only", False):
+            targets[:, :6] = s[0, :6].cpu().numpy()
+        return targets
 
     def _te_step(self, obs: Dict) -> np.ndarray:
         chunk = self.predict_chunk(obs)

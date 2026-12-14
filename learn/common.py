@@ -38,7 +38,8 @@ def setup_env_vars(num_threads: int = 1, pick_egl_device: bool = True) -> None:
     unless MUJOCO_EGL_DEVICE_ID is already set."""
     os.environ.setdefault("MUJOCO_GL", "egl")
     os.environ.setdefault("PYOPENGL_PLATFORM", "egl")
-    if pick_egl_device and os.environ.get("MUJOCO_GL") == "egl" and "MUJOCO_EGL_DEVICE_ID" not in os.environ:
+    if (pick_egl_device and not os.environ.get("SLURM_JOB_ID")
+            and os.environ.get("MUJOCO_GL") == "egl" and "MUJOCO_EGL_DEVICE_ID" not in os.environ):
         free = gpu_free_mb()
         if free:
             os.environ["MUJOCO_EGL_DEVICE_ID"] = str(max(free, key=lambda i: free[i]))

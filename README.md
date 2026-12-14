@@ -7,3 +7,4 @@ Track 1 · 双臂 SO-101
 - [期中成果及后续实验计划](docs/track1-sim2real-plan.md) · 包含 checkpoint 路径与哈希。
 - [第二轮实验结论](results/ROUND2_CONCLUSIONS.md)
 - [集群环境与单卡验证](docs/cluster.md)
+- [三任务训练参数、作业号和输出路径](docs/training.md)

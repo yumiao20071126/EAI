@@ -42,6 +42,8 @@ class TrainConfig:
     ema: float = 0.995                       # EMA of weights (0 = off); policy uses EMA weights
     val_frac: float = 0.05                   # held-out episodes for val loss
     device: str = "auto"                     # auto | cpu | cuda | cuda:N  (auto = GPU only if enough free memory)
+    require_cuda: bool = False               # fail instead of consuming a GPU allocation on CPU
+    right_only: bool = False                 # no loss on the padded left arm of single-arm data
     gpu_mem_cap_mb: int = 1100
     num_threads: int = 8
     seed: int = 0
@@ -138,6 +140,8 @@ def train(cfg: TrainConfig) -> Dict:
     else:
         model = Policy(mcfg)
     device = pick_device(cfg.device, cfg.gpu_mem_cap_mb, verbose=cfg.verbose)
+    if cfg.require_cuda and device.type != "cuda":
+        raise RuntimeError("CUDA unavailable in the allocated GPU job")
     model.to(device)
     opt = torch.optim.AdamW(model.parameters(), lr=cfg.lr, weight_decay=cfg.weight_decay)
     ema = _EMA(model, cfg.ema) if cfg.ema > 0 else None
@@ -156,7 +160,7 @@ def train(cfg: TrainConfig) -> Dict:
 
     K = mcfg.chunk
     kw = torch.exp(-cfg.chunk_decay * torch.arange(K, dtype=torch.float32)).view(1, K, 1)
-    meta = {"n_params": count_params(model), "frames": ds.num_frames, "train_frames": len(tr_idx), "val_frames": len(va_idx),
+    meta = {"right_only": cfg.right_only, "n_params": count_params(model), "frames": ds.num_frames, "train_frames": len(tr_idx), "val_frames": len(va_idx),
             "episodes": len(ds.ep_len), "device": str(device), "steps_per_epoch": steps_per_epoch,
             "aux_keys": ds.aux_keys if aux_dim else [], "data_dirs": list(cfg.data_dirs)}
     write_json(out / "config.json", {"train": dataclasses.asdict(cfg), "model": dataclasses.asdict(mcfg), "meta": meta})
@@ -177,7 +181,9 @@ def train(cfg: TrainConfig) -> Dict:
         o = mdl(imgs, s, b["task"])
         tgt = norm.norm(b["target"], "act")
         w = kw.to(tgt.device) * (torch.where(b["pad"], cfg.pad_weight, 1.0) * b["valid"].float()).unsqueeze(-1)
-        l_act = (_loss_fn(o["action"], tgt, cfg.loss) * w).sum() / (w.expand_as(tgt).sum().clamp_min(1.0))
+        active = slice(6, None) if cfg.right_only else slice(None)
+        diff = _loss_fn(o["action"][..., active], tgt[..., active], cfg.loss)
+        l_act = (diff * w).sum() / w.expand_as(diff).sum().clamp_min(1.0)
         loss = l_act
         l_aux = torch.zeros((), device=tgt.device)
         if aux_dim and "aux" in o:
@@ -186,7 +192,7 @@ def train(cfg: TrainConfig) -> Dict:
         with torch.no_grad():
             pred_abs = from_rel(norm.unnorm(o["action"][:, 0:1], "act"), b["state"])
             tgt_abs = from_rel(b["target"][:, 0:1], b["state"])
-            err0 = (pred_abs - tgt_abs).abs().mean()
+            err0 = (pred_abs[..., active] - tgt_abs[..., active]).abs().mean()
         return loss, {"loss": loss.item(), "act": l_act.item(), "aux": l_aux.item(), "err0_rad": err0.item()}
 
     def run_val(mdl):
@@ -234,6 +240,8 @@ def train(cfg: TrainConfig) -> Dict:
                 gn = torch.nn.utils.clip_grad_norm_(model.parameters(), cfg.grad_clip)
                 opt.step()
             except torch.cuda.OutOfMemoryError:
+                if cfg.require_cuda:
+                    raise
                 print("[train] CUDA OOM -> falling back to CPU", flush=True)
                 device = torch.device("cpu")
                 torch.cuda.empty_cache()
