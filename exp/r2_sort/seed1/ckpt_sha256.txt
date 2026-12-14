@@ -1,2 +1,0 @@
-2023815319db5e154f50717fa3abe8221e1fedc7f79ac31d9ba410a55594c998  exp/r2_sort/seed1/ckpt/iter0/ckpt_last.pt
-51e46b438c9d82622fc56b2494387633babc754f744560aac2bea9c6ae0173e1  exp/r2_sort/seed1/ckpt/iter6/ckpt_last.pt

@@ -1,9 +1,0 @@
-{
- "ckpt": "exp/teacher_v2/ab_stack_v1/ckpt/iter1/ckpt_last.pt",
- "data": "exp/teacher_v2/ab_stack_v1/data/iter2",
- "n_frames": 3000,
- "sign_agreement": 0.5616666666666666,
- "near_zero_pred_frac": 0.29033333333333333,
- "median_abs_pred": 0.018627658486366272,
- "label_pos_frac": 0.5763333333333334
-}
