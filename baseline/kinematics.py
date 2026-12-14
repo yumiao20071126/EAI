@@ -7,13 +7,14 @@ does not know about).
 from __future__ import annotations
 
 import os
+from pathlib import Path
 import xml.etree.ElementTree as ET
 
 import numpy as np
 
 URDF_PATH = os.environ.get(
     "SO101_URDF",
-    "/home/qhhu/yushi/track1_details/track1_reference_scripts/assets/SO101/so101.urdf",
+    str(Path(__file__).resolve().parents[1] / "track1_reference_scripts/assets/SO101/so101.urdf"),
 )
 ARM_JOINTS = ["shoulder_pan", "shoulder_lift", "elbow_flex", "wrist_flex", "wrist_roll"]
 
@@ -155,13 +156,14 @@ class IKSolver:
         r[6] = w_yaw * np.dot(x, n_des)
         r[7] = w_yaw * 0.1 * (1.0 - np.dot(x, c_des))
         J = np.empty((8, 5))
-        for i in range(5):
-            w = axes[i]
-            J[0:3, i] = w_pos * np.cross(w, p - origins[i])
-            J[3:6, i] = w_ori * np.cross(w, z)
-            dx = np.cross(w, x)
-            J[6, i] = w_yaw * np.dot(dx, n_des)
-            J[7, i] = -w_yaw * 0.1 * np.dot(dx, c_des)
+        # Batch the five axes. Repeated small np.cross calls dominate the
+        # look-at and grasp searches inside a single console callback.
+        w = np.asarray(axes)
+        J[0:3] = w_pos * np.cross(w, p - origins).T
+        J[3:6] = w_ori * np.cross(w, z).T
+        dx = np.cross(w, x)
+        J[6] = w_yaw * (dx @ n_des)
+        J[7] = -w_yaw * 0.1 * (dx @ c_des)
         return r, J, p, z
 
     def solve(self, p_des, a_des, c_des, q_seeds, w_pos=100.0, w_ori=1.0, w_yaw=1.0, max_iter=80, tol=1e-10,

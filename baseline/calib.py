@@ -3,14 +3,18 @@ front-camera intrinsics (handout), nominal front-camera pose, robot base placeme
 box regions. Nothing here depends on the per-episode perturbation."""
 import math
 import sys
+from pathlib import Path
 
 import numpy as np
 
-sys.path.insert(0, "/home/qhhu/yushi/proj")
-from so101sim import layout as L  # noqa: E402
-
-from kinematics import make_T  # noqa: E402
-from policy import R_SAPIEN_CV, Calibration  # noqa: E402
+if not __package__:  # Legacy scripts run directly from baseline/.
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from kinematics import make_T
+    from policy import R_SAPIEN_CV, Calibration
+else:
+    from .kinematics import make_T
+    from .policy import R_SAPIEN_CV, Calibration
+from so101sim import layout as L
 
 
 def calibration_from_layout() -> Calibration:

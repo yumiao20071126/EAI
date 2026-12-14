@@ -19,6 +19,8 @@ htmlcov/
 .vscode/
 .DS_Store
 Thumbs.db
+/output/track1_visual_ik.zip
+/output/track1_visual_ik_demo.mp4
 
 # Training data, checkpoints and per-episode output
 /exp/**/ckpt/

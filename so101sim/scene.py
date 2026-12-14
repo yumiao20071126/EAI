@@ -15,7 +15,8 @@ from scipy.spatial.transform import Rotation as Rot
 from . import layout as L
 
 PKG_DIR = os.path.dirname(os.path.abspath(__file__))
-URDF_PATH = "/home/qhhu/yushi/track1_details/track1_reference_scripts/assets/SO101/so101.urdf"
+URDF_PATH = os.environ.get("SO101_URDF", os.path.join(
+    os.path.dirname(PKG_DIR), "track1_reference_scripts", "assets", "SO101", "so101.urdf"))
 MESH_DIR = os.path.join(PKG_DIR, "assets", "meshes")
 
 ARM_JOINTS = ["shoulder_pan", "shoulder_lift", "elbow_flex", "wrist_flex", "wrist_roll", "gripper"]

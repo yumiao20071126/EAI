@@ -1,12 +1,22 @@
-"""SO-101 dual-arm tabletop simulator (MuJoCo). See README.md."""
+"""Keep the board layout importable on the console without installing MuJoCo."""
 import os as _os
+import sys as _sys
+from importlib import import_module as _import_module
 
-_os.environ.setdefault("MUJOCO_GL", "egl")
+from . import layout
 
-from .env import HOME, GRIPPER_OPEN, GRIPPER_CLOSED, PerturbConfig, SO101Env, make_env  # noqa: E402
-from . import layout  # noqa: E402
+if _sys.platform.startswith("linux"):
+    _os.environ.setdefault("MUJOCO_GL", "egl")
+elif _sys.platform == "darwin":
+    _os.environ.setdefault("MUJOCO_GL", "cgl")
 
-try:
-    from .expert import make_expert  # noqa: E402
-except ImportError:  # pragma: no cover
-    pass
+__all__ = ["layout", "make_expert", "HOME", "GRIPPER_OPEN", "GRIPPER_CLOSED",
+           "PerturbConfig", "SO101Env", "make_env"]
+
+def __getattr__(name):
+    if name not in __all__:
+        raise AttributeError(name)
+    module = ".expert" if name == "make_expert" else ".env"
+    value = getattr(_import_module(module, __name__), name)
+    globals()[name] = value
+    return value

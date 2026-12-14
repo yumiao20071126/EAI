@@ -1,0 +1,19 @@
+{
+  "auto_register": true,
+  "right": {
+    "rotate_wrist_180": true,
+    "urdf_offset_deg": [-2.93, 0.52, -9.45, -1.64, -0.15],
+    "gripper_pct": [20.5, 31.0, 46.0],
+    "base_shift_mm": [0, 0, 0],
+    "wrist_rpy_deg": [0, 0, 0],
+    "wrist_shift_mm": [0, 0, 0]
+  },
+  "left": {
+    "rotate_wrist_180": true,
+    "urdf_offset_deg": [-1.08, -0.77, -4.75, -5.34, -0.02],
+    "gripper_pct": [14.0, 27.8, 44.0],
+    "base_shift_mm": [0, 0, 0],
+    "wrist_rpy_deg": [0, 0, 0],
+    "wrist_shift_mm": [0, 0, 0]
+  }
+}

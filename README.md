@@ -1,1 +1,9 @@
 # EAI
+
+Track 1 · 双臂 SO-101
+
+- [视觉 IK 部署和现场预检](docs/visual-ik.md) · 控制台选择根目录 `dummy_eval.py`，用 `python -m sim2real.bundle` 生成便携包。
+- [真实演示与闭环验证记录](docs/ik-validation.md) · 区分录像检查、MuJoCo 成功判据和真机测试。
+- [期中成果及后续实验计划](docs/track1-sim2real-plan.md) · 包含 checkpoint 路径与哈希。
+- [第二轮实验结论](results/ROUND2_CONCLUSIONS.md)
+- [集群环境与单卡验证](docs/cluster.md)

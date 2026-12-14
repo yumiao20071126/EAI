@@ -1,0 +1,3 @@
+# Runtime for the visual policy; install in the same interpreter as the course console.
+numpy>=1.26,<3
+opencv-python-headless==4.11.0.86

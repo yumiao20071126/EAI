@@ -18,9 +18,14 @@ import math
 
 import numpy as np
 
-from kinematics import IKSolver, SO101Kinematics
-from perception import (CUBE_SIZE, Camera, color_mask, detect_cubes, estimate_cube_from_contour, find_blobs,
-                        wrap_quarter)
+if __package__:
+    from .kinematics import IKSolver, SO101Kinematics
+    from .perception import (CUBE_SIZE, Camera, color_mask, detect_cubes, estimate_cube_from_contour,
+                             find_blobs, wrap_quarter)
+else:  # Legacy eval_baseline.py imports policy as a top-level module.
+    from kinematics import IKSolver, SO101Kinematics
+    from perception import (CUBE_SIZE, Camera, color_mask, detect_cubes, estimate_cube_from_contour,
+                            find_blobs, wrap_quarter)
 
 HZ = 20.0
 ARMS = ("left", "right")
