@@ -16,6 +16,13 @@ from sim2real.calibration import load_profile
 
 
 class TrainingJobTests(unittest.TestCase):
+    def test_macos_mesh_metadata_is_ignored(self):
+        from so101sim.scene import build_mjcf
+        with patch("so101sim.scene.os.listdir", return_value=["link.stl", "._link.stl"]):
+            xml = build_mjcf()
+        self.assertIn('file="link.stl"', xml)
+        self.assertNotIn("._link.stl", xml)
+
     def test_camera_and_label_config(self):
         for task in ("lift", "stack", "sort"):
             cfg = parameters(task, ["inputs"], "output")

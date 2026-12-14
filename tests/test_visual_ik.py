@@ -78,6 +78,44 @@ class PolicyTests(unittest.TestCase):
         assert_allclose(self.policy.get_actions(observation("stack"))[0], RIGHT)
         self.assertEqual(self.policy.controller.task, "stack")
 
+    def test_v2_normalized_keeps_physical_units_and_jaw(self):
+        for task in ("lift", "stack", "sort"):
+            mode = "dual_arm" if task == "sort" else "single_arm"
+            deg, native = (DummyPolicy(DummyPolicyConfig(mode)) for _ in range(2))
+            left = np.array([2559, 2369, 2214, 2273, 4095])
+            right = np.array([2558, 2318, 2227, 2380, 4095])
+            scales = {s + "_arm": np.r_[span * 360 / 4095 / 200, 1.]
+                      for s, span in (("left", left), ("right", right))}
+            native.enable_normalized()
+            native.set_normalized_scales(scales)
+            obs = observation(task)
+            # Use a consistent RGB scene for startup and check a moving trajectory.
+            for _ in range(15):
+                inputs = {**obs, "state": {s: q / scales[s] for s, q in obs["state"].items()}}
+                a = deg.get_action(obs).reshape(-1, 6)
+                b = native.get_action(inputs).reshape(-1, 6)
+                for i, side in enumerate(native.sides):
+                    assert_allclose(a[i], b[i] * scales[side + "_arm"], atol=1e-4)
+                    obs["state"][side + "_arm"] = a[i].copy()
+
+    def test_v2_missing_lift_scale_fails_closed(self):
+        self.policy.enable_normalized()
+        with patch.object(sys, "argv", ["robot_console.py"]), patch.dict(os.environ, TRACK1_LIFT_CALIBRATION=""):
+            with self.assertRaisesRegex(ValueError, "TRACK1_LIFT_CALIBRATION"):
+                self.policy.get_actions(observation("lift"))
+
+    def test_v2_lift_calibration_and_bad_scales(self):
+        self.policy.enable_normalized()
+        filename = ROOT / "track1_reference_scripts/calibration/robot_joints/eai-robot-bi-follower_right.json"
+        with patch.object(sys, "argv", ["robot_console.py"]), patch.dict(os.environ, TRACK1_LIFT_CALIBRATION=str(filename)):
+            self.policy.get_actions(observation("lift"))
+        self.assertAlmostEqual(self.policy.scales[0, 0], 2588 * 360 / 4095 / 200)
+        self.policy.reset()
+        self.assertFalse(self.policy.normalized)
+        self.policy.enable_normalized()
+        with self.assertRaises(ValueError):
+            self.policy.set_normalized_scales({"right_arm": np.zeros(6)})
+
     def test_invalid_inputs(self):
         for change in ({"prompt": "do something"}, {"prompt": "lift and stack"},
                        {"state": {"right_arm": np.full(6, np.nan)}},

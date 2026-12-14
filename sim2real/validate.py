@@ -28,7 +28,16 @@ def run(task, spec, adapter, seed, condition, budget, capture=None):
     env = make_env(task, image_size=None, cameras=cams, max_steps=RATE * budget,
                    perturb=getattr(PerturbConfig, condition)())
     try:
-        adapter.reset(task)
+        if hasattr(adapter, "set_normalized_scales"):
+            from console_simulation import SIMULATED_SPANS
+            from robot_console import normalized_scale
+            scales = {s + "_arm": normalized_scale(SIMULATED_SPANS[s + "_arm"]) for s in sides}
+            adapter.reset(task, normalized=True)
+            # The harness knows both simulated calibrations, including Lift.
+            adapter.set_normalized_scales(scales)
+        else:
+            scales = {s + "_arm": np.ones(6) for s in sides}
+            adapter.reset(task)
         env.reset(seed=seed)
         for side in sides:
             q = profile.arms[side].to_ik(spec.homes[side + "_arm"])
@@ -49,7 +58,8 @@ def run(task, spec, adapter, seed, condition, budget, capture=None):
                 images[key] = images[key][::-1, ::-1].copy()
             if task != "sort":
                 images["wrist"] = images.pop("right_wrist")
-            state = {s + "_arm": profile.arms[s].to_console(obs["state"][s + "_arm"]).astype(np.float32)
+            state = {s + "_arm": (profile.arms[s].to_console(obs["state"][s + "_arm"]) /
+                                   scales[s + "_arm"]).astype(np.float32)
                      for s in sides}
             raw = []
             begin = time.perf_counter()
@@ -58,8 +68,9 @@ def run(task, spec, adapter, seed, condition, budget, capture=None):
             milliseconds.append(1000 * (time.perf_counter() - begin))
             if not np.array_equal(command, raw[0]):
                 raise AssertionError("Console clipped output")
-            command = command.reshape(len(sides), 6)
-            delta = np.abs(command - last) if last is not None else np.abs(command - list(state.values()))
+            units = np.stack(list(scales.values()))
+            command = command.reshape(len(sides), 6) * units
+            delta = np.abs(command - last) if last is not None else np.abs(command - np.stack(list(state.values())) * units)
             if np.any(delta > MAX_STEP + 1e-4):
                 raise AssertionError("Step bound violated")
             if len(sides) == 2 and np.all(np.max(delta, axis=1) > 1e-4):

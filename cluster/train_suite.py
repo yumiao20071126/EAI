@@ -20,7 +20,9 @@ from cluster.prepare_real import SIZE
 
 TASKS = ("lift", "stack", "sort")
 LOW = (96, 128)
-WORKERS = 4
+# One renderer per card. Simultaneous EGL context creation from four spawned
+# processes stalled on the cluster, while a single renderer completed 12 steps.
+WORKERS = 1
 
 
 def parameters(task, paths, dest, size=SIZE, init=None, epochs=16, lr=3e-4):
@@ -72,6 +74,10 @@ class Suite:
                   noise_std=.02, num_workers=WORKERS, image_size=SIZE, render_full_res=True)
         result = collect(config)
         if result["errors"] or result["episodes"] != config.num_episodes:
+            # collect() skips complete episode files. Retry only missing seeds,
+            # in new renderer processes, before rejecting a partial batch.
+            result = collect(config)
+        if result["errors"] or result["episodes"] != config.num_episodes:
             raise RuntimeError(f"Incomplete data collection at {dest}")
         write_json(self.output / f"{name}_collection.json", result)
         return dest
@@ -79,6 +85,11 @@ class Suite:
     def fit(self, name, paths, **kwargs):
         dest = self.work / "models" / name
         cfg = parameters(self.task, paths, dest, **kwargs)
+        # Resume evaluation after an EGL failure without retraining a completed
+        # model. Each suite has a unique, immutable per-run work directory.
+        if (dest / "train_result.json").is_file() and (dest / "ckpt_last.pt").is_file():
+            print("Reusing completed training", dest, flush=True)
+            return dest / "ckpt_last.pt"
         trained = train_subprocess(cfg)
         if not trained["meta"]["device"].startswith("cuda") or not trained["steps"]:
             raise RuntimeError("Expected nonempty GPU training")

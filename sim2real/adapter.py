@@ -2,13 +2,17 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+import json
 import logging
 import os
+from pathlib import Path
 import re
+import sys
 
 import numpy as np
 
 from baseline.policy import HZ, SL
+from baseline.kinematics import ARM_JOINTS
 from .calibration import HIGH, LOW, PARK_RAD, load_profile, vector
 from .board import register_board
 from .controller import ConsoleIK
@@ -57,6 +61,35 @@ class DummyPolicy:
         self.ticks = self.lag = 0
         self.fault = None
         self.preview = os.environ.get("TRACK1_IK_PREVIEW") == "1"
+        self.normalized = False
+        self.scales = None
+
+    def enable_normalized(self):
+        """V2 calls this after reset and before providing per-follower spans."""
+        if self.ticks:
+            raise RuntimeError("Changing joint units requires reset")
+        self.normalized = True
+
+    def set_normalized_scales(self, scales):
+        if not self.normalized or self.ticks:
+            raise RuntimeError("Set normalized units before the first observation")
+        values = np.stack([vector(scales[s + "_arm"], 6, "degrees per unit") for s in self.sides])
+        if np.any(values <= 0) or np.any(values[:, :5] > 1.800001) or np.any(values[:, 5] != 1):
+            raise ValueError("Invalid calibrated joint scales")
+        self.scales = values
+
+    def _lift_scale(self):
+        # In the 14 Dec v2 release, only Stack and Sort receive the scale hook.
+        if "--simulate" in sys.argv:
+            from console_simulation import SIMULATED_SPANS
+            spans = SIMULATED_SPANS["right_arm"]
+        elif os.environ.get("TRACK1_LIFT_CALIBRATION"):
+            saved = json.loads(Path(os.environ["TRACK1_LIFT_CALIBRATION"]).read_text())
+            spans = [saved[j]["range_max"] - saved[j]["range_min"] for j in ARM_JOINTS]
+        else:
+            raise ValueError("Lift needs TRACK1_LIFT_CALIBRATION pointing to the right follower JSON "
+                             "or --no-normalized. Console v2 does not forward Lift calibration.")
+        self.set_normalized_scales({"right_arm": np.r_[np.asarray(spans) * (360 / 4095 / 200), 1.]})
 
     def _preview(self, obs):
         # A console check only asks for one prediction. Print enough information
@@ -90,6 +123,10 @@ class DummyPolicy:
             if value is None and not self.dual:
                 value = state.get("arm")
             q = vector(value, 6, key)
+            if self.normalized:
+                if np.any(np.abs(q[:5]) > 100.001):
+                    raise ValueError("Invalid normalized observation")
+                q = q * self.scales[len(measured)]
             if np.any(q < LOW - 3) or np.any(q > HIGH + 3):
                 raise ValueError(f"{key} outside console range, check units")
             measured.append(q)
@@ -129,9 +166,21 @@ class DummyPolicy:
         task = infer_task(observation["prompt"])
         if (task == "sort") != self.dual:
             raise ValueError(f"{task} does not match {self.config.policy_type}")
+        if self.normalized and self.scales is None:
+            if task != "lift":
+                raise ValueError("Missing per-follower normalized scales")
+            self._lift_scale()
         measured, obs = self._observation(observation)
         if self.controller is None:
             self.controller = ConsoleIK(task, self.profile)
+            if self.normalized:
+                for side, scale in zip(self.sides, self.scales):
+                    solver = self.controller.ik[side]
+                    offset = self.profile.arms[side].offset
+                    solver.lo = np.maximum(solver.lo, np.deg2rad(-100 * scale[:5] + offset))
+                    solver.hi = np.minimum(solver.hi, np.deg2rad(100 * scale[:5] + offset))
+                    if np.any(PARK_RAD < solver.lo) or np.any(PARK_RAD > solver.hi):
+                        raise ValueError("Park outside follower calibration range")
             self.last = np.clip(measured, LOW, HIGH)
             self.end = self.last.copy()
         elif self.controller.task != task:
@@ -175,7 +224,12 @@ class DummyPolicy:
         if self.fault is not None:
             raise RuntimeError(f"Policy stopped, reset required: {self.fault}")
         try:
-            return self._step(observation).astype(np.float32).reshape(1, -1)
+            target = self._step(observation)
+            if self.normalized:
+                target = target / self.scales
+                if np.any(np.abs(target[:, :5]) > 100.001):
+                    raise RuntimeError("Target outside normalized range")
+            return target.astype(np.float32).reshape(1, -1)
         except Exception as error:
             self.fault = str(error)
             raise

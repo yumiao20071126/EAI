@@ -155,7 +155,8 @@ def _arm_xml(prefix: str, base_pos, base_quat=(1, 0, 0, 0)) -> str:
 
 
 def build_mjcf(offwidth: int = 1280, offheight: int = 1024) -> str:
-    meshes = sorted(f for f in os.listdir(MESH_DIR) if f.endswith(".stl"))
+    # macOS archive copies can add AppleDouble sidecars (._*.stl).
+    meshes = sorted(f for f in os.listdir(MESH_DIR) if not f.startswith(".") and f.endswith(".stl"))
     mesh_assets = "\n".join(f'    <mesh name="{os.path.splitext(f)[0]}" file="{f}"/>' for f in meshes)
 
     tapes = []
