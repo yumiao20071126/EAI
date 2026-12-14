@@ -19,7 +19,7 @@ tasks=(lift stack sort)
 task="${tasks[$SLURM_ARRAY_TASK_ID]}"
 mode="${1:-raw}"
 export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
-export MUJOCO_GL=egl PYOPENGL_PLATFORM=egl PYTHONUNBUFFERED=1
+export MUJOCO_GL=egl PYOPENGL_PLATFORM=egl PYTHONUNBUFFERED=1 TRACK1_REQUIRE_GPU_RENDER=1
 root="$HOME/storage/eai-track1"
 run_id="${TRACK1_RUN_ID:-joint-path-v2}"
 [[ "$run_id" =~ ^[a-zA-Z0-9][a-zA-Z0-9_.-]*$ ]] || exit 2
@@ -31,7 +31,7 @@ out="$root/$(basename "$PWD")/results/$run_id/$task/real144-$mode"
 for cond in nominal real_perturb hard_perturb; do
     completed=0
     for try in 1 2; do
-        if srun python -m cluster.rollout "$task" "$ckpt" "$out" --method real144 --mode "$mode" --conditions "$cond"; then
+        if srun python -m cluster.rollout "$task" "$ckpt" "$out" --method real144 --mode "$mode" --conditions "$cond" --cpu-policy; then
             completed=1
             break
         fi

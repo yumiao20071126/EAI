@@ -145,6 +145,7 @@ class SO101Env(gym.Env):
         # rendering setup
         H, W = self.image_size
         self._renderers = {}
+        self._check_gpu_renderer = os.environ.get("TRACK1_REQUIRE_GPU_RENDER") == "1"
         if self.do_render:
             sizes = {}
             if "front" in self.cameras:
@@ -336,6 +337,13 @@ class SO101Env(gym.Env):
                 side = c.replace("_wrist", "")
                 r.update_scene(self.data, camera=f"{side}/wrist_cam")
                 imgs[c] = r.render().copy()
+        if self._check_gpu_renderer:
+            from OpenGL import GL
+            renderer = (GL.glGetString(GL.GL_RENDERER) or b"").decode()
+            if os.environ.get("MUJOCO_GL") != "egl" or "NVIDIA" not in renderer:
+                raise RuntimeError(f"Expected NVIDIA EGL rendering, got {renderer!r}")
+            print("GL_RENDERER", renderer, flush=True)
+            self._check_gpu_renderer = False
         if self.perturb.image_noise > 0:
             for c in imgs:
                 n = self._rng_noise.standard_normal(imgs[c].shape, dtype=np.float32)

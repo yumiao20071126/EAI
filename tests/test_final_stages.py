@@ -2,9 +2,23 @@
 from pathlib import Path
 import os
 import subprocess
+from unittest.mock import patch
 
 from cluster.final_stage import recipe
 from cluster.train_suite import Suite
+
+
+def test_benchmarks_separate_cuda_scoring_from_egl(tmp_path):
+    suite = Suite("stack", tmp_path / "work", tmp_path / "results")
+    with patch("cluster.train_suite.ProcessPoolExecutor") as pool, \
+            patch("cluster.train_suite.subprocess.run") as launch:
+        pool.return_value.__enter__.return_value.submit.return_value.result.return_value = {"frames": 4}
+        launch.return_value.returncode = 0
+        suite.benchmark("mixed144", tmp_path / "checkpoint.pt", with_real=True)
+        assert pool.return_value.__exit__.called
+        assert launch.call_count == 3
+        assert all("--cpu-policy" in call.args[0] for call in launch.call_args_list)
+    assert (suite.output / "mixed144/heldout.json").is_file()
 
 
 def test_transfer_runs_share_the_verified_parent_but_not_their_data(tmp_path):

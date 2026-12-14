@@ -41,7 +41,7 @@ def _infer(obs):
 
 
 class IsolatedPolicy:
-    """Keep EGL readback and CUDA inference in distinct processes on the allocation."""
+    """Keep EGL readback and policy inference in distinct processes."""
     def __init__(self, ckpt, task, device, mode, n_exec):
         # Forking a process with an active renderer can inherit invalid GL state.
         self.pool = ProcessPoolExecutor(max_workers=1, mp_context=mp.get_context("spawn"),
@@ -181,7 +181,8 @@ if __name__ == "__main__":
     p.add_argument("--start", type=int, default=101000)
     p.add_argument("--count", type=int, default=50)
     p.add_argument("--mode", choices=("raw", "hybrid"), default="raw")
-    p.add_argument("--cpu", action="store_true", help="Explicit local diagnostics only")
+    p.add_argument("--cpu-policy", "--cpu", dest="cpu", action="store_true",
+                   help="Run the small policy on CPU. This does not change the rendering device.")
     args = p.parse_args()
     if not args.cpu and "SLURM_JOB_ID" not in os.environ:
         p.error("GPU evaluation requires a GPU allocation")

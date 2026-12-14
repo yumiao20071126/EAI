@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import argparse
+from concurrent.futures import ProcessPoolExecutor
+import multiprocessing as mp
 import os
 from pathlib import Path
 import re
@@ -161,12 +163,15 @@ class Suite:
 
     def benchmark(self, name, path, with_real=False):
         if with_real:
-            write_json(self.output / name / "heldout.json", offline(self.task, path, self.real / "heldout"))
+            # Finish CUDA inference and release its context before opening EGL.
+            with ProcessPoolExecutor(max_workers=1, mp_context=mp.get_context("spawn")) as pool:
+                score = pool.submit(offline, self.task, path, self.real / "heldout").result()
+            write_json(self.output / name / "heldout.json", score)
         # One fresh GL process per condition. A failed process retries only
         # missing seeds; errors and watchdog exits never become task failures.
         for condition in CONDITIONS:
             command = [sys.executable, "-m", "cluster.rollout", self.task, str(path), str(self.output / name),
-                       "--method", name, "--conditions", condition]
+                       "--method", name, "--conditions", condition, "--cpu-policy"]
             for attempt in range(2):
                 try:
                     result = subprocess.run(command, timeout=5400)

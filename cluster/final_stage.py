@@ -71,8 +71,8 @@ def main():
     if not os.environ.get("SLURM_JOB_ID") or not os.environ.get("SLURM_JOB_GPUS", os.environ.get("CUDA_VISIBLE_DEVICES")):
         raise RuntimeError("A GPU allocation is required")
     setup_env_vars(1, pick_egl_device=False)
-    # Avoid opening a CUDA context in the GL process. The trainer and each
-    # benchmark worker initialize their own CUDA contexts and require a GPU.
+    # Training and offline scoring use CUDA in isolated processes. During
+    # closed-loop evaluation EGL owns the GPU and the small policy runs on CPU.
     suite = Suite(args.task, args.work, args.output, os.environ.get("TRACK1_RUN_ID", PROTOCOL))
     stage = args.stage
     if stage in ("ik", "hybrid"):

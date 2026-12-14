@@ -19,7 +19,7 @@ tasks=(lift stack sort)
 task="${tasks[$SLURM_ARRAY_TASK_ID]}"
 stage="${1:?expected training or benchmark stage}"
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONUNBUFFERED=1
-export MUJOCO_GL=egl PYOPENGL_PLATFORM=egl
+export MUJOCO_GL=egl PYOPENGL_PLATFORM=egl TRACK1_REQUIRE_GPU_RENDER=1
 export MPLCONFIGDIR="$PWD/work/mpl-$SLURM_JOB_ID"
 export PYTHONDONTWRITEBYTECODE=1
 out="$HOME/storage/eai-track1/$(basename "$PWD")/results"

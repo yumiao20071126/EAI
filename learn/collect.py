@@ -304,6 +304,12 @@ def collect(cfg: CollectConfig) -> Dict:
             if pool is not None:
                 pool.close()
                 pool.join()
+            else:
+                # Release single-worker EGL contexts before starting CUDA training.
+                for env in _W["envs"].values():
+                    if hasattr(env, "close"):
+                        env.close()
+                _W.clear()
     summ = summarize_dir(out)
     summ.update(config=dataclasses.asdict(cfg), new_episodes=len(results), errors=len(errors),
                 wall_time_s=time.time() - t0, cameras=list(cams))
