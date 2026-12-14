@@ -191,11 +191,11 @@ class ChunkDataset:
         self.actions = np.concatenate(acts)
         self.reachable = np.ones(len(self.states), dtype=bool)
         if cfg.joint_targets != "original":
-            from learn.joint_space import STEP
+            from learn.joint_space import reachable_targets
             # A fast recorded jump can put the frame's tracking interval and
             # the previous command's slew interval entirely out of overlap.
             # Preserve the timeline, but never teach the resulting lag as a goal.
-            self.reachable = np.all(np.abs(self.actions - self.states) <= STEP + 1e-6, axis=1)
+            self.reachable = reachable_targets(self.states, self.actions)
         self.aux = np.concatenate(auxs) if auxs[0] is not None else np.zeros((len(self.states), 0), np.float32)
         self.ep_id = np.concatenate(ep_ids)
         self.t = np.concatenate(ts)

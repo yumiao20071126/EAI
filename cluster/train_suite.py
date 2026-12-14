@@ -16,7 +16,7 @@ from learn.collect import CollectConfig, collect
 from learn.common import write_json, setup_env_vars
 from learn.dataset import ChunkDataset, DataConfig
 from learn.provenance import cached_training, collection_key, finish_training, guard
-from learn.joint_space import PROTOCOL, corrected_episode
+from learn.joint_space import PROTOCOL, UnreachableReset, corrected_episode, reachable_targets
 from cluster.rollout import CONDITIONS
 from learn.models import ModelConfig
 from learn.policy import LearnedPolicy
@@ -47,6 +47,8 @@ def parameters(task, paths, dest, size=SIZE, init=None, epochs=16, lr=3e-4,
 
 
 def _errors(difference, task):
+    if not len(difference):
+        return dict(arm_mae_deg=None, jaw_mae_rad=None)
     diff = np.abs(difference[:, 0 if task == "sort" else 6:])
     grip = np.arange(diff.shape[1]) % 6 == 5
     return dict(arm_mae_deg=float(np.rad2deg(diff[:, ~grip]).mean()),
@@ -59,31 +61,52 @@ def offline(task, checkpoint, heldout, *, device="cuda:0"):
     data = ChunkDataset([str(heldout)], DataConfig(image_size=policy.image_size, aux_keys=(), decode_threads=1))
     if policy.cameras != data.cameras or policy.meta.get("task") not in (None, task):
         raise ValueError("Mismatched held-out cameras or checkpoint task")
-    predictions, labels = [], []
+    predictions, labels, originals, masks, rejected = [], [], [], [], []
     for start, length, meta in zip(data.ep_start, data.ep_len, data.ep_meta):
         if meta["task"] != task or meta["actor"] != "real":
             raise ValueError("Expected real held-out data for the requested task")
         policy.reset()
-        states, targets = (a[start:start + length] for a in (data.states, data.actions))
+        # The limiter needs the raw measured anchor. Only target construction
+        # and the network's own input transform may project it.
+        states, commands = (a[start:start + length] for a in (data.states, data.actions))
+        targets, valid = commands, np.ones(length, dtype=bool)
         if policy.corrected:
-            states, targets = corrected_episode(states, targets, task, use_motion=policy.joint_targets == "motion",
-                                                bounds=policy.bounds)
-        labels.append(targets)
+            projected, targets = corrected_episode(states, commands, task,
+                                                    use_motion=policy.joint_targets == "motion", bounds=policy.bounds)
+            valid = reachable_targets(projected, targets)
+        chunks = []
         t = 0
         while t < length:
             images = data.load_images(np.array([start + t]))[0]
             obs = {"images": dict(zip(data.cameras, images)),
                    "state": {"left_arm": states[t, :6], "right_arm": states[t, 6:]}, "prompt": task}
-            actions = policy.get_action(obs)[:length - t]
-            if not len(actions) or not np.isfinite(actions).all():
+            try:
+                actions = np.asarray(policy.get_action(obs))[:length - t]
+            except UnreachableReset as error:
+                if t or not policy.corrected:
+                    raise
+                # Never fabricate a valid start or silently restart mid-episode.
+                rejected.append(dict(episode=int(meta["seed"]), frames=int(length), joints=error.indices))
+                break
+            if actions.ndim != 2 or actions.shape[1] != 12 or not len(actions) or not np.isfinite(actions).all():
                 raise ValueError("Invalid emitted policy chunk")
-            predictions.append(actions)
+            chunks.append(actions)
             t += len(actions)
-    pred = np.concatenate(predictions)
-    return dict(frames=len(pred), episodes=len(labels), joint_targets=policy.joint_targets,
-                protocol="executed chunks on recorded observations",
-                **_errors(pred - np.concatenate(labels), task),
-                vs_original_commands=_errors(pred - data.actions, task))
+        else:
+            predictions.append(np.concatenate(chunks))
+            labels.append(targets)
+            originals.append(commands)
+            masks.append(valid)
+    pred, ref, raw = (np.concatenate(v) if v else np.empty((0, 12)) for v in (predictions, labels, originals))
+    valid = np.concatenate(masks) if masks else np.zeros(0, dtype=bool)
+    return dict(protocol="raw measured observations, complete episodes, training mask",
+                joint_targets=policy.joint_targets, total_episodes=len(data.ep_meta), episodes=len(labels),
+                total_frames=len(data.states), emitted_frames=len(pred), frames=int(valid.sum()),
+                masked_frames=int((~valid).sum()), rejected_resets=rejected,
+                rejected_frames=sum(r["frames"] for r in rejected),
+                **_errors((pred - ref)[valid], task),
+                vs_original_commands=_errors((pred - raw)[valid], task),
+                all_emitted_vs_original=_errors(pred - raw, task))
 
 
 class Suite:

@@ -10,16 +10,17 @@ import torch
 
 from cluster.train_suite import Suite, offline, parameters
 from learn.dataset import ChunkDataset, DataConfig, Normalizer, from_rel
-from learn.joint_space import PROTOCOL, STEP, bounded_chunk, corrected_episode, limits
+from learn.joint_space import PROTOCOL, STEP, UnreachableReset, bounded_chunk, corrected_episode, limits
 from learn.policy import LearnedPolicy
 from learn.provenance import cached_training, finish_training, guard
 from learn.train import recovery_sample
 from sim2real.adapter import DummyPolicy, DummyPolicyConfig
 
 
-def episode(path, seed, length=8, actor="real", contact=False, jump=False):
+def episode(path, seed, length=8, actor="real", contact=False, jump=False, initial=0.):
     image = np.zeros((length, 16, 20, 3), np.uint8)
     state = np.zeros((length, 12), np.float32)
+    state[0, 7] = initial
     if jump:
         state[3, 6] = 1.
     targets = state.copy()
@@ -175,6 +176,43 @@ def test_offline_measures_emitted_chunks_resets_and_trims_padding(tmp_path):
     assert result["frames"] == 6
     assert result["jaw_mae_rad"] == pytest.approx(.05)
     assert result["arm_mae_deg"] < 1e-5
+
+
+def test_offline_preserves_raw_anchor_and_keeps_labels_aligned(tmp_path):
+    p = fake_policy()
+    p.cameras = ("front", "right_wrist")
+    p.meta = {"task": "lift"}
+    episode(tmp_path, 1, length=5, initial=limits()[0][7] - STEP[7] - .01)
+    with patch("cluster.train_suite.LearnedPolicy", return_value=p):
+        rejected = offline("lift", "fake", tmp_path, device="cpu")
+        assert rejected["rejected_resets"] == [{"episode": 1, "frames": 5, "joints": [7]}]
+        assert rejected["episodes"] == rejected["frames"] == 0
+        assert rejected["arm_mae_deg"] is None
+        json.dumps(rejected, allow_nan=False)
+        episode(tmp_path, 2, length=7, jump=True)
+        combined = offline("lift", "fake", tmp_path, device="cpu")
+        assert combined["episodes"] == 1 and combined["total_episodes"] == 2
+        assert combined["rejected_frames"] == 5 and combined["masked_frames"] == 1
+        assert combined["frames"] == 6 and combined["emitted_frames"] == 7
+        assert combined["total_frames"] == 12
+        clean = tmp_path / "clean"
+        clean.mkdir()
+        episode(clean, 2, length=7, jump=True)
+        only = offline("lift", "fake", clean, device="cpu")
+        for k in ("arm_mae_deg", "jaw_mae_rad", "vs_original_commands", "all_emitted_vs_original"):
+            assert combined[k] == only[k]
+
+
+def test_offline_exposes_unrelated_or_mid_episode_errors(tmp_path):
+    episode(tmp_path, 1)
+    p = fake_policy()
+    p.cameras = ("front", "right_wrist")
+    p.meta = {}
+    with patch("cluster.train_suite.LearnedPolicy", return_value=p):
+        with patch.object(p, "get_action", side_effect=ValueError("bad camera")), pytest.raises(ValueError, match="bad camera"):
+            offline("lift", "fake", tmp_path, device="cpu")
+        with patch.object(p, "get_action", side_effect=[np.zeros((2, 12)), UnreachableReset([7])]), pytest.raises(UnreachableReset):
+            offline("lift", "fake", tmp_path, device="cpu")
 
 
 def test_training_provenance_rejects_config_data_or_weights_changes(tmp_path):

@@ -11,6 +11,16 @@ INACTIVE = np.r_[PARK_RAD, 0.].astype(np.float32)
 PROTOCOL = "joint-path-v2"
 
 
+class UnreachableReset(ValueError):
+    """The measured pose is more than one allowed step from the command envelope."""
+    def __init__(self, indices):
+        self.indices = [int(i) for i in indices]
+        super().__init__(self.indices)
+
+    def __str__(self):
+        return f"Initial pose cannot reach joint limits in one step; reset required (joints {self.indices})"
+
+
 @lru_cache(maxsize=1)
 def _kinematics():
     return SO101Kinematics()
@@ -56,13 +66,19 @@ def _follow(targets, anchor, right_only, bounds):
     lo, hi = (b[use] for b in bounds)
     prev = anchor[use].astype(float)
     step = STEP[use]
-    if np.any((prev < lo - step - 1e-6) | (prev > hi + step + 1e-6)):
-        raise ValueError("Initial pose cannot reach joint limits in one step; reset required")
+    bad = np.flatnonzero((prev < lo - step - 1e-6) | (prev > hi + step + 1e-6))
+    if len(bad):
+        raise UnreachableReset(bad + (6 if right_only else 0))
     out = np.clip(targets, *bounds).astype(np.float32)
     for row in out:
         prev = np.clip(row[use], prev - step, prev + step)
         row[use] = prev
     return out
+
+
+def reachable_targets(observations, targets):
+    """Per-frame supervision mask shared by training and held-out scoring."""
+    return np.all(np.abs(targets - observations) <= STEP + 1e-6, axis=1)
 
 
 def corrected_episode(states, commands, task, *, use_motion, bounds=None):
