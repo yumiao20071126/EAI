@@ -1,0 +1,107 @@
+{
+ "args": {
+  "method": "student",
+  "ckpt": "exp/exp_push/sort_b/ckpt/iter5/ckpt_last.pt",
+  "n_exec": null,
+  "task": "sort",
+  "condition": "real_perturb",
+  "max_steps": null,
+  "sheets": [],
+  "sheet_every": 20,
+  "tag": "conc_sort_bc_dagger_explore_real_perturb"
+ },
+ "episodes": [
+  {
+   "seed": 100012,
+   "success": true,
+   "steps": 145,
+   "min_hull": 0.05,
+   "min_surface": null,
+   "n_hull_lt1cm": 0,
+   "n_surf_lt1cm": 0,
+   "n_surf_lt3mm": 0,
+   "n_surf_lt1p5mm": 0,
+   "surf_pairs": {},
+   "time": 5.587713956832886
+  },
+  {
+   "seed": 100053,
+   "success": true,
+   "steps": 134,
+   "min_hull": 0.05,
+   "min_surface": null,
+   "n_hull_lt1cm": 0,
+   "n_surf_lt1cm": 0,
+   "n_surf_lt3mm": 0,
+   "n_surf_lt1p5mm": 0,
+   "surf_pairs": {},
+   "time": 5.467686891555786
+  },
+  {
+   "seed": 100070,
+   "success": true,
+   "steps": 146,
+   "min_hull": 0.05,
+   "min_surface": null,
+   "n_hull_lt1cm": 0,
+   "n_surf_lt1cm": 0,
+   "n_surf_lt3mm": 0,
+   "n_surf_lt1p5mm": 0,
+   "surf_pairs": {},
+   "time": 5.581330299377441
+  },
+  {
+   "seed": 100078,
+   "success": false,
+   "steps": 600,
+   "min_hull": 0.05,
+   "min_surface": null,
+   "n_hull_lt1cm": 0,
+   "n_surf_lt1cm": 0,
+   "n_surf_lt3mm": 0,
+   "n_surf_lt1p5mm": 0,
+   "surf_pairs": {},
+   "time": 7.537107467651367
+  },
+  {
+   "seed": 100082,
+   "success": true,
+   "steps": 142,
+   "min_hull": 0.05,
+   "min_surface": null,
+   "n_hull_lt1cm": 0,
+   "n_surf_lt1cm": 0,
+   "n_surf_lt3mm": 0,
+   "n_surf_lt1p5mm": 0,
+   "surf_pairs": {},
+   "time": 5.571418762207031
+  },
+  {
+   "seed": 100083,
+   "success": true,
+   "steps": 160,
+   "min_hull": 0.05,
+   "min_surface": null,
+   "n_hull_lt1cm": 0,
+   "n_surf_lt1cm": 0,
+   "n_surf_lt3mm": 0,
+   "n_surf_lt1p5mm": 0,
+   "surf_pairs": {},
+   "time": 5.661880016326904
+  },
+  {
+   "seed": 100096,
+   "success": true,
+   "steps": 182,
+   "min_hull": 0.05,
+   "min_surface": null,
+   "n_hull_lt1cm": 0,
+   "n_surf_lt1cm": 0,
+   "n_surf_lt3mm": 0,
+   "n_surf_lt1p5mm": 0,
+   "surf_pairs": {},
+   "time": 0.7802350521087646
+  }
+ ],
+ "wall_s": 8.849255561828613
+}

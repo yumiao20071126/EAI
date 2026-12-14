@@ -1,0 +1,4533 @@
+{
+ "policy": "learned",
+ "ckpt": "exp/exp_sort/cont/ckpt/iter7/ckpt_last.pt",
+ "condition": "nominal",
+ "seeds": [
+  50000,
+  50099
+ ],
+ "episodes": 100,
+ "successes": 91,
+ "success_rate": 0.91,
+ "avg_steps_success": 188.3186813186813,
+ "episodes_with_arm_penetration": 0,
+ "episodes_with_arm_clearance_below_1cm": 2,
+ "episodes_with_gripper_box_penetration": 0,
+ "min_arm_dist_median": 0.05,
+ "red_outcomes": {
+  "placed_ok": 98,
+  "never_lifted": 2
+ },
+ "green_outcomes": {
+  "placed_ok": 91,
+  "never_lifted": 9
+ },
+ "fail_red_outcomes": {
+  "placed_ok": 7,
+  "never_lifted": 2
+ },
+ "fail_green_outcomes": {
+  "never_lifted": 9
+ },
+ "penetration_pairs": {},
+ "errors": 0,
+ "wall_time_s": 49.746066093444824,
+ "per_episode": [
+  {
+   "seed": 50000,
+   "success": true,
+   "steps": 212,
+   "min_arm_dist": 0.05,
+   "closest_pair": null,
+   "n_pen_steps": 0,
+   "n_close1cm_steps": 0,
+   "min_prim_dist": 0.05,
+   "n_prim_pen_steps": 0,
+   "first_pen_step": -1,
+   "red": {
+    "max_bottom_z": 0.0651807188987732,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.24410000443458557,
+     -0.4787999987602234,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   },
+   "green": {
+    "max_bottom_z": 0.0670308768749237,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.2451000064611435,
+     -0.11949999630451202,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   }
+  },
+  {
+   "seed": 50001,
+   "success": true,
+   "steps": 178,
+   "min_arm_dist": 0.05,
+   "closest_pair": null,
+   "n_pen_steps": 0,
+   "n_close1cm_steps": 0,
+   "min_prim_dist": 0.05,
+   "n_prim_pen_steps": 0,
+   "first_pen_step": -1,
+   "red": {
+    "max_bottom_z": 0.07022784650325775,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.2508000135421753,
+     -0.48260000348091125,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   },
+   "green": {
+    "max_bottom_z": 0.06774359196424484,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.24799999594688416,
+     -0.12020000070333481,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   }
+  },
+  {
+   "seed": 50002,
+   "success": true,
+   "steps": 199,
+   "min_arm_dist": 0.010838478195140572,
+   "closest_pair": [
+    "left/gripper_link",
+    "right/gripper_link"
+   ],
+   "n_pen_steps": 0,
+   "n_close1cm_steps": 0,
+   "min_prim_dist": 0.05,
+   "n_prim_pen_steps": 0,
+   "first_pen_step": -1,
+   "red": {
+    "max_bottom_z": 0.07735654711723328,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.24789999425411224,
+     -0.47920000553131104,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   },
+   "green": {
+    "max_bottom_z": 0.07003354281187057,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.249099999666214,
+     -0.11999999731779099,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   }
+  },
+  {
+   "seed": 50003,
+   "success": false,
+   "steps": 600,
+   "min_arm_dist": 0.04727119001860795,
+   "closest_pair": [
+    "left/gripper_link",
+    "right/wrist_link"
+   ],
+   "n_pen_steps": 0,
+   "n_close1cm_steps": 0,
+   "min_prim_dist": 0.05,
+   "n_prim_pen_steps": 0,
+   "first_pen_step": -1,
+   "red": {
+    "max_bottom_z": 0.074643075466156,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.251800000667572,
+     -0.48170000314712524,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   },
+   "green": {
+    "max_bottom_z": 0.0052995565347373486,
+    "lifted": false,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.25380000472068787,
+     -0.3287999927997589,
+     0.014999999664723873
+    ],
+    "final_in_box": false,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "never_lifted"
+   },
+   "sheet": true
+  },
+  {
+   "seed": 50004,
+   "success": true,
+   "steps": 182,
+   "min_arm_dist": 0.05,
+   "closest_pair": null,
+   "n_pen_steps": 0,
+   "n_close1cm_steps": 0,
+   "min_prim_dist": 0.05,
+   "n_prim_pen_steps": 0,
+   "first_pen_step": -1,
+   "red": {
+    "max_bottom_z": 0.07025474309921265,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.24660000205039978,
+     -0.4790000021457672,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   },
+   "green": {
+    "max_bottom_z": 0.06738509237766266,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.24979999661445618,
+     -0.12349999696016312,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   }
+  },
+  {
+   "seed": 50005,
+   "success": true,
+   "steps": 188,
+   "min_arm_dist": 0.03358762491931312,
+   "closest_pair": [
+    "left/gripper_link",
+    "right/moving_jaw_so101_v1_link"
+   ],
+   "n_pen_steps": 0,
+   "n_close1cm_steps": 0,
+   "min_prim_dist": 0.05,
+   "n_prim_pen_steps": 0,
+   "first_pen_step": -1,
+   "red": {
+    "max_bottom_z": 0.08165713399648666,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.25609999895095825,
+     -0.47859999537467957,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   },
+   "green": {
+    "max_bottom_z": 0.07744259387254715,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.2513999938964844,
+     -0.12070000171661377,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   }
+  },
+  {
+   "seed": 50006,
+   "success": true,
+   "steps": 206,
+   "min_arm_dist": 0.05,
+   "closest_pair": null,
+   "n_pen_steps": 0,
+   "n_close1cm_steps": 0,
+   "min_prim_dist": 0.05,
+   "n_prim_pen_steps": 0,
+   "first_pen_step": -1,
+   "red": {
+    "max_bottom_z": 0.07176948338747025,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.251800000667572,
+     -0.4765999913215637,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   },
+   "green": {
+    "max_bottom_z": 0.06205158680677414,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.2492000013589859,
+     -0.11800000071525574,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   }
+  },
+  {
+   "seed": 50007,
+   "success": true,
+   "steps": 180,
+   "min_arm_dist": 0.05,
+   "closest_pair": null,
+   "n_pen_steps": 0,
+   "n_close1cm_steps": 0,
+   "min_prim_dist": 0.05,
+   "n_prim_pen_steps": 0,
+   "first_pen_step": -1,
+   "red": {
+    "max_bottom_z": 0.06602097302675247,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.24480000138282776,
+     -0.4781000018119812,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   },
+   "green": {
+    "max_bottom_z": 0.07214340567588806,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.25110000371932983,
+     -0.12139999866485596,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   }
+  },
+  {
+   "seed": 50008,
+   "success": true,
+   "steps": 156,
+   "min_arm_dist": 0.05,
+   "closest_pair": null,
+   "n_pen_steps": 0,
+   "n_close1cm_steps": 0,
+   "min_prim_dist": 0.05,
+   "n_prim_pen_steps": 0,
+   "first_pen_step": -1,
+   "red": {
+    "max_bottom_z": 0.0729985460639,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.2542000114917755,
+     -0.48019999265670776,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   },
+   "green": {
+    "max_bottom_z": 0.0689600482583046,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.2498999983072281,
+     -0.11990000307559967,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   }
+  },
+  {
+   "seed": 50009,
+   "success": true,
+   "steps": 178,
+   "min_arm_dist": 0.020030978848156834,
+   "closest_pair": [
+    "left/gripper_link",
+    "right/gripper_link"
+   ],
+   "n_pen_steps": 0,
+   "n_close1cm_steps": 0,
+   "min_prim_dist": 0.05,
+   "n_prim_pen_steps": 0,
+   "first_pen_step": -1,
+   "red": {
+    "max_bottom_z": 0.06771279126405716,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.2542000114917755,
+     -0.48010000586509705,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   },
+   "green": {
+    "max_bottom_z": 0.07154049724340439,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.24869999289512634,
+     -0.11909999698400497,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   }
+  },
+  {
+   "seed": 50010,
+   "success": false,
+   "steps": 600,
+   "min_arm_dist": 0.025239451646091045,
+   "closest_pair": [
+    "left/gripper_link",
+    "right/gripper_link"
+   ],
+   "n_pen_steps": 0,
+   "n_close1cm_steps": 0,
+   "min_prim_dist": 0.05,
+   "n_prim_pen_steps": 0,
+   "first_pen_step": -1,
+   "red": {
+    "max_bottom_z": 0.07754740118980408,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.2502000033855438,
+     -0.4787999987602234,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   },
+   "green": {
+    "max_bottom_z": 0.0035489127039909363,
+    "lifted": false,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.24120000004768372,
+     -0.33000001311302185,
+     0.014999999664723873
+    ],
+    "final_in_box": false,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "never_lifted"
+   },
+   "sheet": true
+  },
+  {
+   "seed": 50011,
+   "success": true,
+   "steps": 302,
+   "min_arm_dist": 0.05,
+   "closest_pair": null,
+   "n_pen_steps": 0,
+   "n_close1cm_steps": 0,
+   "min_prim_dist": 0.05,
+   "n_prim_pen_steps": 0,
+   "first_pen_step": -1,
+   "red": {
+    "max_bottom_z": 0.07013409584760666,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.24660000205039978,
+     -0.48330000042915344,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   },
+   "green": {
+    "max_bottom_z": 0.06766073405742645,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.2485000044107437,
+     -0.1216999962925911,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   }
+  },
+  {
+   "seed": 50012,
+   "success": true,
+   "steps": 178,
+   "min_arm_dist": 0.05,
+   "closest_pair": null,
+   "n_pen_steps": 0,
+   "n_close1cm_steps": 0,
+   "min_prim_dist": 0.05,
+   "n_prim_pen_steps": 0,
+   "first_pen_step": -1,
+   "red": {
+    "max_bottom_z": 0.07747832685709,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.2547999918460846,
+     -0.47940000891685486,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   },
+   "green": {
+    "max_bottom_z": 0.07085107266902924,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.24869999289512634,
+     -0.11919999867677689,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   }
+  },
+  {
+   "seed": 50013,
+   "success": false,
+   "steps": 600,
+   "min_arm_dist": 0.007554395050463782,
+   "closest_pair": [
+    "left/gripper_link",
+    "right/gripper_link"
+   ],
+   "n_pen_steps": 0,
+   "n_close1cm_steps": 3,
+   "min_prim_dist": 0.05,
+   "n_prim_pen_steps": 0,
+   "first_pen_step": -1,
+   "red": {
+    "max_bottom_z": 0.07324494421482086,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.2515999972820282,
+     -0.47850000858306885,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   },
+   "green": {
+    "max_bottom_z": -8.818251444608904e-06,
+    "lifted": false,
+    "ever_grasped": false,
+    "held_at_end": false,
+    "final_pos": [
+     0.19910000264644623,
+     -0.35679998993873596,
+     0.014999999664723873
+    ],
+    "final_in_box": false,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "never_lifted"
+   },
+   "sheet": true
+  },
+  {
+   "seed": 50014,
+   "success": true,
+   "steps": 154,
+   "min_arm_dist": 0.05,
+   "closest_pair": null,
+   "n_pen_steps": 0,
+   "n_close1cm_steps": 0,
+   "min_prim_dist": 0.05,
+   "n_prim_pen_steps": 0,
+   "first_pen_step": -1,
+   "red": {
+    "max_bottom_z": 0.06923467665910721,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.2554999887943268,
+     -0.47749999165534973,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   },
+   "green": {
+    "max_bottom_z": 0.06970588117837906,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.24799999594688416,
+     -0.120899997651577,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   }
+  },
+  {
+   "seed": 50015,
+   "success": false,
+   "steps": 600,
+   "min_arm_dist": 0.0078037234942986465,
+   "closest_pair": [
+    "left/gripper_link",
+    "right/gripper_link"
+   ],
+   "n_pen_steps": 0,
+   "n_close1cm_steps": 2,
+   "min_prim_dist": 0.05,
+   "n_prim_pen_steps": 0,
+   "first_pen_step": -1,
+   "red": {
+    "max_bottom_z": 0.07369095832109451,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.2508000135421753,
+     -0.48080000281333923,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   },
+   "green": {
+    "max_bottom_z": 0.017053792253136635,
+    "lifted": false,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.2152000069618225,
+     -0.36160001158714294,
+     0.014999999664723873
+    ],
+    "final_in_box": false,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "never_lifted"
+   },
+   "sheet": true
+  },
+  {
+   "seed": 50016,
+   "success": true,
+   "steps": 182,
+   "min_arm_dist": 0.05,
+   "closest_pair": null,
+   "n_pen_steps": 0,
+   "n_close1cm_steps": 0,
+   "min_prim_dist": 0.05,
+   "n_prim_pen_steps": 0,
+   "first_pen_step": -1,
+   "red": {
+    "max_bottom_z": 0.0662454292178154,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.25049999356269836,
+     -0.4779999852180481,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   },
+   "green": {
+    "max_bottom_z": 0.06747955083847046,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.249099999666214,
+     -0.1216999962925911,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   }
+  },
+  {
+   "seed": 50017,
+   "success": true,
+   "steps": 173,
+   "min_arm_dist": 0.05,
+   "closest_pair": null,
+   "n_pen_steps": 0,
+   "n_close1cm_steps": 0,
+   "min_prim_dist": 0.05,
+   "n_prim_pen_steps": 0,
+   "first_pen_step": -1,
+   "red": {
+    "max_bottom_z": 0.06775553524494171,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.2483000010251999,
+     -0.48010000586509705,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   },
+   "green": {
+    "max_bottom_z": 0.07183748483657837,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.24799999594688416,
+     -0.12250000238418579,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   }
+  },
+  {
+   "seed": 50018,
+   "success": true,
+   "steps": 186,
+   "min_arm_dist": 0.034005717045893565,
+   "closest_pair": [
+    "left/gripper_link",
+    "right/gripper_link"
+   ],
+   "n_pen_steps": 0,
+   "n_close1cm_steps": 0,
+   "min_prim_dist": 0.05,
+   "n_prim_pen_steps": 0,
+   "first_pen_step": -1,
+   "red": {
+    "max_bottom_z": 0.0701543465256691,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.24819999933242798,
+     -0.4797999858856201,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   },
+   "green": {
+    "max_bottom_z": 0.07307513058185577,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.24889999628067017,
+     -0.12129999697208405,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   }
+  },
+  {
+   "seed": 50019,
+   "success": true,
+   "steps": 184,
+   "min_arm_dist": 0.05,
+   "closest_pair": null,
+   "n_pen_steps": 0,
+   "n_close1cm_steps": 0,
+   "min_prim_dist": 0.05,
+   "n_prim_pen_steps": 0,
+   "first_pen_step": -1,
+   "red": {
+    "max_bottom_z": 0.07433665543794632,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.25029999017715454,
+     -0.482699990272522,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   },
+   "green": {
+    "max_bottom_z": 0.06772971898317337,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.24819999933242798,
+     -0.12049999833106995,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   }
+  },
+  {
+   "seed": 50020,
+   "success": true,
+   "steps": 157,
+   "min_arm_dist": 0.05,
+   "closest_pair": null,
+   "n_pen_steps": 0,
+   "n_close1cm_steps": 0,
+   "min_prim_dist": 0.05,
+   "n_prim_pen_steps": 0,
+   "first_pen_step": -1,
+   "red": {
+    "max_bottom_z": 0.06949840486049652,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.2515000104904175,
+     -0.477400004863739,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   },
+   "green": {
+    "max_bottom_z": 0.06024497002363205,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.24969999492168427,
+     -0.12269999831914902,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   }
+  },
+  {
+   "seed": 50021,
+   "success": true,
+   "steps": 223,
+   "min_arm_dist": 0.05,
+   "closest_pair": null,
+   "n_pen_steps": 0,
+   "n_close1cm_steps": 0,
+   "min_prim_dist": 0.05,
+   "n_prim_pen_steps": 0,
+   "first_pen_step": -1,
+   "red": {
+    "max_bottom_z": 0.06213574856519699,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.24979999661445618,
+     -0.47350001335144043,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   },
+   "green": {
+    "max_bottom_z": 0.06818561255931854,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.251800000667572,
+     -0.120899997651577,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": true,
+    "outcome": "placed_ok"
+   }
+  },
+  {
+   "seed": 50022,
+   "success": false,
+   "steps": 600,
+   "min_arm_dist": 0.0448344210657043,
+   "closest_pair": [
+    "left/gripper_link",
+    "right/gripper_link"
+   ],
+   "n_pen_steps": 0,
+   "n_close1cm_steps": 0,
+   "min_prim_dist": 0.05,
+   "n_prim_pen_steps": 0,
+   "first_pen_step": -1,
+   "red": {
+    "max_bottom_z": 0.06739803403615952,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.25360000133514404,
+     -0.4787999987602234,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   },
+   "green": {
+    "max_bottom_z": -1.3312696864886675e-05,
+    "lifted": false,
+    "ever_grasped": false,
+    "held_at_end": false,
+    "final_pos": [
+     0.2393999993801117,
+     -0.3571000099182129,
+     0.014999999664723873
+    ],
+    "final_in_box": false,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "never_lifted"
+   },
+   "sheet": true
+  },
+  {
+   "seed": 50023,
+   "success": true,
+   "steps": 154,
+   "min_arm_dist": 0.05,
+   "closest_pair": null,
+   "n_pen_steps": 0,
+   "n_close1cm_steps": 0,
+   "min_prim_dist": 0.05,
+   "n_prim_pen_steps": 0,
+   "first_pen_step": -1,
+   "red": {
+    "max_bottom_z": 0.06543470919132233,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.25040000677108765,
+     -0.4796000123023987,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   },
+   "green": {
+    "max_bottom_z": 0.05889692157506943,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.24819999933242798,
+     -0.12080000340938568,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   }
+  },
+  {
+   "seed": 50024,
+   "success": false,
+   "steps": 600,
+   "min_arm_dist": 0.05,
+   "closest_pair": null,
+   "n_pen_steps": 0,
+   "n_close1cm_steps": 0,
+   "min_prim_dist": 0.05,
+   "n_prim_pen_steps": 0,
+   "first_pen_step": -1,
+   "red": {
+    "max_bottom_z": -1.3312696864886675e-05,
+    "lifted": false,
+    "ever_grasped": false,
+    "held_at_end": false,
+    "final_pos": [
+     0.19519999623298645,
+     -0.3262999951839447,
+     0.014999999664723873
+    ],
+    "final_in_box": false,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "never_lifted"
+   },
+   "green": {
+    "max_bottom_z": -1.3312696864886675e-05,
+    "lifted": false,
+    "ever_grasped": false,
+    "held_at_end": false,
+    "final_pos": [
+     0.2630000114440918,
+     -0.34310001134872437,
+     0.01489999983459711
+    ],
+    "final_in_box": false,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": true,
+    "outcome": "never_lifted"
+   },
+   "sheet": true
+  },
+  {
+   "seed": 50025,
+   "success": true,
+   "steps": 207,
+   "min_arm_dist": 0.042880309703545345,
+   "closest_pair": [
+    "left/gripper_link",
+    "right/moving_jaw_so101_v1_link"
+   ],
+   "n_pen_steps": 0,
+   "n_close1cm_steps": 0,
+   "min_prim_dist": 0.05,
+   "n_prim_pen_steps": 0,
+   "first_pen_step": -1,
+   "red": {
+    "max_bottom_z": 0.07979217171669006,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.24860000610351562,
+     -0.4772999882698059,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   },
+   "green": {
+    "max_bottom_z": 0.07196632027626038,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.2531999945640564,
+     -0.11999999731779099,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   }
+  },
+  {
+   "seed": 50026,
+   "success": true,
+   "steps": 157,
+   "min_arm_dist": 0.05,
+   "closest_pair": null,
+   "n_pen_steps": 0,
+   "n_close1cm_steps": 0,
+   "min_prim_dist": 0.05,
+   "n_prim_pen_steps": 0,
+   "first_pen_step": -1,
+   "red": {
+    "max_bottom_z": 0.07266142964363098,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.2522999942302704,
+     -0.476500004529953,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   },
+   "green": {
+    "max_bottom_z": 0.06367677450180054,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.24789999425411224,
+     -0.120899997651577,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   }
+  },
+  {
+   "seed": 50027,
+   "success": true,
+   "steps": 170,
+   "min_arm_dist": 0.05,
+   "closest_pair": null,
+   "n_pen_steps": 0,
+   "n_close1cm_steps": 0,
+   "min_prim_dist": 0.05,
+   "n_prim_pen_steps": 0,
+   "first_pen_step": -1,
+   "red": {
+    "max_bottom_z": 0.06676965951919556,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.2502000033855438,
+     -0.4781999886035919,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   },
+   "green": {
+    "max_bottom_z": 0.0678451731801033,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.24719999730587006,
+     -0.11980000138282776,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   }
+  },
+  {
+   "seed": 50028,
+   "success": true,
+   "steps": 152,
+   "min_arm_dist": 0.05,
+   "closest_pair": null,
+   "n_pen_steps": 0,
+   "n_close1cm_steps": 0,
+   "min_prim_dist": 0.05,
+   "n_prim_pen_steps": 0,
+   "first_pen_step": -1,
+   "red": {
+    "max_bottom_z": 0.06792736798524857,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.2522999942302704,
+     -0.48339998722076416,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   },
+   "green": {
+    "max_bottom_z": 0.06566669046878815,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.24950000643730164,
+     -0.1193000003695488,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   }
+  },
+  {
+   "seed": 50029,
+   "success": true,
+   "steps": 189,
+   "min_arm_dist": 0.05,
+   "closest_pair": null,
+   "n_pen_steps": 0,
+   "n_close1cm_steps": 0,
+   "min_prim_dist": 0.05,
+   "n_prim_pen_steps": 0,
+   "first_pen_step": -1,
+   "red": {
+    "max_bottom_z": 0.06277801841497421,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.24660000205039978,
+     -0.47780001163482666,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   },
+   "green": {
+    "max_bottom_z": 0.06377607583999634,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.2483000010251999,
+     -0.11739999800920486,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   }
+  },
+  {
+   "seed": 50030,
+   "success": true,
+   "steps": 160,
+   "min_arm_dist": 0.05,
+   "closest_pair": null,
+   "n_pen_steps": 0,
+   "n_close1cm_steps": 0,
+   "min_prim_dist": 0.05,
+   "n_prim_pen_steps": 0,
+   "first_pen_step": -1,
+   "red": {
+    "max_bottom_z": 0.07212909311056137,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.2467000037431717,
+     -0.4787999987602234,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   },
+   "green": {
+    "max_bottom_z": 0.06451916694641113,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.24959999322891235,
+     -0.12030000239610672,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   }
+  },
+  {
+   "seed": 50031,
+   "success": true,
+   "steps": 261,
+   "min_arm_dist": 0.05,
+   "closest_pair": null,
+   "n_pen_steps": 0,
+   "n_close1cm_steps": 0,
+   "min_prim_dist": 0.05,
+   "n_prim_pen_steps": 0,
+   "first_pen_step": -1,
+   "red": {
+    "max_bottom_z": 0.06531032174825668,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.2515000104904175,
+     -0.47859999537467957,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   },
+   "green": {
+    "max_bottom_z": 0.06374052911996841,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.2485000044107437,
+     -0.12139999866485596,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   }
+  },
+  {
+   "seed": 50032,
+   "success": true,
+   "steps": 275,
+   "min_arm_dist": 0.03782907558499844,
+   "closest_pair": [
+    "left/gripper_link",
+    "right/wrist_link"
+   ],
+   "n_pen_steps": 0,
+   "n_close1cm_steps": 0,
+   "min_prim_dist": 0.05,
+   "n_prim_pen_steps": 0,
+   "first_pen_step": -1,
+   "red": {
+    "max_bottom_z": 0.06972303241491318,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.25049999356269836,
+     -0.47839999198913574,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   },
+   "green": {
+    "max_bottom_z": 0.06862055510282516,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.24770000576972961,
+     -0.12120000272989273,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   }
+  },
+  {
+   "seed": 50033,
+   "success": true,
+   "steps": 163,
+   "min_arm_dist": 0.05,
+   "closest_pair": null,
+   "n_pen_steps": 0,
+   "n_close1cm_steps": 0,
+   "min_prim_dist": 0.05,
+   "n_prim_pen_steps": 0,
+   "first_pen_step": -1,
+   "red": {
+    "max_bottom_z": 0.06952996551990509,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.2524000108242035,
+     -0.4787999987602234,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   },
+   "green": {
+    "max_bottom_z": 0.07083768397569656,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.25099998712539673,
+     -0.12020000070333481,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   }
+  },
+  {
+   "seed": 50034,
+   "success": false,
+   "steps": 600,
+   "min_arm_dist": 0.05,
+   "closest_pair": null,
+   "n_pen_steps": 0,
+   "n_close1cm_steps": 0,
+   "min_prim_dist": 0.05,
+   "n_prim_pen_steps": 0,
+   "first_pen_step": -1,
+   "red": {
+    "max_bottom_z": 0.0006535507272928953,
+    "lifted": false,
+    "ever_grasped": false,
+    "held_at_end": false,
+    "final_pos": [
+     0.2621999979019165,
+     -0.3221000134944916,
+     0.014999999664723873
+    ],
+    "final_in_box": false,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "never_lifted"
+   },
+   "green": {
+    "max_bottom_z": -1.3312696864886675e-05,
+    "lifted": false,
+    "ever_grasped": false,
+    "held_at_end": false,
+    "final_pos": [
+     0.3075000047683716,
+     -0.3294000029563904,
+     0.014999999664723873
+    ],
+    "final_in_box": false,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "never_lifted"
+   },
+   "sheet": true
+  },
+  {
+   "seed": 50035,
+   "success": true,
+   "steps": 178,
+   "min_arm_dist": 0.05,
+   "closest_pair": null,
+   "n_pen_steps": 0,
+   "n_close1cm_steps": 0,
+   "min_prim_dist": 0.05,
+   "n_prim_pen_steps": 0,
+   "first_pen_step": -1,
+   "red": {
+    "max_bottom_z": 0.06818793714046478,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.2500999867916107,
+     -0.4796000123023987,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   },
+   "green": {
+    "max_bottom_z": 0.05862123519182205,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.24639999866485596,
+     -0.1193000003695488,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   }
+  },
+  {
+   "seed": 50036,
+   "success": true,
+   "steps": 170,
+   "min_arm_dist": 0.04955215924587343,
+   "closest_pair": [
+    "left/gripper_link",
+    "right/wrist_link"
+   ],
+   "n_pen_steps": 0,
+   "n_close1cm_steps": 0,
+   "min_prim_dist": 0.05,
+   "n_prim_pen_steps": 0,
+   "first_pen_step": -1,
+   "red": {
+    "max_bottom_z": 0.06727129966020584,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.2484000027179718,
+     -0.47920000553131104,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   },
+   "green": {
+    "max_bottom_z": 0.07393220067024231,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.24879999458789825,
+     -0.11900000274181366,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   }
+  },
+  {
+   "seed": 50037,
+   "success": true,
+   "steps": 155,
+   "min_arm_dist": 0.05,
+   "closest_pair": null,
+   "n_pen_steps": 0,
+   "n_close1cm_steps": 0,
+   "min_prim_dist": 0.05,
+   "n_prim_pen_steps": 0,
+   "first_pen_step": -1,
+   "red": {
+    "max_bottom_z": 0.07476441562175751,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.25440001487731934,
+     -0.4781999886035919,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   },
+   "green": {
+    "max_bottom_z": 0.06475581228733063,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.24819999933242798,
+     -0.1216999962925911,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   }
+  },
+  {
+   "seed": 50038,
+   "success": true,
+   "steps": 176,
+   "min_arm_dist": 0.05,
+   "closest_pair": null,
+   "n_pen_steps": 0,
+   "n_close1cm_steps": 0,
+   "min_prim_dist": 0.05,
+   "n_prim_pen_steps": 0,
+   "first_pen_step": -1,
+   "red": {
+    "max_bottom_z": 0.07090477645397186,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.2574000060558319,
+     -0.4796000123023987,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   },
+   "green": {
+    "max_bottom_z": 0.07226624339818954,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.25029999017715454,
+     -0.11999999731779099,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   }
+  },
+  {
+   "seed": 50039,
+   "success": true,
+   "steps": 152,
+   "min_arm_dist": 0.05,
+   "closest_pair": null,
+   "n_pen_steps": 0,
+   "n_close1cm_steps": 0,
+   "min_prim_dist": 0.05,
+   "n_prim_pen_steps": 0,
+   "first_pen_step": -1,
+   "red": {
+    "max_bottom_z": 0.07666267454624176,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.251800000667572,
+     -0.4794999957084656,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   },
+   "green": {
+    "max_bottom_z": 0.06702074408531189,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.2484000027179718,
+     -0.11990000307559967,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   }
+  },
+  {
+   "seed": 50040,
+   "success": true,
+   "steps": 165,
+   "min_arm_dist": 0.05,
+   "closest_pair": null,
+   "n_pen_steps": 0,
+   "n_close1cm_steps": 0,
+   "min_prim_dist": 0.05,
+   "n_prim_pen_steps": 0,
+   "first_pen_step": -1,
+   "red": {
+    "max_bottom_z": 0.07428582012653351,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.24860000610351562,
+     -0.48010000586509705,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   },
+   "green": {
+    "max_bottom_z": 0.06666034460067749,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.24789999425411224,
+     -0.12039999663829803,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   }
+  },
+  {
+   "seed": 50041,
+   "success": true,
+   "steps": 239,
+   "min_arm_dist": 0.05,
+   "closest_pair": null,
+   "n_pen_steps": 0,
+   "n_close1cm_steps": 0,
+   "min_prim_dist": 0.05,
+   "n_prim_pen_steps": 0,
+   "first_pen_step": -1,
+   "red": {
+    "max_bottom_z": 0.0705413669347763,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.24250000715255737,
+     -0.4812000095844269,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   },
+   "green": {
+    "max_bottom_z": 0.06983768939971924,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.2492000013589859,
+     -0.12349999696016312,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   }
+  },
+  {
+   "seed": 50042,
+   "success": true,
+   "steps": 176,
+   "min_arm_dist": 0.05,
+   "closest_pair": null,
+   "n_pen_steps": 0,
+   "n_close1cm_steps": 0,
+   "min_prim_dist": 0.05,
+   "n_prim_pen_steps": 0,
+   "first_pen_step": -1,
+   "red": {
+    "max_bottom_z": 0.06124697998166084,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.2484000027179718,
+     -0.4767000079154968,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   },
+   "green": {
+    "max_bottom_z": 0.07132171094417572,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.2493000030517578,
+     -0.12229999899864197,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   }
+  },
+  {
+   "seed": 50043,
+   "success": true,
+   "steps": 191,
+   "min_arm_dist": 0.05,
+   "closest_pair": null,
+   "n_pen_steps": 0,
+   "n_close1cm_steps": 0,
+   "min_prim_dist": 0.05,
+   "n_prim_pen_steps": 0,
+   "first_pen_step": -1,
+   "red": {
+    "max_bottom_z": 0.06453274190425873,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.2451000064611435,
+     -0.4796999990940094,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   },
+   "green": {
+    "max_bottom_z": 0.06397965550422668,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.24979999661445618,
+     -0.12120000272989273,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   }
+  },
+  {
+   "seed": 50044,
+   "success": true,
+   "steps": 193,
+   "min_arm_dist": 0.04027038487646857,
+   "closest_pair": [
+    "left/gripper_link",
+    "right/moving_jaw_so101_v1_link"
+   ],
+   "n_pen_steps": 0,
+   "n_close1cm_steps": 0,
+   "min_prim_dist": 0.05,
+   "n_prim_pen_steps": 0,
+   "first_pen_step": -1,
+   "red": {
+    "max_bottom_z": 0.07482083141803741,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.2529999911785126,
+     -0.47999998927116394,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   },
+   "green": {
+    "max_bottom_z": 0.0727040097117424,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.2517000138759613,
+     -0.11990000307559967,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   }
+  },
+  {
+   "seed": 50045,
+   "success": false,
+   "steps": 600,
+   "min_arm_dist": 0.05,
+   "closest_pair": null,
+   "n_pen_steps": 0,
+   "n_close1cm_steps": 0,
+   "min_prim_dist": 0.05,
+   "n_prim_pen_steps": 0,
+   "first_pen_step": -1,
+   "red": {
+    "max_bottom_z": 0.07689529657363892,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.2538999915122986,
+     -0.47749999165534973,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   },
+   "green": {
+    "max_bottom_z": -1.1770916898967698e-05,
+    "lifted": false,
+    "ever_grasped": false,
+    "held_at_end": false,
+    "final_pos": [
+     0.19189999997615814,
+     -0.2549999952316284,
+     0.014999999664723873
+    ],
+    "final_in_box": false,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "never_lifted"
+   },
+   "sheet": true
+  },
+  {
+   "seed": 50046,
+   "success": true,
+   "steps": 166,
+   "min_arm_dist": 0.05,
+   "closest_pair": null,
+   "n_pen_steps": 0,
+   "n_close1cm_steps": 0,
+   "min_prim_dist": 0.05,
+   "n_prim_pen_steps": 0,
+   "first_pen_step": -1,
+   "red": {
+    "max_bottom_z": 0.07386545091867447,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.24899999797344208,
+     -0.4796000123023987,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   },
+   "green": {
+    "max_bottom_z": 0.06714145094156265,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.2493000030517578,
+     -0.12110000103712082,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   }
+  },
+  {
+   "seed": 50047,
+   "success": true,
+   "steps": 190,
+   "min_arm_dist": 0.05,
+   "closest_pair": null,
+   "n_pen_steps": 0,
+   "n_close1cm_steps": 0,
+   "min_prim_dist": 0.05,
+   "n_prim_pen_steps": 0,
+   "first_pen_step": -1,
+   "red": {
+    "max_bottom_z": 0.0680672749876976,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.24650000035762787,
+     -0.47679999470710754,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   },
+   "green": {
+    "max_bottom_z": 0.05691869184374809,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.2451999932527542,
+     -0.11999999731779099,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   }
+  },
+  {
+   "seed": 50048,
+   "success": true,
+   "steps": 182,
+   "min_arm_dist": 0.05,
+   "closest_pair": null,
+   "n_pen_steps": 0,
+   "n_close1cm_steps": 0,
+   "min_prim_dist": 0.05,
+   "n_prim_pen_steps": 0,
+   "first_pen_step": -1,
+   "red": {
+    "max_bottom_z": 0.06849364191293716,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.25049999356269836,
+     -0.4781999886035919,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   },
+   "green": {
+    "max_bottom_z": 0.06671953201293945,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.2498999983072281,
+     -0.12120000272989273,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   }
+  },
+  {
+   "seed": 50049,
+   "success": true,
+   "steps": 212,
+   "min_arm_dist": 0.02867124867283949,
+   "closest_pair": [
+    "left/gripper_link",
+    "right/gripper_link"
+   ],
+   "n_pen_steps": 0,
+   "n_close1cm_steps": 0,
+   "min_prim_dist": 0.05,
+   "n_prim_pen_steps": 0,
+   "first_pen_step": -1,
+   "red": {
+    "max_bottom_z": 0.07299377024173737,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.2493000030517578,
+     -0.4796999990940094,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   },
+   "green": {
+    "max_bottom_z": 0.07559262216091156,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.24959999322891235,
+     -0.11900000274181366,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   }
+  },
+  {
+   "seed": 50050,
+   "success": true,
+   "steps": 147,
+   "min_arm_dist": 0.05,
+   "closest_pair": null,
+   "n_pen_steps": 0,
+   "n_close1cm_steps": 0,
+   "min_prim_dist": 0.05,
+   "n_prim_pen_steps": 0,
+   "first_pen_step": -1,
+   "red": {
+    "max_bottom_z": 0.06319218128919601,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.2542000114917755,
+     -0.47940000891685486,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   },
+   "green": {
+    "max_bottom_z": 0.06794483214616776,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.25,
+     -0.12240000069141388,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   }
+  },
+  {
+   "seed": 50051,
+   "success": true,
+   "steps": 174,
+   "min_arm_dist": 0.05,
+   "closest_pair": null,
+   "n_pen_steps": 0,
+   "n_close1cm_steps": 0,
+   "min_prim_dist": 0.05,
+   "n_prim_pen_steps": 0,
+   "first_pen_step": -1,
+   "red": {
+    "max_bottom_z": 0.06680305302143097,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.25209999084472656,
+     -0.4779999852180481,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   },
+   "green": {
+    "max_bottom_z": 0.06645624339580536,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.24879999458789825,
+     -0.11919999867677689,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   }
+  },
+  {
+   "seed": 50052,
+   "success": true,
+   "steps": 202,
+   "min_arm_dist": 0.05,
+   "closest_pair": null,
+   "n_pen_steps": 0,
+   "n_close1cm_steps": 0,
+   "min_prim_dist": 0.05,
+   "n_prim_pen_steps": 0,
+   "first_pen_step": -1,
+   "red": {
+    "max_bottom_z": 0.0682247132062912,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.24279999732971191,
+     -0.4781999886035919,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   },
+   "green": {
+    "max_bottom_z": 0.07143665850162506,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.25,
+     -0.11890000104904175,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   }
+  },
+  {
+   "seed": 50053,
+   "success": false,
+   "steps": 600,
+   "min_arm_dist": 0.02716951837481753,
+   "closest_pair": [
+    "left/gripper_link",
+    "right/gripper_link"
+   ],
+   "n_pen_steps": 0,
+   "n_close1cm_steps": 0,
+   "min_prim_dist": 0.05,
+   "n_prim_pen_steps": 0,
+   "first_pen_step": -1,
+   "red": {
+    "max_bottom_z": 0.07111675292253494,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.249099999666214,
+     -0.47839999198913574,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   },
+   "green": {
+    "max_bottom_z": -8.332608558703214e-06,
+    "lifted": false,
+    "ever_grasped": false,
+    "held_at_end": false,
+    "final_pos": [
+     0.2442999929189682,
+     -0.33719998598098755,
+     0.014999999664723873
+    ],
+    "final_in_box": false,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "never_lifted"
+   },
+   "sheet": true
+  },
+  {
+   "seed": 50054,
+   "success": true,
+   "steps": 160,
+   "min_arm_dist": 0.05,
+   "closest_pair": null,
+   "n_pen_steps": 0,
+   "n_close1cm_steps": 0,
+   "min_prim_dist": 0.05,
+   "n_prim_pen_steps": 0,
+   "first_pen_step": -1,
+   "red": {
+    "max_bottom_z": 0.0721513032913208,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.2515000104904175,
+     -0.47909998893737793,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   },
+   "green": {
+    "max_bottom_z": 0.06763983517885208,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.24889999628067017,
+     -0.11819999665021896,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   }
+  },
+  {
+   "seed": 50055,
+   "success": true,
+   "steps": 269,
+   "min_arm_dist": 0.05,
+   "closest_pair": null,
+   "n_pen_steps": 0,
+   "n_close1cm_steps": 0,
+   "min_prim_dist": 0.05,
+   "n_prim_pen_steps": 0,
+   "first_pen_step": -1,
+   "red": {
+    "max_bottom_z": 0.0678243562579155,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.24220000207424164,
+     -0.47870001196861267,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   },
+   "green": {
+    "max_bottom_z": 0.06823229044675827,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.2483000010251999,
+     -0.12300000339746475,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   }
+  },
+  {
+   "seed": 50056,
+   "success": true,
+   "steps": 169,
+   "min_arm_dist": 0.03739723284389106,
+   "closest_pair": [
+    "left/gripper_link",
+    "right/gripper_link"
+   ],
+   "n_pen_steps": 0,
+   "n_close1cm_steps": 0,
+   "min_prim_dist": 0.05,
+   "n_prim_pen_steps": 0,
+   "first_pen_step": -1,
+   "red": {
+    "max_bottom_z": 0.07479303330183029,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.2506999969482422,
+     -0.4814999997615814,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   },
+   "green": {
+    "max_bottom_z": 0.06895257532596588,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.24860000610351562,
+     -0.11900000274181366,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   }
+  },
+  {
+   "seed": 50057,
+   "success": true,
+   "steps": 192,
+   "min_arm_dist": 0.05,
+   "closest_pair": null,
+   "n_pen_steps": 0,
+   "n_close1cm_steps": 0,
+   "min_prim_dist": 0.05,
+   "n_prim_pen_steps": 0,
+   "first_pen_step": -1,
+   "red": {
+    "max_bottom_z": 0.07141312211751938,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.24869999289512634,
+     -0.4796000123023987,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   },
+   "green": {
+    "max_bottom_z": 0.0665869191288948,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.2493000030517578,
+     -0.12479999661445618,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   }
+  },
+  {
+   "seed": 50058,
+   "success": true,
+   "steps": 247,
+   "min_arm_dist": 0.037187232437777565,
+   "closest_pair": [
+    "left/gripper_link",
+    "right/moving_jaw_so101_v1_link"
+   ],
+   "n_pen_steps": 0,
+   "n_close1cm_steps": 0,
+   "min_prim_dist": 0.05,
+   "n_prim_pen_steps": 0,
+   "first_pen_step": -1,
+   "red": {
+    "max_bottom_z": 0.06522226333618164,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.24650000035762787,
+     -0.47929999232292175,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   },
+   "green": {
+    "max_bottom_z": 0.06895110756158829,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.24469999969005585,
+     -0.1216999962925911,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   }
+  },
+  {
+   "seed": 50059,
+   "success": true,
+   "steps": 210,
+   "min_arm_dist": 0.05,
+   "closest_pair": null,
+   "n_pen_steps": 0,
+   "n_close1cm_steps": 0,
+   "min_prim_dist": 0.05,
+   "n_prim_pen_steps": 0,
+   "first_pen_step": -1,
+   "red": {
+    "max_bottom_z": 0.06210515648126602,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.25200000405311584,
+     -0.4794999957084656,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   },
+   "green": {
+    "max_bottom_z": 0.06677807122468948,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.24979999661445618,
+     -0.11940000206232071,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   }
+  },
+  {
+   "seed": 50060,
+   "success": true,
+   "steps": 172,
+   "min_arm_dist": 0.05,
+   "closest_pair": null,
+   "n_pen_steps": 0,
+   "n_close1cm_steps": 0,
+   "min_prim_dist": 0.05,
+   "n_prim_pen_steps": 0,
+   "first_pen_step": -1,
+   "red": {
+    "max_bottom_z": 0.06675021350383759,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.2535000145435333,
+     -0.47859999537467957,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   },
+   "green": {
+    "max_bottom_z": 0.06654933840036392,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.24869999289512634,
+     -0.120899997651577,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   }
+  },
+  {
+   "seed": 50061,
+   "success": true,
+   "steps": 171,
+   "min_arm_dist": 0.05,
+   "closest_pair": null,
+   "n_pen_steps": 0,
+   "n_close1cm_steps": 0,
+   "min_prim_dist": 0.05,
+   "n_prim_pen_steps": 0,
+   "first_pen_step": -1,
+   "red": {
+    "max_bottom_z": 0.06337609142065048,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.2493000030517578,
+     -0.4763999879360199,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   },
+   "green": {
+    "max_bottom_z": 0.0688667818903923,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.25130000710487366,
+     -0.12049999833106995,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   }
+  },
+  {
+   "seed": 50062,
+   "success": true,
+   "steps": 161,
+   "min_arm_dist": 0.05,
+   "closest_pair": null,
+   "n_pen_steps": 0,
+   "n_close1cm_steps": 0,
+   "min_prim_dist": 0.05,
+   "n_prim_pen_steps": 0,
+   "first_pen_step": -1,
+   "red": {
+    "max_bottom_z": 0.07011978328227997,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.2590000033378601,
+     -0.47679999470710754,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   },
+   "green": {
+    "max_bottom_z": 0.06569559127092361,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.2502000033855438,
+     -0.12020000070333481,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   }
+  },
+  {
+   "seed": 50063,
+   "success": true,
+   "steps": 162,
+   "min_arm_dist": 0.05,
+   "closest_pair": null,
+   "n_pen_steps": 0,
+   "n_close1cm_steps": 0,
+   "min_prim_dist": 0.05,
+   "n_prim_pen_steps": 0,
+   "first_pen_step": -1,
+   "red": {
+    "max_bottom_z": 0.065648153424263,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.25040000677108765,
+     -0.4790000021457672,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   },
+   "green": {
+    "max_bottom_z": 0.07341447472572327,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.2506999969482422,
+     -0.11879999935626984,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   }
+  },
+  {
+   "seed": 50064,
+   "success": true,
+   "steps": 139,
+   "min_arm_dist": 0.05,
+   "closest_pair": null,
+   "n_pen_steps": 0,
+   "n_close1cm_steps": 0,
+   "min_prim_dist": 0.05,
+   "n_prim_pen_steps": 0,
+   "first_pen_step": -1,
+   "red": {
+    "max_bottom_z": 0.07157448679208755,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.24940000474452972,
+     -0.47920000553131104,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   },
+   "green": {
+    "max_bottom_z": 0.06751049309968948,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.24819999933242798,
+     -0.11990000307559967,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   }
+  },
+  {
+   "seed": 50065,
+   "success": true,
+   "steps": 171,
+   "min_arm_dist": 0.05,
+   "closest_pair": null,
+   "n_pen_steps": 0,
+   "n_close1cm_steps": 0,
+   "min_prim_dist": 0.05,
+   "n_prim_pen_steps": 0,
+   "first_pen_step": -1,
+   "red": {
+    "max_bottom_z": 0.06899778544902802,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.24740000069141388,
+     -0.47839999198913574,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   },
+   "green": {
+    "max_bottom_z": 0.06564635038375854,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.24869999289512634,
+     -0.12139999866485596,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   }
+  },
+  {
+   "seed": 50066,
+   "success": true,
+   "steps": 231,
+   "min_arm_dist": 0.05,
+   "closest_pair": null,
+   "n_pen_steps": 0,
+   "n_close1cm_steps": 0,
+   "min_prim_dist": 0.05,
+   "n_prim_pen_steps": 0,
+   "first_pen_step": -1,
+   "red": {
+    "max_bottom_z": 0.0749669298529625,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.2493000030517578,
+     -0.47940000891685486,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   },
+   "green": {
+    "max_bottom_z": 0.06585703045129776,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.2498999983072281,
+     -0.12150000035762787,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   }
+  },
+  {
+   "seed": 50067,
+   "success": true,
+   "steps": 190,
+   "min_arm_dist": 0.05,
+   "closest_pair": null,
+   "n_pen_steps": 0,
+   "n_close1cm_steps": 0,
+   "min_prim_dist": 0.05,
+   "n_prim_pen_steps": 0,
+   "first_pen_step": -1,
+   "red": {
+    "max_bottom_z": 0.07452986389398575,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.24770000576972961,
+     -0.47839999198913574,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   },
+   "green": {
+    "max_bottom_z": 0.0700925886631012,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.24969999492168427,
+     -0.12530000507831573,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   }
+  },
+  {
+   "seed": 50068,
+   "success": true,
+   "steps": 145,
+   "min_arm_dist": 0.05,
+   "closest_pair": null,
+   "n_pen_steps": 0,
+   "n_close1cm_steps": 0,
+   "min_prim_dist": 0.05,
+   "n_prim_pen_steps": 0,
+   "first_pen_step": -1,
+   "red": {
+    "max_bottom_z": 0.07464685291051865,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.2535000145435333,
+     -0.4772999882698059,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   },
+   "green": {
+    "max_bottom_z": 0.06727446615695953,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.24770000576972961,
+     -0.12300000339746475,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   }
+  },
+  {
+   "seed": 50069,
+   "success": true,
+   "steps": 175,
+   "min_arm_dist": 0.039776937488154904,
+   "closest_pair": [
+    "left/gripper_link",
+    "right/wrist_link"
+   ],
+   "n_pen_steps": 0,
+   "n_close1cm_steps": 0,
+   "min_prim_dist": 0.05,
+   "n_prim_pen_steps": 0,
+   "first_pen_step": -1,
+   "red": {
+    "max_bottom_z": 0.06925264000892639,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.2515999972820282,
+     -0.47909998893737793,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   },
+   "green": {
+    "max_bottom_z": 0.07562370598316193,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.25130000710487366,
+     -0.12290000170469284,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   }
+  },
+  {
+   "seed": 50070,
+   "success": true,
+   "steps": 206,
+   "min_arm_dist": 0.027955699339355433,
+   "closest_pair": [
+    "left/gripper_link",
+    "right/gripper_link"
+   ],
+   "n_pen_steps": 0,
+   "n_close1cm_steps": 0,
+   "min_prim_dist": 0.05,
+   "n_prim_pen_steps": 0,
+   "first_pen_step": -1,
+   "red": {
+    "max_bottom_z": 0.07664274424314499,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.24879999458789825,
+     -0.48159998655319214,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   },
+   "green": {
+    "max_bottom_z": 0.07190000265836716,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.24869999289512634,
+     -0.12039999663829803,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   }
+  },
+  {
+   "seed": 50071,
+   "success": true,
+   "steps": 199,
+   "min_arm_dist": 0.04002380297257962,
+   "closest_pair": [
+    "left/gripper_link",
+    "right/wrist_link"
+   ],
+   "n_pen_steps": 0,
+   "n_close1cm_steps": 0,
+   "min_prim_dist": 0.05,
+   "n_prim_pen_steps": 0,
+   "first_pen_step": -1,
+   "red": {
+    "max_bottom_z": 0.0688554123044014,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.24420000612735748,
+     -0.47940000891685486,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   },
+   "green": {
+    "max_bottom_z": 0.07286839187145233,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.25130000710487366,
+     -0.11969999969005585,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   }
+  },
+  {
+   "seed": 50072,
+   "success": true,
+   "steps": 203,
+   "min_arm_dist": 0.020719789024683126,
+   "closest_pair": [
+    "left/gripper_link",
+    "right/gripper_link"
+   ],
+   "n_pen_steps": 0,
+   "n_close1cm_steps": 0,
+   "min_prim_dist": 0.05,
+   "n_prim_pen_steps": 0,
+   "first_pen_step": -1,
+   "red": {
+    "max_bottom_z": 0.07929102331399918,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.25110000371932983,
+     -0.4812000095844269,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   },
+   "green": {
+    "max_bottom_z": 0.07209207862615585,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.2476000040769577,
+     -0.11909999698400497,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   }
+  },
+  {
+   "seed": 50073,
+   "success": true,
+   "steps": 150,
+   "min_arm_dist": 0.05,
+   "closest_pair": null,
+   "n_pen_steps": 0,
+   "n_close1cm_steps": 0,
+   "min_prim_dist": 0.05,
+   "n_prim_pen_steps": 0,
+   "first_pen_step": -1,
+   "red": {
+    "max_bottom_z": 0.07219639420509338,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.25049999356269836,
+     -0.4799000024795532,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   },
+   "green": {
+    "max_bottom_z": 0.06833466142416,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.24779999256134033,
+     -0.11959999799728394,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   }
+  },
+  {
+   "seed": 50074,
+   "success": true,
+   "steps": 185,
+   "min_arm_dist": 0.05,
+   "closest_pair": null,
+   "n_pen_steps": 0,
+   "n_close1cm_steps": 0,
+   "min_prim_dist": 0.05,
+   "n_prim_pen_steps": 0,
+   "first_pen_step": -1,
+   "red": {
+    "max_bottom_z": 0.07048963010311127,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.24300000071525574,
+     -0.47929999232292175,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   },
+   "green": {
+    "max_bottom_z": 0.06850443035364151,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.2492000013589859,
+     -0.12240000069141388,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   }
+  },
+  {
+   "seed": 50075,
+   "success": true,
+   "steps": 182,
+   "min_arm_dist": 0.05,
+   "closest_pair": null,
+   "n_pen_steps": 0,
+   "n_close1cm_steps": 0,
+   "min_prim_dist": 0.05,
+   "n_prim_pen_steps": 0,
+   "first_pen_step": -1,
+   "red": {
+    "max_bottom_z": 0.07607679069042206,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.2554999887943268,
+     -0.4763000011444092,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   },
+   "green": {
+    "max_bottom_z": 0.0675869882106781,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.25099998712539673,
+     -0.12030000239610672,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": true,
+    "outcome": "placed_ok"
+   }
+  },
+  {
+   "seed": 50076,
+   "success": true,
+   "steps": 215,
+   "min_arm_dist": 0.05,
+   "closest_pair": null,
+   "n_pen_steps": 0,
+   "n_close1cm_steps": 0,
+   "min_prim_dist": 0.05,
+   "n_prim_pen_steps": 0,
+   "first_pen_step": -1,
+   "red": {
+    "max_bottom_z": 0.06723174452781677,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.2506999969482422,
+     -0.4778999984264374,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   },
+   "green": {
+    "max_bottom_z": 0.0694204568862915,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.24940000474452972,
+     -0.11800000071525574,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   }
+  },
+  {
+   "seed": 50077,
+   "success": true,
+   "steps": 218,
+   "min_arm_dist": 0.05,
+   "closest_pair": null,
+   "n_pen_steps": 0,
+   "n_close1cm_steps": 0,
+   "min_prim_dist": 0.05,
+   "n_prim_pen_steps": 0,
+   "first_pen_step": -1,
+   "red": {
+    "max_bottom_z": 0.0633486658334732,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.25369998812675476,
+     -0.47920000553131104,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   },
+   "green": {
+    "max_bottom_z": 0.06301016360521317,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.2500999867916107,
+     -0.11919999867677689,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   }
+  },
+  {
+   "seed": 50078,
+   "success": true,
+   "steps": 187,
+   "min_arm_dist": 0.05,
+   "closest_pair": null,
+   "n_pen_steps": 0,
+   "n_close1cm_steps": 0,
+   "min_prim_dist": 0.05,
+   "n_prim_pen_steps": 0,
+   "first_pen_step": -1,
+   "red": {
+    "max_bottom_z": 0.07788374274969101,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.2531000077724457,
+     -0.4805999994277954,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   },
+   "green": {
+    "max_bottom_z": 0.0705103948712349,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.2493000030517578,
+     -0.12300000339746475,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   }
+  },
+  {
+   "seed": 50079,
+   "success": true,
+   "steps": 185,
+   "min_arm_dist": 0.030889301524408375,
+   "closest_pair": [
+    "left/gripper_link",
+    "right/wrist_link"
+   ],
+   "n_pen_steps": 0,
+   "n_close1cm_steps": 0,
+   "min_prim_dist": 0.05,
+   "n_prim_pen_steps": 0,
+   "first_pen_step": -1,
+   "red": {
+    "max_bottom_z": 0.07535699754953384,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.24660000205039978,
+     -0.4814000129699707,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   },
+   "green": {
+    "max_bottom_z": 0.07612486928701401,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.249099999666214,
+     -0.11999999731779099,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   }
+  },
+  {
+   "seed": 50080,
+   "success": true,
+   "steps": 190,
+   "min_arm_dist": 0.025765590227088162,
+   "closest_pair": [
+    "left/gripper_link",
+    "right/gripper_link"
+   ],
+   "n_pen_steps": 0,
+   "n_close1cm_steps": 0,
+   "min_prim_dist": 0.05,
+   "n_prim_pen_steps": 0,
+   "first_pen_step": -1,
+   "red": {
+    "max_bottom_z": 0.07391731441020966,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.24560000002384186,
+     -0.48170000314712524,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   },
+   "green": {
+    "max_bottom_z": 0.07648581266403198,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.2498999983072281,
+     -0.1216999962925911,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   }
+  },
+  {
+   "seed": 50081,
+   "success": true,
+   "steps": 153,
+   "min_arm_dist": 0.05,
+   "closest_pair": null,
+   "n_pen_steps": 0,
+   "n_close1cm_steps": 0,
+   "min_prim_dist": 0.05,
+   "n_prim_pen_steps": 0,
+   "first_pen_step": -1,
+   "red": {
+    "max_bottom_z": 0.07316149026155472,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.24869999289512634,
+     -0.4805999994277954,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   },
+   "green": {
+    "max_bottom_z": 0.06650742888450623,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.25040000677108765,
+     -0.11710000038146973,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   }
+  },
+  {
+   "seed": 50082,
+   "success": true,
+   "steps": 250,
+   "min_arm_dist": 0.05,
+   "closest_pair": null,
+   "n_pen_steps": 0,
+   "n_close1cm_steps": 0,
+   "min_prim_dist": 0.05,
+   "n_prim_pen_steps": 0,
+   "first_pen_step": -1,
+   "red": {
+    "max_bottom_z": 0.06897097080945969,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.25,
+     -0.477400004863739,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   },
+   "green": {
+    "max_bottom_z": 0.06056490167975426,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.24779999256134033,
+     -0.11860000342130661,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   }
+  },
+  {
+   "seed": 50083,
+   "success": true,
+   "steps": 314,
+   "min_arm_dist": 0.05,
+   "closest_pair": null,
+   "n_pen_steps": 0,
+   "n_close1cm_steps": 0,
+   "min_prim_dist": 0.05,
+   "n_prim_pen_steps": 0,
+   "first_pen_step": -1,
+   "red": {
+    "max_bottom_z": 0.06382718682289124,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.24570000171661377,
+     -0.475600004196167,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   },
+   "green": {
+    "max_bottom_z": 0.06800784915685654,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.24940000474452972,
+     -0.12219999730587006,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   }
+  },
+  {
+   "seed": 50084,
+   "success": true,
+   "steps": 171,
+   "min_arm_dist": 0.05,
+   "closest_pair": null,
+   "n_pen_steps": 0,
+   "n_close1cm_steps": 0,
+   "min_prim_dist": 0.05,
+   "n_prim_pen_steps": 0,
+   "first_pen_step": -1,
+   "red": {
+    "max_bottom_z": 0.06923868507146835,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.24639999866485596,
+     -0.4779999852180481,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   },
+   "green": {
+    "max_bottom_z": 0.0695522278547287,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.24860000610351562,
+     -0.12189999967813492,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   }
+  },
+  {
+   "seed": 50085,
+   "success": true,
+   "steps": 163,
+   "min_arm_dist": 0.05,
+   "closest_pair": null,
+   "n_pen_steps": 0,
+   "n_close1cm_steps": 0,
+   "min_prim_dist": 0.05,
+   "n_prim_pen_steps": 0,
+   "first_pen_step": -1,
+   "red": {
+    "max_bottom_z": 0.06291183084249496,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.2508000135421753,
+     -0.47760000824928284,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   },
+   "green": {
+    "max_bottom_z": 0.0677584707736969,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.24789999425411224,
+     -0.11990000307559967,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   }
+  },
+  {
+   "seed": 50086,
+   "success": true,
+   "steps": 184,
+   "min_arm_dist": 0.01012641530608346,
+   "closest_pair": [
+    "left/gripper_link",
+    "right/gripper_link"
+   ],
+   "n_pen_steps": 0,
+   "n_close1cm_steps": 0,
+   "min_prim_dist": 0.05,
+   "n_prim_pen_steps": 0,
+   "first_pen_step": -1,
+   "red": {
+    "max_bottom_z": 0.07302595674991608,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.25099998712539673,
+     -0.48030000925064087,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   },
+   "green": {
+    "max_bottom_z": 0.06076385825872421,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.24410000443458557,
+     -0.11990000307559967,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   }
+  },
+  {
+   "seed": 50087,
+   "success": true,
+   "steps": 182,
+   "min_arm_dist": 0.05,
+   "closest_pair": null,
+   "n_pen_steps": 0,
+   "n_close1cm_steps": 0,
+   "min_prim_dist": 0.05,
+   "n_prim_pen_steps": 0,
+   "first_pen_step": -1,
+   "red": {
+    "max_bottom_z": 0.07167386263608932,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.24719999730587006,
+     -0.4819999933242798,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   },
+   "green": {
+    "max_bottom_z": 0.0722099021077156,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.2483000010251999,
+     -0.12520000338554382,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   }
+  },
+  {
+   "seed": 50088,
+   "success": true,
+   "steps": 158,
+   "min_arm_dist": 0.05,
+   "closest_pair": null,
+   "n_pen_steps": 0,
+   "n_close1cm_steps": 0,
+   "min_prim_dist": 0.05,
+   "n_prim_pen_steps": 0,
+   "first_pen_step": -1,
+   "red": {
+    "max_bottom_z": 0.0761418342590332,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.25189998745918274,
+     -0.47940000891685486,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   },
+   "green": {
+    "max_bottom_z": 0.07063838094472885,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.25,
+     -0.12080000340938568,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   }
+  },
+  {
+   "seed": 50089,
+   "success": true,
+   "steps": 153,
+   "min_arm_dist": 0.046233948680394356,
+   "closest_pair": [
+    "left/gripper_link",
+    "right/wrist_link"
+   ],
+   "n_pen_steps": 0,
+   "n_close1cm_steps": 0,
+   "min_prim_dist": 0.05,
+   "n_prim_pen_steps": 0,
+   "first_pen_step": -1,
+   "red": {
+    "max_bottom_z": 0.06549523770809174,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.2522999942302704,
+     -0.47850000858306885,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   },
+   "green": {
+    "max_bottom_z": 0.0711555927991867,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.24940000474452972,
+     -0.12210000306367874,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   }
+  },
+  {
+   "seed": 50090,
+   "success": true,
+   "steps": 188,
+   "min_arm_dist": 0.05,
+   "closest_pair": null,
+   "n_pen_steps": 0,
+   "n_close1cm_steps": 0,
+   "min_prim_dist": 0.05,
+   "n_prim_pen_steps": 0,
+   "first_pen_step": -1,
+   "red": {
+    "max_bottom_z": 0.07235278934240341,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.2484000027179718,
+     -0.47749999165534973,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   },
+   "green": {
+    "max_bottom_z": 0.07006509602069855,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.24889999628067017,
+     -0.1200999990105629,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   }
+  },
+  {
+   "seed": 50091,
+   "success": true,
+   "steps": 164,
+   "min_arm_dist": 0.05,
+   "closest_pair": null,
+   "n_pen_steps": 0,
+   "n_close1cm_steps": 0,
+   "min_prim_dist": 0.05,
+   "n_prim_pen_steps": 0,
+   "first_pen_step": -1,
+   "red": {
+    "max_bottom_z": 0.06678794324398041,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.2517000138759613,
+     -0.4778999984264374,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   },
+   "green": {
+    "max_bottom_z": 0.06511189788579941,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.2502000033855438,
+     -0.12319999933242798,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   }
+  },
+  {
+   "seed": 50092,
+   "success": true,
+   "steps": 259,
+   "min_arm_dist": 0.029423940609684805,
+   "closest_pair": [
+    "left/gripper_link",
+    "right/wrist_link"
+   ],
+   "n_pen_steps": 0,
+   "n_close1cm_steps": 0,
+   "min_prim_dist": 0.05,
+   "n_prim_pen_steps": 0,
+   "first_pen_step": -1,
+   "red": {
+    "max_bottom_z": 0.06569607555866241,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.24709999561309814,
+     -0.4796999990940094,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   },
+   "green": {
+    "max_bottom_z": 0.07760632783174515,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.24879999458789825,
+     -0.11980000138282776,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   }
+  },
+  {
+   "seed": 50093,
+   "success": true,
+   "steps": 182,
+   "min_arm_dist": 0.05,
+   "closest_pair": null,
+   "n_pen_steps": 0,
+   "n_close1cm_steps": 0,
+   "min_prim_dist": 0.05,
+   "n_prim_pen_steps": 0,
+   "first_pen_step": -1,
+   "red": {
+    "max_bottom_z": 0.06514621526002884,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.2460000067949295,
+     -0.4787999987602234,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   },
+   "green": {
+    "max_bottom_z": 0.0656874030828476,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.2476000040769577,
+     -0.121799997985363,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   }
+  },
+  {
+   "seed": 50094,
+   "success": true,
+   "steps": 176,
+   "min_arm_dist": 0.05,
+   "closest_pair": null,
+   "n_pen_steps": 0,
+   "n_close1cm_steps": 0,
+   "min_prim_dist": 0.05,
+   "n_prim_pen_steps": 0,
+   "first_pen_step": -1,
+   "red": {
+    "max_bottom_z": 0.06299212574958801,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.2502000033855438,
+     -0.4756999909877777,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   },
+   "green": {
+    "max_bottom_z": 0.06417498737573624,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.25029999017715454,
+     -0.12129999697208405,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   }
+  },
+  {
+   "seed": 50095,
+   "success": true,
+   "steps": 182,
+   "min_arm_dist": 0.05,
+   "closest_pair": null,
+   "n_pen_steps": 0,
+   "n_close1cm_steps": 0,
+   "min_prim_dist": 0.05,
+   "n_prim_pen_steps": 0,
+   "first_pen_step": -1,
+   "red": {
+    "max_bottom_z": 0.07104267925024033,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.2547000050544739,
+     -0.47909998893737793,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   },
+   "green": {
+    "max_bottom_z": 0.0585516020655632,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.24969999492168427,
+     -0.11919999867677689,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   }
+  },
+  {
+   "seed": 50096,
+   "success": true,
+   "steps": 247,
+   "min_arm_dist": 0.03842858956463111,
+   "closest_pair": [
+    "left/gripper_link",
+    "right/gripper_link"
+   ],
+   "n_pen_steps": 0,
+   "n_close1cm_steps": 0,
+   "min_prim_dist": 0.05,
+   "n_prim_pen_steps": 0,
+   "first_pen_step": -1,
+   "red": {
+    "max_bottom_z": 0.06652954965829849,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.2476000040769577,
+     -0.4787999987602234,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   },
+   "green": {
+    "max_bottom_z": 0.07349640130996704,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.25110000371932983,
+     -0.12139999866485596,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   }
+  },
+  {
+   "seed": 50097,
+   "success": true,
+   "steps": 189,
+   "min_arm_dist": 0.027536840595089214,
+   "closest_pair": [
+    "left/gripper_link",
+    "right/gripper_link"
+   ],
+   "n_pen_steps": 0,
+   "n_close1cm_steps": 0,
+   "min_prim_dist": 0.05,
+   "n_prim_pen_steps": 0,
+   "first_pen_step": -1,
+   "red": {
+    "max_bottom_z": 0.07440429925918579,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.24560000002384186,
+     -0.48190000653266907,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   },
+   "green": {
+    "max_bottom_z": 0.07613108307123184,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.24969999492168427,
+     -0.11940000206232071,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   }
+  },
+  {
+   "seed": 50098,
+   "success": true,
+   "steps": 149,
+   "min_arm_dist": 0.05,
+   "closest_pair": null,
+   "n_pen_steps": 0,
+   "n_close1cm_steps": 0,
+   "min_prim_dist": 0.05,
+   "n_prim_pen_steps": 0,
+   "first_pen_step": -1,
+   "red": {
+    "max_bottom_z": 0.07256127893924713,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.24979999661445618,
+     -0.47999998927116394,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   },
+   "green": {
+    "max_bottom_z": 0.06640547513961792,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.24950000643730164,
+     -0.11919999867677689,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   }
+  },
+  {
+   "seed": 50099,
+   "success": true,
+   "steps": 215,
+   "min_arm_dist": 0.04132207645266578,
+   "closest_pair": [
+    "left/gripper_link",
+    "right/moving_jaw_so101_v1_link"
+   ],
+   "n_pen_steps": 0,
+   "n_close1cm_steps": 0,
+   "min_prim_dist": 0.05,
+   "n_prim_pen_steps": 0,
+   "first_pen_step": -1,
+   "red": {
+    "max_bottom_z": 0.07849866896867752,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.2513999938964844,
+     -0.47690001130104065,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   },
+   "green": {
+    "max_bottom_z": 0.05813248082995415,
+    "lifted": true,
+    "ever_grasped": true,
+    "held_at_end": false,
+    "final_pos": [
+     0.2459000051021576,
+     -0.1193000003695488,
+     0.014999999664723873
+    ],
+    "final_in_box": true,
+    "final_on_table": true,
+    "off_table": false,
+    "wrong_arm_touch": false,
+    "outcome": "placed_ok"
+   }
+  }
+ ]
+}

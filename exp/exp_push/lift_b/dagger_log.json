@@ -1,0 +1,158 @@
+[
+  {
+    "iter": 0,
+    "task": "lift",
+    "beta": 1.0,
+    "seeds": [
+      48000,
+      48299
+    ],
+    "collect": {
+      "episodes": 300,
+      "successes": 296,
+      "success_rate": 0.9866666666666667,
+      "frames": 19972,
+      "mean_steps": 66.57333333333334,
+      "disk_mb": 144.29019737243652
+    },
+    "collect_time_s": 77.69405913352966,
+    "train": {
+      "steps": 5540,
+      "final_val": {
+        "loss": 0.5655337247858153,
+        "act": 0.48890237511711004,
+        "aux": 0.07663134861402252,
+        "err0_rad": 0.03286399885153264,
+        "epoch": 19,
+        "step": 5540,
+        "time": 178.32554531097412,
+        "epoch_time": 7.096019268035889
+      },
+      "frames": 18772,
+      "episodes": 296,
+      "device": "cuda:0"
+    },
+    "train_time_s": 383.95640778541565,
+    "val": {
+      "nominal": {
+        "success_rate": 0.97,
+        "successes": 97,
+        "episodes": 100,
+        "avg_steps_success": 46.94845360824742
+      },
+      "real_perturb": {
+        "success_rate": 0.88,
+        "successes": 88,
+        "episodes": 100,
+        "avg_steps_success": 55.42045454545455
+      }
+    },
+    "eval_time_s": 46.372902393341064,
+    "iter_time_s": 508.02337288856506,
+    "disk_mb": 159.50195598602295
+  },
+  {
+    "iter": 1,
+    "task": "lift",
+    "beta": 0.5,
+    "seeds": [
+      48300,
+      48449
+    ],
+    "collect": {
+      "episodes": 150,
+      "successes": 150,
+      "success_rate": 1.0,
+      "frames": 6744,
+      "mean_steps": 44.96,
+      "disk_mb": 48.64008045196533
+    },
+    "collect_time_s": 37.78981852531433,
+    "train": {
+      "steps": 3032,
+      "final_val": {
+        "loss": 0.35834277930129277,
+        "act": 0.31891941523129963,
+        "aux": 0.039423363464596,
+        "err0_rad": 0.032138636067497665,
+        "epoch": 7,
+        "step": 3032,
+        "time": 82.32347965240479,
+        "epoch_time": 10.354225635528564
+      },
+      "frames": 25516,
+      "episodes": 446,
+      "device": "cuda:0"
+    },
+    "train_time_s": 177.05976271629333,
+    "val": {
+      "nominal": {
+        "success_rate": 0.99,
+        "successes": 99,
+        "episodes": 100,
+        "avg_steps_success": 44.80808080808081
+      },
+      "real_perturb": {
+        "success_rate": 0.97,
+        "successes": 97,
+        "episodes": 100,
+        "avg_steps_success": 46.03092783505155
+      }
+    },
+    "eval_time_s": 37.69458270072937,
+    "iter_time_s": 252.54416680335999,
+    "disk_mb": 223.33903980255127
+  },
+  {
+    "iter": 2,
+    "task": "lift",
+    "beta": 0.0,
+    "seeds": [
+      48450,
+      48599
+    ],
+    "collect": {
+      "episodes": 150,
+      "successes": 147,
+      "success_rate": 0.98,
+      "frames": 7534,
+      "mean_steps": 50.22666666666667,
+      "disk_mb": 55.63710880279541
+    },
+    "collect_time_s": 38.069830656051636,
+    "train": {
+      "steps": 3904,
+      "final_val": {
+        "loss": 0.3984747789923385,
+        "act": 0.3522792045178986,
+        "aux": 0.0461955722471465,
+        "err0_rad": 0.03214085697224148,
+        "epoch": 7,
+        "step": 3904,
+        "time": 106.85596895217896,
+        "epoch_time": 13.721843242645264
+      },
+      "frames": 33050,
+      "episodes": 596,
+      "device": "cuda:0"
+    },
+    "train_time_s": 121.49461364746094,
+    "val": {
+      "nominal": {
+        "success_rate": 1.0,
+        "successes": 100,
+        "episodes": 100,
+        "avg_steps_success": 43.77
+      },
+      "real_perturb": {
+        "success_rate": 0.96,
+        "successes": 96,
+        "episodes": 100,
+        "avg_steps_success": 46.291666666666664
+      }
+    },
+    "eval_time_s": 38.525742053985596,
+    "iter_time_s": 198.09019017219543,
+    "disk_mb": 294.1727571487427
+  }
+]

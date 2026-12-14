@@ -1,0 +1,46 @@
+{
+ "task": "sort",
+ "updated_utc": "2026-12-01 18:24",
+ "ckpt": "/home/qhhu/yushi/proj/exp/exp_push/sort_b/ckpt/iter5/ckpt_last.pt",
+ "execution": "n_exec=2 (checkpoint default)",
+ "val": {
+  "seeds": [
+   50000,
+   50199
+  ],
+  "nominal": {
+   "successes": 182,
+   "episodes": 200,
+   "avg_steps_success_by_half": [
+    188.8,
+    186.0
+   ]
+  },
+  "real_perturb": {
+   "successes": 182,
+   "episodes": 200,
+   "avg_steps_success_by_half": [
+    192.9,
+    191.6
+   ]
+  },
+  "by_half": {
+   "50000-50099": {
+    "nominal": "92/100",
+    "real_perturb": "90/100"
+   },
+   "50100-50199": {
+    "nominal": "90/100",
+    "real_perturb": "92/100"
+   }
+  },
+  "results_file": "results/exp_push_sort_val.json (method dagger_iter5:sort_b)"
+ },
+ "n_episodes_per_condition": 200,
+ "comparison": "exp_sort best on the same 400 val episodes at 18:23: dagger_iter7:cont 355/400 (nominal 183/200, real 172/200); difference +9/400 is within noise",
+ "recipe": "learn/README lighter sort recipe (200 DART demos, perturb mix, 3 cameras, 12 BC epochs, <=4000 steps per DAgger iteration, 100 rollouts/iter) + aux weight 1.0 + betas 0.5, 0, 0, 0, 0 (5 DAgger iterations; pure student rollouts from iteration 2). Seeds: demos 49000-49199, iteration i rollouts 49100+100*i+[0,100).",
+ "commands": [
+  "exp/exp_push/run_sort_b.sh --dagger.num-workers 2 (iterations 0-2), --dagger.start-iter 3 --dagger.num-workers 6 (iteration 3), --dagger.start-iter 4 --dagger.iterations 5 --dagger.num-workers 6 (iterations 4-5); learn.dagger equivalent: --train.aux-weight 1.0, --stop-iter 1 with --beta0 0.5, then --start-iter 2 --beta0 0 --iterations 5"
+ ],
+ "caveats": "single training seed; aux 1.0 is not shown to matter (stack BC replicate); all trainings on cuda:0; FINAL (frozen 18:23) and tested once: results/exp_push_test.json bc_dagger_explore sort: nominal 91/100 (188.5), real_perturb 88/100 (186.9), hard_perturb 49/100 (361.1)"
+}

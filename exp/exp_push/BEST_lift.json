@@ -1,0 +1,46 @@
+{
+ "task": "lift",
+ "updated_utc": "2026-12-01 17:12",
+ "ckpt": "/home/qhhu/yushi/proj/exp/exp_push/lift_b/ckpt/iter2/ckpt_last.pt",
+ "execution": "n_exec=2 (checkpoint default)",
+ "val": {
+  "seeds": [
+   50000,
+   50199
+  ],
+  "nominal": {
+   "successes": 200,
+   "episodes": 200,
+   "avg_steps_success_by_half": [
+    43.8,
+    43.0
+   ]
+  },
+  "real_perturb": {
+   "successes": 194,
+   "episodes": 200,
+   "avg_steps_success_by_half": [
+    46.3,
+    44.4
+   ]
+  },
+  "by_half": {
+   "50000-50099": {
+    "nominal": "100/100",
+    "real_perturb": "96/100"
+   },
+   "50100-50199": {
+    "nominal": "100/100",
+    "real_perturb": "98/100"
+   }
+  },
+  "results_file": "results/exp_push_lift_val.json (method dagger_iter2:lift_b)"
+ },
+ "n_episodes_per_condition": 200,
+ "comparison": "exp_lift main iter2 on the same 200 val seeds/condition: nominal 200/200, real_perturb 192/200 -> difference (+2/400) is within noise",
+ "recipe": "learn/README lift recipe (300 DART demos, perturb mix, 20 BC epochs) with aux weight 1.0, DAgger iteration 1 beta 0.5 (150 rollouts), iteration 2 beta 0 (150 pure-student rollouts), warm start 8 epochs/iter capped at 4000 steps. Seeds: demos 48000-48299, iteration i rollouts 48150+150*i+[0,150).",
+ "commands": [
+  "exp/exp_push/run_lift_b.sh --dagger.num-workers 2  (push_dagger.py; learn.dagger equivalent: --train.aux-weight 1.0, --stop-iter 1 with --beta0 0.5, then --start-iter 2 --beta0 0)"
+ ],
+ "caveats": "single training seed; aux 1.0 is not shown to matter (stack BC replicate: no effect); FINAL (frozen 17:13) and tested once: results/exp_push_test.json bc_dagger_explore lift: nominal 100/100 (43.3), real_perturb 97/100 (45.2), hard_perturb 91/100 (80.1)."
+}

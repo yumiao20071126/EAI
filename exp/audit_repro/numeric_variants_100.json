@@ -1,0 +1,68 @@
+{
+ "lift|nominal": {
+  "recorded": 100,
+  "cpu1_rerun": 100,
+  "gpu": 100,
+  "cpu4t": 100,
+  "unstable_seeds": []
+ },
+ "lift|real_perturb": {
+  "recorded": 100,
+  "cpu1_rerun": 100,
+  "gpu": 100,
+  "cpu4t": 100,
+  "unstable_seeds": []
+ },
+ "stack|nominal": {
+  "recorded": 100,
+  "cpu1_rerun": 100,
+  "gpu": 99,
+  "cpu4t": 100,
+  "unstable_seeds": [
+   100039
+  ]
+ },
+ "stack|real_perturb": {
+  "recorded": 90,
+  "cpu1_rerun": 90,
+  "gpu": 91,
+  "cpu4t": 93,
+  "unstable_seeds": [
+   100001,
+   100018,
+   100028,
+   100087,
+   100095
+  ]
+ },
+ "sort|nominal": {
+  "recorded": 86,
+  "cpu1_rerun": 86,
+  "gpu": 85,
+  "cpu4t": 87,
+  "unstable_seeds": [
+   100004,
+   100045,
+   100084
+  ]
+ },
+ "sort|real_perturb": {
+  "recorded": 77,
+  "cpu1_rerun": 77,
+  "gpu": 78,
+  "cpu4t": 79,
+  "unstable_seeds": [
+   100006,
+   100029,
+   100033,
+   100039,
+   100040,
+   100046,
+   100056,
+   100057,
+   100062,
+   100064,
+   100078
+  ]
+ }
+}

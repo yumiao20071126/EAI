@@ -1,0 +1,915 @@
+[
+ {
+  "method": "rule_based",
+  "task": "lift",
+  "condition": "nominal",
+  "seeds": [
+   100000,
+   100099
+  ],
+  "episodes": 100,
+  "successes": 100,
+  "success_rate": 1.0,
+  "avg_steps_success": 109.91,
+  "avg_steps_all": 109.91,
+  "failure_breakdown": {
+   "success": 100
+  },
+  "front_perception_err_cm": {
+   "median": 0.08,
+   "p90": 0.11,
+   "max": 0.17
+  },
+  "wrist_refine_err_cm": {
+   "median": 0.01,
+   "p90": 0.01
+  },
+  "train_info": {
+   "type": "rule-based (no training)",
+   "tuned_on_seeds": "[0, 50100) only, conditions nominal + real_perturb (hard_perturb never used for tuning)",
+   "method_overrides": {},
+   "params": {
+    "look_d0": [
+     0.15,
+     0.13,
+     0.11
+    ],
+    "look_d1": [
+     0.1,
+     0.09,
+     0.08
+    ],
+    "look_recenter": 2,
+    "pre_h": 0.05,
+    "lift_h": 0.12,
+    "carry_h": 0.1,
+    "grasp_depth": 0.096,
+    "open_center_x": 0.019,
+    "use_wrist": true,
+    "wrist_max_dev": 0.06,
+    "max_tilt_deg": 45.0,
+    "joint_speed": 1.5,
+    "descend_speed": 0.1,
+    "gripper_open": 0.9,
+    "gripper_closed": -0.15,
+    "close_steps": 10,
+    "settle_max": 25,
+    "grasp_ok_thresh": 0.08,
+    "place_clear": 0.004,
+    "release_open": 0.45,
+    "max_attempts": 3,
+    "lift_speed": 0.18,
+    "sort_concurrent_sep": 0.08,
+    "wrist_place_refine": true
+   }
+  },
+  "notes": "Rule-based visual IK (full): HSV segmentation + nominal-extrinsics back-projection (front cam), wrist-camera (eye-in-hand) re-localisation before every grasp and of the stack support cube, numeric IK, staged grasp/place, proprioceptive grasp check, front-camera verification, retries. Uses only obs images + reported joint state; no privileged state. 480x640 images.",
+  "retried_episodes": 0,
+  "failed_seeds": []
+ },
+ {
+  "method": "rule_based",
+  "task": "lift",
+  "condition": "real_perturb",
+  "seeds": [
+   100000,
+   100099
+  ],
+  "episodes": 100,
+  "successes": 100,
+  "success_rate": 1.0,
+  "avg_steps_success": 112.73,
+  "avg_steps_all": 112.73,
+  "failure_breakdown": {
+   "success": 100
+  },
+  "front_perception_err_cm": {
+   "median": 1.415,
+   "p90": 2.1440000000000006,
+   "max": 3.09
+  },
+  "wrist_refine_err_cm": {
+   "median": 0.75,
+   "p90": 1.331
+  },
+  "train_info": {
+   "type": "rule-based (no training)",
+   "tuned_on_seeds": "[0, 50100) only, conditions nominal + real_perturb (hard_perturb never used for tuning)",
+   "method_overrides": {},
+   "params": {
+    "look_d0": [
+     0.15,
+     0.13,
+     0.11
+    ],
+    "look_d1": [
+     0.1,
+     0.09,
+     0.08
+    ],
+    "look_recenter": 2,
+    "pre_h": 0.05,
+    "lift_h": 0.12,
+    "carry_h": 0.1,
+    "grasp_depth": 0.096,
+    "open_center_x": 0.019,
+    "use_wrist": true,
+    "wrist_max_dev": 0.06,
+    "max_tilt_deg": 45.0,
+    "joint_speed": 1.5,
+    "descend_speed": 0.1,
+    "gripper_open": 0.9,
+    "gripper_closed": -0.15,
+    "close_steps": 10,
+    "settle_max": 25,
+    "grasp_ok_thresh": 0.08,
+    "place_clear": 0.004,
+    "release_open": 0.45,
+    "max_attempts": 3,
+    "lift_speed": 0.18,
+    "sort_concurrent_sep": 0.08,
+    "wrist_place_refine": true
+   }
+  },
+  "notes": "Rule-based visual IK (full): HSV segmentation + nominal-extrinsics back-projection (front cam), wrist-camera (eye-in-hand) re-localisation before every grasp and of the stack support cube, numeric IK, staged grasp/place, proprioceptive grasp check, front-camera verification, retries. Uses only obs images + reported joint state; no privileged state. 480x640 images.",
+  "retried_episodes": 0,
+  "failed_seeds": []
+ },
+ {
+  "method": "rule_based",
+  "task": "stack",
+  "condition": "nominal",
+  "seeds": [
+   100000,
+   100099
+  ],
+  "episodes": 100,
+  "successes": 100,
+  "success_rate": 1.0,
+  "avg_steps_success": 233.37,
+  "avg_steps_all": 233.37,
+  "failure_breakdown": {
+   "success": 100
+  },
+  "front_perception_err_cm": {
+   "median": 0.08,
+   "p90": 0.12,
+   "max": 0.17
+  },
+  "wrist_refine_err_cm": {
+   "median": 0.01,
+   "p90": 0.01
+  },
+  "train_info": {
+   "type": "rule-based (no training)",
+   "tuned_on_seeds": "[0, 50100) only, conditions nominal + real_perturb (hard_perturb never used for tuning)",
+   "method_overrides": {},
+   "params": {
+    "look_d0": [
+     0.15,
+     0.13,
+     0.11
+    ],
+    "look_d1": [
+     0.1,
+     0.09,
+     0.08
+    ],
+    "look_recenter": 2,
+    "pre_h": 0.05,
+    "lift_h": 0.12,
+    "carry_h": 0.1,
+    "grasp_depth": 0.096,
+    "open_center_x": 0.019,
+    "use_wrist": true,
+    "wrist_max_dev": 0.06,
+    "max_tilt_deg": 45.0,
+    "joint_speed": 1.5,
+    "descend_speed": 0.1,
+    "gripper_open": 0.9,
+    "gripper_closed": -0.15,
+    "close_steps": 10,
+    "settle_max": 25,
+    "grasp_ok_thresh": 0.08,
+    "place_clear": 0.004,
+    "release_open": 0.45,
+    "max_attempts": 3,
+    "lift_speed": 0.18,
+    "sort_concurrent_sep": 0.08,
+    "wrist_place_refine": true
+   }
+  },
+  "notes": "Rule-based visual IK (full): HSV segmentation + nominal-extrinsics back-projection (front cam), wrist-camera (eye-in-hand) re-localisation before every grasp and of the stack support cube, numeric IK, staged grasp/place, proprioceptive grasp check, front-camera verification, retries. Uses only obs images + reported joint state; no privileged state. 480x640 images.",
+  "retried_episodes": 0,
+  "failed_seeds": []
+ },
+ {
+  "method": "rule_based",
+  "task": "stack",
+  "condition": "real_perturb",
+  "seeds": [
+   100000,
+   100099
+  ],
+  "episodes": 100,
+  "successes": 100,
+  "success_rate": 1.0,
+  "avg_steps_success": 237.75,
+  "avg_steps_all": 237.75,
+  "failure_breakdown": {
+   "success": 100
+  },
+  "front_perception_err_cm": {
+   "median": 1.4,
+   "p90": 2.191,
+   "max": 4.57
+  },
+  "wrist_refine_err_cm": {
+   "median": 0.7,
+   "p90": 1.3680000000000008
+  },
+  "train_info": {
+   "type": "rule-based (no training)",
+   "tuned_on_seeds": "[0, 50100) only, conditions nominal + real_perturb (hard_perturb never used for tuning)",
+   "method_overrides": {},
+   "params": {
+    "look_d0": [
+     0.15,
+     0.13,
+     0.11
+    ],
+    "look_d1": [
+     0.1,
+     0.09,
+     0.08
+    ],
+    "look_recenter": 2,
+    "pre_h": 0.05,
+    "lift_h": 0.12,
+    "carry_h": 0.1,
+    "grasp_depth": 0.096,
+    "open_center_x": 0.019,
+    "use_wrist": true,
+    "wrist_max_dev": 0.06,
+    "max_tilt_deg": 45.0,
+    "joint_speed": 1.5,
+    "descend_speed": 0.1,
+    "gripper_open": 0.9,
+    "gripper_closed": -0.15,
+    "close_steps": 10,
+    "settle_max": 25,
+    "grasp_ok_thresh": 0.08,
+    "place_clear": 0.004,
+    "release_open": 0.45,
+    "max_attempts": 3,
+    "lift_speed": 0.18,
+    "sort_concurrent_sep": 0.08,
+    "wrist_place_refine": true
+   }
+  },
+  "notes": "Rule-based visual IK (full): HSV segmentation + nominal-extrinsics back-projection (front cam), wrist-camera (eye-in-hand) re-localisation before every grasp and of the stack support cube, numeric IK, staged grasp/place, proprioceptive grasp check, front-camera verification, retries. Uses only obs images + reported joint state; no privileged state. 480x640 images.",
+  "retried_episodes": 0,
+  "failed_seeds": []
+ },
+ {
+  "method": "rule_based",
+  "task": "sort",
+  "condition": "nominal",
+  "seeds": [
+   100000,
+   100099
+  ],
+  "episodes": 100,
+  "successes": 100,
+  "success_rate": 1.0,
+  "avg_steps_success": 352.07,
+  "avg_steps_all": 352.07,
+  "failure_breakdown": {
+   "success": 100
+  },
+  "front_perception_err_cm": {
+   "median": 0.07,
+   "p90": 0.08,
+   "max": 0.13
+  },
+  "wrist_refine_err_cm": {
+   "median": 0.01,
+   "p90": 0.01
+  },
+  "train_info": {
+   "type": "rule-based (no training)",
+   "tuned_on_seeds": "[0, 50100) only, conditions nominal + real_perturb (hard_perturb never used for tuning)",
+   "method_overrides": {},
+   "params": {
+    "look_d0": [
+     0.15,
+     0.13,
+     0.11
+    ],
+    "look_d1": [
+     0.1,
+     0.09,
+     0.08
+    ],
+    "look_recenter": 2,
+    "pre_h": 0.05,
+    "lift_h": 0.12,
+    "carry_h": 0.1,
+    "grasp_depth": 0.096,
+    "open_center_x": 0.019,
+    "use_wrist": true,
+    "wrist_max_dev": 0.06,
+    "max_tilt_deg": 45.0,
+    "joint_speed": 1.5,
+    "descend_speed": 0.1,
+    "gripper_open": 0.9,
+    "gripper_closed": -0.15,
+    "close_steps": 10,
+    "settle_max": 25,
+    "grasp_ok_thresh": 0.08,
+    "place_clear": 0.004,
+    "release_open": 0.45,
+    "max_attempts": 3,
+    "lift_speed": 0.18,
+    "sort_concurrent_sep": 0.08,
+    "wrist_place_refine": true
+   }
+  },
+  "notes": "Rule-based visual IK (full): HSV segmentation + nominal-extrinsics back-projection (front cam), wrist-camera (eye-in-hand) re-localisation before every grasp and of the stack support cube, numeric IK, staged grasp/place, proprioceptive grasp check, front-camera verification, retries. Uses only obs images + reported joint state; no privileged state. 480x640 images.",
+  "retried_episodes": 0,
+  "failed_seeds": []
+ },
+ {
+  "method": "rule_based",
+  "task": "sort",
+  "condition": "real_perturb",
+  "seeds": [
+   100000,
+   100099
+  ],
+  "episodes": 100,
+  "successes": 98,
+  "success_rate": 0.98,
+  "avg_steps_success": 361.18367346938777,
+  "avg_steps_all": 365.96,
+  "failure_breakdown": {
+   "success": 98,
+   "misplaced_red+missed_grasp_green": 1,
+   "not_settled_or_timeout": 1
+  },
+  "front_perception_err_cm": {
+   "median": 1.31,
+   "p90": 2.062,
+   "max": 2.9
+  },
+  "wrist_refine_err_cm": {
+   "median": 0.85,
+   "p90": 1.73
+  },
+  "train_info": {
+   "type": "rule-based (no training)",
+   "tuned_on_seeds": "[0, 50100) only, conditions nominal + real_perturb (hard_perturb never used for tuning)",
+   "method_overrides": {},
+   "params": {
+    "look_d0": [
+     0.15,
+     0.13,
+     0.11
+    ],
+    "look_d1": [
+     0.1,
+     0.09,
+     0.08
+    ],
+    "look_recenter": 2,
+    "pre_h": 0.05,
+    "lift_h": 0.12,
+    "carry_h": 0.1,
+    "grasp_depth": 0.096,
+    "open_center_x": 0.019,
+    "use_wrist": true,
+    "wrist_max_dev": 0.06,
+    "max_tilt_deg": 45.0,
+    "joint_speed": 1.5,
+    "descend_speed": 0.1,
+    "gripper_open": 0.9,
+    "gripper_closed": -0.15,
+    "close_steps": 10,
+    "settle_max": 25,
+    "grasp_ok_thresh": 0.08,
+    "place_clear": 0.004,
+    "release_open": 0.45,
+    "max_attempts": 3,
+    "lift_speed": 0.18,
+    "sort_concurrent_sep": 0.08,
+    "wrist_place_refine": true
+   }
+  },
+  "notes": "Rule-based visual IK (full): HSV segmentation + nominal-extrinsics back-projection (front cam), wrist-camera (eye-in-hand) re-localisation before every grasp and of the stack support cube, numeric IK, staged grasp/place, proprioceptive grasp check, front-camera verification, retries. Uses only obs images + reported joint state; no privileged state. 480x640 images.",
+  "retried_episodes": 5,
+  "failed_seeds": [
+   100064,
+   100094
+  ]
+ },
+ {
+  "method": "rule_based_front",
+  "task": "lift",
+  "condition": "nominal",
+  "seeds": [
+   100000,
+   100099
+  ],
+  "episodes": 100,
+  "successes": 100,
+  "success_rate": 1.0,
+  "avg_steps_success": 101.76,
+  "avg_steps_all": 101.76,
+  "failure_breakdown": {
+   "success": 100
+  },
+  "front_perception_err_cm": {
+   "median": 0.08,
+   "p90": 0.11,
+   "max": 0.17
+  },
+  "wrist_refine_err_cm": {
+   "median": null,
+   "p90": null
+  },
+  "train_info": {
+   "type": "rule-based (no training)",
+   "tuned_on_seeds": "[0, 50100) only, conditions nominal + real_perturb (hard_perturb never used for tuning)",
+   "method_overrides": {
+    "use_wrist": false,
+    "wrist_place_refine": false
+   },
+   "params": {
+    "look_d0": [
+     0.15,
+     0.13,
+     0.11
+    ],
+    "look_d1": [
+     0.1,
+     0.09,
+     0.08
+    ],
+    "look_recenter": 2,
+    "pre_h": 0.05,
+    "lift_h": 0.12,
+    "carry_h": 0.1,
+    "grasp_depth": 0.096,
+    "open_center_x": 0.019,
+    "use_wrist": false,
+    "wrist_max_dev": 0.06,
+    "max_tilt_deg": 45.0,
+    "joint_speed": 1.5,
+    "descend_speed": 0.1,
+    "gripper_open": 0.9,
+    "gripper_closed": -0.15,
+    "close_steps": 10,
+    "settle_max": 25,
+    "grasp_ok_thresh": 0.08,
+    "place_clear": 0.004,
+    "release_open": 0.45,
+    "max_attempts": 3,
+    "lift_speed": 0.18,
+    "sort_concurrent_sep": 0.08,
+    "wrist_place_refine": false
+   }
+  },
+  "notes": "Rule-based visual IK, front camera only (previous-team design): HSV segmentation + nominal-extrinsics back-projection, numeric IK, open-loop staged grasp/place; proprioceptive grasp check, front-camera re-detection/verification and retries kept. Uses only obs images + reported joint state; no privileged state. 480x640 images.",
+  "retried_episodes": 0,
+  "failed_seeds": []
+ },
+ {
+  "method": "rule_based_front",
+  "task": "lift",
+  "condition": "real_perturb",
+  "seeds": [
+   100000,
+   100099
+  ],
+  "episodes": 100,
+  "successes": 90,
+  "success_rate": 0.9,
+  "avg_steps_success": 113.81111111111112,
+  "avg_steps_all": 132.43,
+  "failure_breakdown": {
+   "success": 90,
+   "dropped": 8,
+   "missed_grasp": 2
+  },
+  "front_perception_err_cm": {
+   "median": 1.415,
+   "p90": 2.1440000000000006,
+   "max": 3.09
+  },
+  "wrist_refine_err_cm": {
+   "median": null,
+   "p90": null
+  },
+  "train_info": {
+   "type": "rule-based (no training)",
+   "tuned_on_seeds": "[0, 50100) only, conditions nominal + real_perturb (hard_perturb never used for tuning)",
+   "method_overrides": {
+    "use_wrist": false,
+    "wrist_place_refine": false
+   },
+   "params": {
+    "look_d0": [
+     0.15,
+     0.13,
+     0.11
+    ],
+    "look_d1": [
+     0.1,
+     0.09,
+     0.08
+    ],
+    "look_recenter": 2,
+    "pre_h": 0.05,
+    "lift_h": 0.12,
+    "carry_h": 0.1,
+    "grasp_depth": 0.096,
+    "open_center_x": 0.019,
+    "use_wrist": false,
+    "wrist_max_dev": 0.06,
+    "max_tilt_deg": 45.0,
+    "joint_speed": 1.5,
+    "descend_speed": 0.1,
+    "gripper_open": 0.9,
+    "gripper_closed": -0.15,
+    "close_steps": 10,
+    "settle_max": 25,
+    "grasp_ok_thresh": 0.08,
+    "place_clear": 0.004,
+    "release_open": 0.45,
+    "max_attempts": 3,
+    "lift_speed": 0.18,
+    "sort_concurrent_sep": 0.08,
+    "wrist_place_refine": false
+   }
+  },
+  "notes": "Rule-based visual IK, front camera only (previous-team design): HSV segmentation + nominal-extrinsics back-projection, numeric IK, open-loop staged grasp/place; proprioceptive grasp check, front-camera re-detection/verification and retries kept. Uses only obs images + reported joint state; no privileged state. 480x640 images.",
+  "retried_episodes": 17,
+  "failed_seeds": [
+   100001,
+   100008,
+   100017,
+   100020,
+   100028,
+   100048,
+   100074,
+   100081,
+   100092,
+   100096
+  ]
+ },
+ {
+  "method": "rule_based_front",
+  "task": "stack",
+  "condition": "nominal",
+  "seeds": [
+   100000,
+   100099
+  ],
+  "episodes": 100,
+  "successes": 100,
+  "success_rate": 1.0,
+  "avg_steps_success": 177.87,
+  "avg_steps_all": 177.87,
+  "failure_breakdown": {
+   "success": 100
+  },
+  "front_perception_err_cm": {
+   "median": 0.08,
+   "p90": 0.12,
+   "max": 0.17
+  },
+  "wrist_refine_err_cm": {
+   "median": null,
+   "p90": null
+  },
+  "train_info": {
+   "type": "rule-based (no training)",
+   "tuned_on_seeds": "[0, 50100) only, conditions nominal + real_perturb (hard_perturb never used for tuning)",
+   "method_overrides": {
+    "use_wrist": false,
+    "wrist_place_refine": false
+   },
+   "params": {
+    "look_d0": [
+     0.15,
+     0.13,
+     0.11
+    ],
+    "look_d1": [
+     0.1,
+     0.09,
+     0.08
+    ],
+    "look_recenter": 2,
+    "pre_h": 0.05,
+    "lift_h": 0.12,
+    "carry_h": 0.1,
+    "grasp_depth": 0.096,
+    "open_center_x": 0.019,
+    "use_wrist": false,
+    "wrist_max_dev": 0.06,
+    "max_tilt_deg": 45.0,
+    "joint_speed": 1.5,
+    "descend_speed": 0.1,
+    "gripper_open": 0.9,
+    "gripper_closed": -0.15,
+    "close_steps": 10,
+    "settle_max": 25,
+    "grasp_ok_thresh": 0.08,
+    "place_clear": 0.004,
+    "release_open": 0.45,
+    "max_attempts": 3,
+    "lift_speed": 0.18,
+    "sort_concurrent_sep": 0.08,
+    "wrist_place_refine": false
+   }
+  },
+  "notes": "Rule-based visual IK, front camera only (previous-team design): HSV segmentation + nominal-extrinsics back-projection, numeric IK, open-loop staged grasp/place; proprioceptive grasp check, front-camera re-detection/verification and retries kept. Uses only obs images + reported joint state; no privileged state. 480x640 images.",
+  "retried_episodes": 0,
+  "failed_seeds": []
+ },
+ {
+  "method": "rule_based_front",
+  "task": "stack",
+  "condition": "real_perturb",
+  "seeds": [
+   100000,
+   100099
+  ],
+  "episodes": 100,
+  "successes": 73,
+  "success_rate": 0.73,
+  "avg_steps_success": 206.27397260273972,
+  "avg_steps_all": 258.58,
+  "failure_breakdown": {
+   "success": 73,
+   "misplaced_on_table": 19,
+   "not_released_or_timeout": 4,
+   "missed_grasp": 1,
+   "misplaced_on_green": 3
+  },
+  "front_perception_err_cm": {
+   "median": 1.4,
+   "p90": 2.191,
+   "max": 4.57
+  },
+  "wrist_refine_err_cm": {
+   "median": null,
+   "p90": null
+  },
+  "train_info": {
+   "type": "rule-based (no training)",
+   "tuned_on_seeds": "[0, 50100) only, conditions nominal + real_perturb (hard_perturb never used for tuning)",
+   "method_overrides": {
+    "use_wrist": false,
+    "wrist_place_refine": false
+   },
+   "params": {
+    "look_d0": [
+     0.15,
+     0.13,
+     0.11
+    ],
+    "look_d1": [
+     0.1,
+     0.09,
+     0.08
+    ],
+    "look_recenter": 2,
+    "pre_h": 0.05,
+    "lift_h": 0.12,
+    "carry_h": 0.1,
+    "grasp_depth": 0.096,
+    "open_center_x": 0.019,
+    "use_wrist": false,
+    "wrist_max_dev": 0.06,
+    "max_tilt_deg": 45.0,
+    "joint_speed": 1.5,
+    "descend_speed": 0.1,
+    "gripper_open": 0.9,
+    "gripper_closed": -0.15,
+    "close_steps": 10,
+    "settle_max": 25,
+    "grasp_ok_thresh": 0.08,
+    "place_clear": 0.004,
+    "release_open": 0.45,
+    "max_attempts": 3,
+    "lift_speed": 0.18,
+    "sort_concurrent_sep": 0.08,
+    "wrist_place_refine": false
+   }
+  },
+  "notes": "Rule-based visual IK, front camera only (previous-team design): HSV segmentation + nominal-extrinsics back-projection, numeric IK, open-loop staged grasp/place; proprioceptive grasp check, front-camera re-detection/verification and retries kept. Uses only obs images + reported joint state; no privileged state. 480x640 images.",
+  "retried_episodes": 36,
+  "failed_seeds": [
+   100001,
+   100006,
+   100008,
+   100014,
+   100017,
+   100019,
+   100020,
+   100028,
+   100029,
+   100030,
+   100034,
+   100036,
+   100038,
+   100041,
+   100046,
+   100048,
+   100060,
+   100065,
+   100069,
+   100074,
+   100079,
+   100081,
+   100084,
+   100088,
+   100092,
+   100095,
+   100096
+  ]
+ },
+ {
+  "method": "rule_based_front",
+  "task": "sort",
+  "condition": "nominal",
+  "seeds": [
+   100000,
+   100099
+  ],
+  "episodes": 100,
+  "successes": 100,
+  "success_rate": 1.0,
+  "avg_steps_success": 353.33,
+  "avg_steps_all": 353.33,
+  "failure_breakdown": {
+   "success": 100
+  },
+  "front_perception_err_cm": {
+   "median": 0.07,
+   "p90": 0.08,
+   "max": 0.13
+  },
+  "wrist_refine_err_cm": {
+   "median": null,
+   "p90": null
+  },
+  "train_info": {
+   "type": "rule-based (no training)",
+   "tuned_on_seeds": "[0, 50100) only, conditions nominal + real_perturb (hard_perturb never used for tuning)",
+   "method_overrides": {
+    "use_wrist": false,
+    "wrist_place_refine": false
+   },
+   "params": {
+    "look_d0": [
+     0.15,
+     0.13,
+     0.11
+    ],
+    "look_d1": [
+     0.1,
+     0.09,
+     0.08
+    ],
+    "look_recenter": 2,
+    "pre_h": 0.05,
+    "lift_h": 0.12,
+    "carry_h": 0.1,
+    "grasp_depth": 0.096,
+    "open_center_x": 0.019,
+    "use_wrist": false,
+    "wrist_max_dev": 0.06,
+    "max_tilt_deg": 45.0,
+    "joint_speed": 1.5,
+    "descend_speed": 0.1,
+    "gripper_open": 0.9,
+    "gripper_closed": -0.15,
+    "close_steps": 10,
+    "settle_max": 25,
+    "grasp_ok_thresh": 0.08,
+    "place_clear": 0.004,
+    "release_open": 0.45,
+    "max_attempts": 3,
+    "lift_speed": 0.18,
+    "sort_concurrent_sep": 0.08,
+    "wrist_place_refine": false
+   }
+  },
+  "notes": "Rule-based visual IK, front camera only (previous-team design): HSV segmentation + nominal-extrinsics back-projection, numeric IK, open-loop staged grasp/place; proprioceptive grasp check, front-camera re-detection/verification and retries kept. Uses only obs images + reported joint state; no privileged state. 480x640 images.",
+  "retried_episodes": 1,
+  "failed_seeds": []
+ },
+ {
+  "method": "rule_based_front",
+  "task": "sort",
+  "condition": "real_perturb",
+  "seeds": [
+   100000,
+   100099
+  ],
+  "episodes": 100,
+  "successes": 79,
+  "success_rate": 0.79,
+  "avg_steps_success": 378.2025316455696,
+  "avg_steps_all": 424.78,
+  "failure_breakdown": {
+   "success": 79,
+   "not_settled_or_timeout": 2,
+   "misplaced_green": 6,
+   "missed_grasp_green": 6,
+   "missed_grasp_red+misplaced_green": 2,
+   "missed_grasp_red+missed_grasp_green": 2,
+   "misplaced_red+missed_grasp_green": 2,
+   "misplaced_red+misplaced_green": 1
+  },
+  "front_perception_err_cm": {
+   "median": 1.31,
+   "p90": 2.062,
+   "max": 2.9
+  },
+  "wrist_refine_err_cm": {
+   "median": null,
+   "p90": null
+  },
+  "train_info": {
+   "type": "rule-based (no training)",
+   "tuned_on_seeds": "[0, 50100) only, conditions nominal + real_perturb (hard_perturb never used for tuning)",
+   "method_overrides": {
+    "use_wrist": false,
+    "wrist_place_refine": false
+   },
+   "params": {
+    "look_d0": [
+     0.15,
+     0.13,
+     0.11
+    ],
+    "look_d1": [
+     0.1,
+     0.09,
+     0.08
+    ],
+    "look_recenter": 2,
+    "pre_h": 0.05,
+    "lift_h": 0.12,
+    "carry_h": 0.1,
+    "grasp_depth": 0.096,
+    "open_center_x": 0.019,
+    "use_wrist": false,
+    "wrist_max_dev": 0.06,
+    "max_tilt_deg": 45.0,
+    "joint_speed": 1.5,
+    "descend_speed": 0.1,
+    "gripper_open": 0.9,
+    "gripper_closed": -0.15,
+    "close_steps": 10,
+    "settle_max": 25,
+    "grasp_ok_thresh": 0.08,
+    "place_clear": 0.004,
+    "release_open": 0.45,
+    "max_attempts": 3,
+    "lift_speed": 0.18,
+    "sort_concurrent_sep": 0.08,
+    "wrist_place_refine": false
+   }
+  },
+  "notes": "Rule-based visual IK, front camera only (previous-team design): HSV segmentation + nominal-extrinsics back-projection, numeric IK, open-loop staged grasp/place; proprioceptive grasp check, front-camera re-detection/verification and retries kept. Uses only obs images + reported joint state; no privileged state. 480x640 images.",
+  "retried_episodes": 34,
+  "failed_seeds": [
+   100005,
+   100008,
+   100013,
+   100018,
+   100020,
+   100021,
+   100027,
+   100028,
+   100029,
+   100032,
+   100034,
+   100035,
+   100062,
+   100064,
+   100072,
+   100074,
+   100088,
+   100090,
+   100092,
+   100096,
+   100098
+  ]
+ }
+]

@@ -1,0 +1,49 @@
+[
+  {
+    "iter": 0,
+    "task": "stack",
+    "beta": 1.0,
+    "collect": {
+      "episodes": 900,
+      "successes": 837,
+      "success_rate": 0.93,
+      "frames": 118918,
+      "mean_steps": 132.13111111111112,
+      "disk_mb": 874.7440481185913
+    },
+    "collect_time_s": 345.21804785728455,
+    "train": {
+      "steps": 27960,
+      "final_val": {
+        "loss": 0.26250465607643125,
+        "act": 0.25864884996414184,
+        "aux": 0.0385580620765686,
+        "err0_rad": 0.026587178379297256,
+        "epoch": 19,
+        "step": 27960,
+        "time": 480.7388367652893,
+        "epoch_time": 23.382777214050293
+      },
+      "frames": 93718,
+      "episodes": 837
+    },
+    "train_time_s": 482.696528673172,
+    "val": {
+      "nominal": {
+        "success_rate": 0.98,
+        "successes": 49,
+        "episodes": 50,
+        "avg_steps_success": 77.0204081632653
+      },
+      "real_perturb": {
+        "success_rate": 0.94,
+        "successes": 47,
+        "episodes": 50,
+        "avg_steps_success": 74.38297872340425
+      }
+    },
+    "eval_time_s": 25.154388666152954,
+    "iter_time_s": 853.0689673423767,
+    "disk_mb": 890.0241193771362
+  }
+]

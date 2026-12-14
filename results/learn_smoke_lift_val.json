@@ -1,0 +1,740 @@
+[
+  {
+    "method": "dagger_iter0:lift",
+    "task": "lift",
+    "condition": "nominal",
+    "seeds": [
+      50000,
+      50019
+    ],
+    "episodes": 20,
+    "successes": 18,
+    "success_rate": 0.9,
+    "avg_steps_success": 57.388888888888886,
+    "train_info": {
+      "ckpt": "exp/learn_smoke/lift/ckpt/iter0/ckpt_last.pt",
+      "meta": {
+        "n_params": 986122,
+        "frames": 7477,
+        "train_frames": 7230,
+        "val_frames": 247,
+        "episodes": 92,
+        "device": "cuda:0",
+        "steps_per_epoch": 112,
+        "aux_keys": [
+          "green_pos",
+          "left_ee_pos",
+          "left_grasp_green",
+          "left_grasp_red",
+          "red_pos",
+          "right_ee_pos",
+          "right_grasp_green",
+          "right_grasp_red"
+        ],
+        "data_dirs": [
+          "exp/learn_smoke/lift/data/iter0"
+        ]
+      },
+      "epoch": 14,
+      "n_exec": null,
+      "temporal_ensemble": null
+    },
+    "notes": "DAgger iter 0 validation (val seeds)",
+    "eval_config": {
+      "policy": "learned",
+      "ckpt": "exp/learn_smoke/lift/ckpt/iter0/ckpt_last.pt",
+      "policy_kwargs": "{}",
+      "task": "lift",
+      "condition": "nominal",
+      "seed_start": 50000,
+      "num_episodes": 20,
+      "num_workers": 8,
+      "env_image_size": null,
+      "full_res": false,
+      "cameras": null,
+      "max_steps": null,
+      "n_exec": null,
+      "temporal_ensemble": null,
+      "te_m": 0.1,
+      "te_window": null,
+      "device": "cpu",
+      "name": "learn_smoke_lift_val",
+      "out_json": null,
+      "method": "dagger_iter0:lift",
+      "notes": "DAgger iter 0 validation (val seeds)",
+      "append": true,
+      "video_dir": null,
+      "num_videos": 0,
+      "backend": "so101sim"
+    },
+    "env": {
+      "task": "lift",
+      "image_size": [
+        96,
+        128
+      ],
+      "cameras": [
+        "front",
+        "right_wrist"
+      ],
+      "max_steps": null
+    },
+    "wall_time_s": 5.572849273681641,
+    "per_episode": [
+      {
+        "seed": 50000,
+        "success": true,
+        "steps": 77
+      },
+      {
+        "seed": 50001,
+        "success": true,
+        "steps": 43
+      },
+      {
+        "seed": 50002,
+        "success": true,
+        "steps": 46
+      },
+      {
+        "seed": 50003,
+        "success": true,
+        "steps": 60
+      },
+      {
+        "seed": 50004,
+        "success": true,
+        "steps": 72
+      },
+      {
+        "seed": 50005,
+        "success": true,
+        "steps": 55
+      },
+      {
+        "seed": 50006,
+        "success": true,
+        "steps": 64
+      },
+      {
+        "seed": 50007,
+        "success": true,
+        "steps": 66
+      },
+      {
+        "seed": 50008,
+        "success": true,
+        "steps": 46
+      },
+      {
+        "seed": 50009,
+        "success": true,
+        "steps": 59
+      },
+      {
+        "seed": 50010,
+        "success": true,
+        "steps": 57
+      },
+      {
+        "seed": 50011,
+        "success": false,
+        "steps": 300
+      },
+      {
+        "seed": 50012,
+        "success": true,
+        "steps": 63
+      },
+      {
+        "seed": 50013,
+        "success": true,
+        "steps": 51
+      },
+      {
+        "seed": 50014,
+        "success": true,
+        "steps": 58
+      },
+      {
+        "seed": 50015,
+        "success": true,
+        "steps": 62
+      },
+      {
+        "seed": 50016,
+        "success": true,
+        "steps": 46
+      },
+      {
+        "seed": 50017,
+        "success": true,
+        "steps": 55
+      },
+      {
+        "seed": 50018,
+        "success": true,
+        "steps": 53
+      },
+      {
+        "seed": 50019,
+        "success": false,
+        "steps": 300
+      }
+    ]
+  },
+  {
+    "method": "dagger_iter0:lift",
+    "task": "lift",
+    "condition": "real_perturb",
+    "seeds": [
+      50000,
+      50019
+    ],
+    "episodes": 20,
+    "successes": 11,
+    "success_rate": 0.55,
+    "avg_steps_success": 74.72727272727273,
+    "train_info": {
+      "ckpt": "exp/learn_smoke/lift/ckpt/iter0/ckpt_last.pt",
+      "meta": {
+        "n_params": 986122,
+        "frames": 7477,
+        "train_frames": 7230,
+        "val_frames": 247,
+        "episodes": 92,
+        "device": "cuda:0",
+        "steps_per_epoch": 112,
+        "aux_keys": [
+          "green_pos",
+          "left_ee_pos",
+          "left_grasp_green",
+          "left_grasp_red",
+          "red_pos",
+          "right_ee_pos",
+          "right_grasp_green",
+          "right_grasp_red"
+        ],
+        "data_dirs": [
+          "exp/learn_smoke/lift/data/iter0"
+        ]
+      },
+      "epoch": 14,
+      "n_exec": null,
+      "temporal_ensemble": null
+    },
+    "notes": "DAgger iter 0 validation (val seeds)",
+    "eval_config": {
+      "policy": "learned",
+      "ckpt": "exp/learn_smoke/lift/ckpt/iter0/ckpt_last.pt",
+      "policy_kwargs": "{}",
+      "task": "lift",
+      "condition": "real_perturb",
+      "seed_start": 50000,
+      "num_episodes": 20,
+      "num_workers": 8,
+      "env_image_size": null,
+      "full_res": false,
+      "cameras": null,
+      "max_steps": null,
+      "n_exec": null,
+      "temporal_ensemble": null,
+      "te_m": 0.1,
+      "te_window": null,
+      "device": "cpu",
+      "name": "learn_smoke_lift_val",
+      "out_json": null,
+      "method": "dagger_iter0:lift",
+      "notes": "DAgger iter 0 validation (val seeds)",
+      "append": true,
+      "video_dir": null,
+      "num_videos": 0,
+      "backend": "so101sim"
+    },
+    "env": {
+      "task": "lift",
+      "image_size": [
+        96,
+        128
+      ],
+      "cameras": [
+        "front",
+        "right_wrist"
+      ],
+      "max_steps": null
+    },
+    "wall_time_s": 6.534021615982056,
+    "per_episode": [
+      {
+        "seed": 50000,
+        "success": true,
+        "steps": 81
+      },
+      {
+        "seed": 50001,
+        "success": false,
+        "steps": 300
+      },
+      {
+        "seed": 50002,
+        "success": false,
+        "steps": 300
+      },
+      {
+        "seed": 50003,
+        "success": true,
+        "steps": 54
+      },
+      {
+        "seed": 50004,
+        "success": false,
+        "steps": 300
+      },
+      {
+        "seed": 50005,
+        "success": false,
+        "steps": 300
+      },
+      {
+        "seed": 50006,
+        "success": true,
+        "steps": 56
+      },
+      {
+        "seed": 50007,
+        "success": false,
+        "steps": 300
+      },
+      {
+        "seed": 50008,
+        "success": true,
+        "steps": 46
+      },
+      {
+        "seed": 50009,
+        "success": true,
+        "steps": 56
+      },
+      {
+        "seed": 50010,
+        "success": true,
+        "steps": 56
+      },
+      {
+        "seed": 50011,
+        "success": false,
+        "steps": 300
+      },
+      {
+        "seed": 50012,
+        "success": false,
+        "steps": 300
+      },
+      {
+        "seed": 50013,
+        "success": true,
+        "steps": 47
+      },
+      {
+        "seed": 50014,
+        "success": true,
+        "steps": 58
+      },
+      {
+        "seed": 50015,
+        "success": true,
+        "steps": 60
+      },
+      {
+        "seed": 50016,
+        "success": false,
+        "steps": 300
+      },
+      {
+        "seed": 50017,
+        "success": false,
+        "steps": 300
+      },
+      {
+        "seed": 50018,
+        "success": true,
+        "steps": 49
+      },
+      {
+        "seed": 50019,
+        "success": true,
+        "steps": 259
+      }
+    ]
+  },
+  {
+    "method": "dagger_iter1:lift",
+    "task": "lift",
+    "condition": "nominal",
+    "seeds": [
+      50000,
+      50019
+    ],
+    "episodes": 20,
+    "successes": 19,
+    "success_rate": 0.95,
+    "avg_steps_success": 51.63157894736842,
+    "train_info": {
+      "ckpt": "exp/learn_smoke/lift/ckpt/iter1/ckpt_last.pt",
+      "meta": {
+        "n_params": 986122,
+        "frames": 12371,
+        "train_frames": 11821,
+        "val_frames": 550,
+        "episodes": 192,
+        "device": "cpu",
+        "steps_per_epoch": 184,
+        "aux_keys": [
+          "green_pos",
+          "left_ee_pos",
+          "left_grasp_green",
+          "left_grasp_red",
+          "red_pos",
+          "right_ee_pos",
+          "right_grasp_green",
+          "right_grasp_red"
+        ],
+        "data_dirs": [
+          "exp/learn_smoke/lift/data/iter0",
+          "exp/learn_smoke/lift/data/iter1"
+        ]
+      },
+      "epoch": 5,
+      "n_exec": null,
+      "temporal_ensemble": null
+    },
+    "notes": "DAgger iter 1 validation (val seeds)",
+    "eval_config": {
+      "policy": "learned",
+      "ckpt": "exp/learn_smoke/lift/ckpt/iter1/ckpt_last.pt",
+      "policy_kwargs": "{}",
+      "task": "lift",
+      "condition": "nominal",
+      "seed_start": 50000,
+      "num_episodes": 20,
+      "num_workers": 8,
+      "env_image_size": null,
+      "full_res": false,
+      "cameras": null,
+      "max_steps": null,
+      "n_exec": null,
+      "temporal_ensemble": null,
+      "te_m": 0.1,
+      "te_window": null,
+      "device": "cpu",
+      "name": "learn_smoke_lift_val",
+      "out_json": null,
+      "method": "dagger_iter1:lift",
+      "notes": "DAgger iter 1 validation (val seeds)",
+      "append": true,
+      "video_dir": null,
+      "num_videos": 0,
+      "backend": "so101sim"
+    },
+    "env": {
+      "task": "lift",
+      "image_size": [
+        96,
+        128
+      ],
+      "cameras": [
+        "front",
+        "right_wrist"
+      ],
+      "max_steps": null
+    },
+    "wall_time_s": 4.385443449020386,
+    "per_episode": [
+      {
+        "seed": 50000,
+        "success": true,
+        "steps": 56
+      },
+      {
+        "seed": 50001,
+        "success": true,
+        "steps": 42
+      },
+      {
+        "seed": 50002,
+        "success": false,
+        "steps": 300
+      },
+      {
+        "seed": 50003,
+        "success": true,
+        "steps": 61
+      },
+      {
+        "seed": 50004,
+        "success": true,
+        "steps": 55
+      },
+      {
+        "seed": 50005,
+        "success": true,
+        "steps": 60
+      },
+      {
+        "seed": 50006,
+        "success": true,
+        "steps": 53
+      },
+      {
+        "seed": 50007,
+        "success": true,
+        "steps": 57
+      },
+      {
+        "seed": 50008,
+        "success": true,
+        "steps": 47
+      },
+      {
+        "seed": 50009,
+        "success": true,
+        "steps": 50
+      },
+      {
+        "seed": 50010,
+        "success": true,
+        "steps": 49
+      },
+      {
+        "seed": 50011,
+        "success": true,
+        "steps": 45
+      },
+      {
+        "seed": 50012,
+        "success": true,
+        "steps": 51
+      },
+      {
+        "seed": 50013,
+        "success": true,
+        "steps": 46
+      },
+      {
+        "seed": 50014,
+        "success": true,
+        "steps": 51
+      },
+      {
+        "seed": 50015,
+        "success": true,
+        "steps": 53
+      },
+      {
+        "seed": 50016,
+        "success": true,
+        "steps": 45
+      },
+      {
+        "seed": 50017,
+        "success": true,
+        "steps": 57
+      },
+      {
+        "seed": 50018,
+        "success": true,
+        "steps": 51
+      },
+      {
+        "seed": 50019,
+        "success": true,
+        "steps": 52
+      }
+    ]
+  },
+  {
+    "method": "dagger_iter1:lift",
+    "task": "lift",
+    "condition": "real_perturb",
+    "seeds": [
+      50000,
+      50019
+    ],
+    "episodes": 20,
+    "successes": 17,
+    "success_rate": 0.85,
+    "avg_steps_success": 78.52941176470588,
+    "train_info": {
+      "ckpt": "exp/learn_smoke/lift/ckpt/iter1/ckpt_last.pt",
+      "meta": {
+        "n_params": 986122,
+        "frames": 12371,
+        "train_frames": 11821,
+        "val_frames": 550,
+        "episodes": 192,
+        "device": "cpu",
+        "steps_per_epoch": 184,
+        "aux_keys": [
+          "green_pos",
+          "left_ee_pos",
+          "left_grasp_green",
+          "left_grasp_red",
+          "red_pos",
+          "right_ee_pos",
+          "right_grasp_green",
+          "right_grasp_red"
+        ],
+        "data_dirs": [
+          "exp/learn_smoke/lift/data/iter0",
+          "exp/learn_smoke/lift/data/iter1"
+        ]
+      },
+      "epoch": 5,
+      "n_exec": null,
+      "temporal_ensemble": null
+    },
+    "notes": "DAgger iter 1 validation (val seeds)",
+    "eval_config": {
+      "policy": "learned",
+      "ckpt": "exp/learn_smoke/lift/ckpt/iter1/ckpt_last.pt",
+      "policy_kwargs": "{}",
+      "task": "lift",
+      "condition": "real_perturb",
+      "seed_start": 50000,
+      "num_episodes": 20,
+      "num_workers": 8,
+      "env_image_size": null,
+      "full_res": false,
+      "cameras": null,
+      "max_steps": null,
+      "n_exec": null,
+      "temporal_ensemble": null,
+      "te_m": 0.1,
+      "te_window": null,
+      "device": "cpu",
+      "name": "learn_smoke_lift_val",
+      "out_json": null,
+      "method": "dagger_iter1:lift",
+      "notes": "DAgger iter 1 validation (val seeds)",
+      "append": true,
+      "video_dir": null,
+      "num_videos": 0,
+      "backend": "so101sim"
+    },
+    "env": {
+      "task": "lift",
+      "image_size": [
+        96,
+        128
+      ],
+      "cameras": [
+        "front",
+        "right_wrist"
+      ],
+      "max_steps": null
+    },
+    "wall_time_s": 5.341581106185913,
+    "per_episode": [
+      {
+        "seed": 50000,
+        "success": true,
+        "steps": 62
+      },
+      {
+        "seed": 50001,
+        "success": false,
+        "steps": 300
+      },
+      {
+        "seed": 50002,
+        "success": true,
+        "steps": 209
+      },
+      {
+        "seed": 50003,
+        "success": true,
+        "steps": 51
+      },
+      {
+        "seed": 50004,
+        "success": true,
+        "steps": 56
+      },
+      {
+        "seed": 50005,
+        "success": true,
+        "steps": 116
+      },
+      {
+        "seed": 50006,
+        "success": true,
+        "steps": 50
+      },
+      {
+        "seed": 50007,
+        "success": true,
+        "steps": 56
+      },
+      {
+        "seed": 50008,
+        "success": true,
+        "steps": 48
+      },
+      {
+        "seed": 50009,
+        "success": true,
+        "steps": 53
+      },
+      {
+        "seed": 50010,
+        "success": true,
+        "steps": 56
+      },
+      {
+        "seed": 50011,
+        "success": true,
+        "steps": 285
+      },
+      {
+        "seed": 50012,
+        "success": true,
+        "steps": 54
+      },
+      {
+        "seed": 50013,
+        "success": true,
+        "steps": 43
+      },
+      {
+        "seed": 50014,
+        "success": true,
+        "steps": 54
+      },
+      {
+        "seed": 50015,
+        "success": true,
+        "steps": 49
+      },
+      {
+        "seed": 50016,
+        "success": false,
+        "steps": 300
+      },
+      {
+        "seed": 50017,
+        "success": true,
+        "steps": 46
+      },
+      {
+        "seed": 50018,
+        "success": true,
+        "steps": 47
+      },
+      {
+        "seed": 50019,
+        "success": false,
+        "steps": 300
+      }
+    ]
+  }
+]

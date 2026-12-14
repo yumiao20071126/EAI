@@ -1,0 +1,32 @@
+{
+ "args": {
+  "method": "teacher",
+  "ckpt": null,
+  "n_exec": null,
+  "task": "sort",
+  "condition": "real_perturb",
+  "max_steps": null,
+  "sheets": [],
+  "sheet_every": 20,
+  "tag": "refine_sort_teacher_real_perturb"
+ },
+ "episodes": [
+  {
+   "seed": 100012,
+   "success": true,
+   "steps": 85,
+   "min_hull": -0.02008548398295588,
+   "min_surface": 3.627062237041799e-05,
+   "n_hull_lt1cm": 24,
+   "n_surf_lt1cm": 24,
+   "n_surf_lt3mm": 23,
+   "n_surf_lt1p5mm": 22,
+   "surf_pairs": {
+    "left/gripper_link|right/wrist_link": 14,
+    "left/gripper_link|right/gripper_link": 10
+   },
+   "time": 1.0141324996948242
+  }
+ ],
+ "wall_s": 1.906353235244751
+}

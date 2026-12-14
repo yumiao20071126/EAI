@@ -1,0 +1,96 @@
+[
+  {
+    "iter": 0,
+    "task": "lift",
+    "beta": 1.0,
+    "collect": {
+      "episodes": 100,
+      "successes": 92,
+      "success_rate": 0.92,
+      "frames": 9877,
+      "mean_steps": 98.77,
+      "disk_mb": 70.99791049957275
+    },
+    "collect_time_s": 8.41648006439209,
+    "train": {
+      "steps": 1680,
+      "final_val": {
+        "loss": 0.513092041015625,
+        "act": 0.5019842386245728,
+        "aux": 0.1110779345035553,
+        "err0_rad": 0.0342196486890316,
+        "epoch": 14,
+        "step": 1680,
+        "time": 34.12548065185547,
+        "epoch_time": 2.0658724308013916
+      },
+      "frames": 7477,
+      "episodes": 92
+    },
+    "train_time_s": 35.99487805366516,
+    "val": {
+      "nominal": {
+        "success_rate": 0.9,
+        "successes": 18,
+        "episodes": 20,
+        "avg_steps_success": 57.388888888888886
+      },
+      "real_perturb": {
+        "success_rate": 0.55,
+        "successes": 11,
+        "episodes": 20,
+        "avg_steps_success": 74.72727272727273
+      }
+    },
+    "eval_time_s": 12.108843803405762,
+    "iter_time_s": 56.520203828811646,
+    "disk_mb": 86.17956829071045
+  },
+  {
+    "iter": 1,
+    "task": "lift",
+    "beta": 0.5,
+    "collect": {
+      "episodes": 100,
+      "successes": 100,
+      "success_rate": 1.0,
+      "frames": 4894,
+      "mean_steps": 48.94,
+      "disk_mb": 35.20945072174072
+    },
+    "collect_time_s": 7.642480850219727,
+    "train": {
+      "steps": 1104,
+      "final_val": {
+        "loss": 0.4312455197897824,
+        "act": 0.42458490230820395,
+        "aux": 0.0666060527955944,
+        "err0_rad": 0.03172391851517287,
+        "epoch": 5,
+        "step": 1104,
+        "time": 121.48834919929504,
+        "epoch_time": 19.315174341201782
+      },
+      "frames": 12371,
+      "episodes": 192
+    },
+    "train_time_s": 123.46608591079712,
+    "val": {
+      "nominal": {
+        "success_rate": 0.95,
+        "successes": 19,
+        "episodes": 20,
+        "avg_steps_success": 51.63157894736842
+      },
+      "real_perturb": {
+        "success_rate": 0.85,
+        "successes": 17,
+        "episodes": 20,
+        "avg_steps_success": 78.52941176470588
+      }
+    },
+    "eval_time_s": 9.729445457458496,
+    "iter_time_s": 140.83801460266113,
+    "disk_mb": 136.56563568115234
+  }
+]

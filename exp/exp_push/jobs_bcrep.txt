@@ -1,0 +1,4 @@
+exp/exp_push/bcab/stack_aux01_seed1/ckpt_last.pt stack bcab_aux01_seed1:stack_a_data_iter0 50000 100 nominal
+exp/exp_push/bcab/stack_aux1_seed1/ckpt_last.pt stack bcab_aux1_seed1:stack_a_data_iter0 50000 100 nominal
+exp/exp_push/bcab/stack_aux01_seed1/ckpt_last.pt stack bcab_aux01_seed1:stack_a_data_iter0 50000 100 real_perturb
+exp/exp_push/bcab/stack_aux1_seed1/ckpt_last.pt stack bcab_aux1_seed1:stack_a_data_iter0 50000 100 real_perturb

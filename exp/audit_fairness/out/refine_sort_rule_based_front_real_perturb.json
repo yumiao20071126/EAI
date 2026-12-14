@@ -1,0 +1,48 @@
+{
+ "args": {
+  "method": "rule_based_front",
+  "ckpt": null,
+  "n_exec": null,
+  "task": "sort",
+  "condition": "real_perturb",
+  "max_steps": null,
+  "sheets": [],
+  "sheet_every": 20,
+  "tag": "refine_sort_rule_based_front_real_perturb"
+ },
+ "episodes": [
+  {
+   "seed": 100012,
+   "success": true,
+   "steps": 208,
+   "min_hull": -0.030182871442605563,
+   "min_surface": 2.2921567489797507e-05,
+   "n_hull_lt1cm": 81,
+   "n_surf_lt1cm": 79,
+   "n_surf_lt3mm": 73,
+   "n_surf_lt1p5mm": 72,
+   "surf_pairs": {
+    "left/gripper_link|right/gripper_link": 27,
+    "left/gripper_link|right/wrist_link": 43,
+    "left/gripper_link|right/lower_arm_link": 9
+   },
+   "time": 10.97766923904419
+  },
+  {
+   "seed": 100025,
+   "success": true,
+   "steps": 360,
+   "min_hull": 0.00753489246793084,
+   "min_surface": 0.007723453510439169,
+   "n_hull_lt1cm": 13,
+   "n_surf_lt1cm": 12,
+   "n_surf_lt3mm": 0,
+   "n_surf_lt1p5mm": 0,
+   "surf_pairs": {
+    "left/gripper_link|right/wrist_link": 12
+   },
+   "time": 13.309356689453125
+  }
+ ],
+ "wall_s": 14.558971643447876
+}

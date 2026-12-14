@@ -1,0 +1,4672 @@
+{
+ "method": "rule_based_front",
+ "task": "lift",
+ "condition": "nominal",
+ "seeds": [
+  100100,
+  100199
+ ],
+ "episodes": 100,
+ "successes": 100,
+ "success_rate": 1.0,
+ "avg_steps_success": 103.29,
+ "avg_steps_all": 103.29,
+ "train_info": {
+  "type": "rule-based (no training)",
+  "tuned_on_seeds": "[0, 50100) only, conditions nominal + real_perturb (hard_perturb never used for tuning)",
+  "method_overrides": {
+   "use_wrist": false,
+   "wrist_place_refine": false
+  },
+  "params": {
+   "look_d0": [
+    0.15,
+    0.13,
+    0.11
+   ],
+   "look_d1": [
+    0.1,
+    0.09,
+    0.08
+   ],
+   "look_recenter": 2,
+   "pre_h": 0.05,
+   "lift_h": 0.12,
+   "carry_h": 0.1,
+   "grasp_depth": 0.096,
+   "open_center_x": 0.019,
+   "use_wrist": false,
+   "wrist_max_dev": 0.06,
+   "max_tilt_deg": 45.0,
+   "joint_speed": 1.5,
+   "descend_speed": 0.1,
+   "gripper_open": 0.9,
+   "gripper_closed": -0.15,
+   "close_steps": 10,
+   "settle_max": 25,
+   "grasp_ok_thresh": 0.08,
+   "place_clear": 0.004,
+   "release_open": 0.45,
+   "max_attempts": 3,
+   "lift_speed": 0.18,
+   "sort_concurrent_sep": 0.08,
+   "wrist_place_refine": false
+  }
+ },
+ "failure_breakdown": {
+  "success": 100
+ },
+ "front_perception_err_cm": {
+  "median": 0.08,
+  "p90": 0.12,
+  "max": 0.15
+ },
+ "wrist_refine_err_cm": {
+  "median": null,
+  "p90": null
+ },
+ "notes": "Rule-based visual IK, front camera only (previous-team design): HSV segmentation + nominal-extrinsics back-projection, numeric IK, open-loop staged grasp/place; proprioceptive grasp check, front-camera re-detection/verification and retries kept. Uses only obs images + reported joint state; no privileged state. 480x640 images.",
+ "wall_time_s": 6.897757530212402,
+ "episodes_detail": [
+  {
+   "seed": 100100,
+   "success": true,
+   "steps": 115,
+   "wall": 0.3542501926422119,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.05776011736042741,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     66,
+     "right: descend"
+    ],
+    [
+     87,
+     "right: close"
+    ],
+    [
+     103,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.07
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.279,
+     -0.4494,
+     0.0734
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100101,
+   "success": true,
+   "steps": 113,
+   "wall": 0.3342902660369873,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.05707888446760605,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     64,
+     "right: descend"
+    ],
+    [
+     85,
+     "right: close"
+    ],
+    [
+     101,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.1
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.2696,
+     -0.5333,
+     0.0722
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100102,
+   "success": true,
+   "steps": 84,
+   "wall": 0.25604796409606934,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.05781789830632979,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     35,
+     "right: descend"
+    ],
+    [
+     56,
+     "right: close"
+    ],
+    [
+     72,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.08
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.1923,
+     -0.4751,
+     0.0736
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100103,
+   "success": true,
+   "steps": 101,
+   "wall": 0.3333566188812256,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.05755774833514436,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     52,
+     "right: descend"
+    ],
+    [
+     73,
+     "right: close"
+    ],
+    [
+     89,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.07
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.2372,
+     -0.5102,
+     0.0726
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100104,
+   "success": true,
+   "steps": 97,
+   "wall": 0.32552647590637207,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.05789979738011447,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     48,
+     "right: descend"
+    ],
+    [
+     69,
+     "right: close"
+    ],
+    [
+     85,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.12
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.2193,
+     -0.5252,
+     0.0731
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100105,
+   "success": true,
+   "steps": 93,
+   "wall": 0.3048367500305176,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.05704957240574042,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     44,
+     "right: descend"
+    ],
+    [
+     65,
+     "right: close"
+    ],
+    [
+     81,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.07
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.2101,
+     -0.47,
+     0.0725
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100106,
+   "success": true,
+   "steps": 90,
+   "wall": 0.26269984245300293,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.056701867149841226,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     41,
+     "right: descend"
+    ],
+    [
+     62,
+     "right: close"
+    ],
+    [
+     78,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.11
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.1955,
+     -0.537,
+     0.0724
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100107,
+   "success": true,
+   "steps": 95,
+   "wall": 0.29828643798828125,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.05806917803870165,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     46,
+     "right: descend"
+    ],
+    [
+     67,
+     "right: close"
+    ],
+    [
+     83,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.13
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.2053,
+     -0.5424,
+     0.074
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100108,
+   "success": true,
+   "steps": 96,
+   "wall": 0.2748544216156006,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.05750295364678094,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     47,
+     "right: descend"
+    ],
+    [
+     68,
+     "right: close"
+    ],
+    [
+     84,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.08
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.2248,
+     -0.4813,
+     0.0726
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100109,
+   "success": true,
+   "steps": 118,
+   "wall": 0.3634617328643799,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.05791334850680325,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     69,
+     "right: descend"
+    ],
+    [
+     90,
+     "right: close"
+    ],
+    [
+     106,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.1
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.2826,
+     -0.5368,
+     0.0735
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100110,
+   "success": true,
+   "steps": 83,
+   "wall": 0.27106404304504395,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.05787873709967014,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     34,
+     "right: descend"
+    ],
+    [
+     55,
+     "right: close"
+    ],
+    [
+     71,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.08
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.1852,
+     -0.4695,
+     0.0736
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100111,
+   "success": true,
+   "steps": 114,
+   "wall": 0.34462666511535645,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.057081957892654495,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     65,
+     "right: descend"
+    ],
+    [
+     86,
+     "right: close"
+    ],
+    [
+     102,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.11
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.2708,
+     -0.5427,
+     0.073
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100112,
+   "success": true,
+   "steps": 117,
+   "wall": 0.3371543884277344,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.05710768524500735,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     68,
+     "right: descend"
+    ],
+    [
+     89,
+     "right: close"
+    ],
+    [
+     105,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.07
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.282,
+     -0.4459,
+     0.0723
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100113,
+   "success": true,
+   "steps": 101,
+   "wall": 0.2986421585083008,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.0575574424044199,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     52,
+     "right: descend"
+    ],
+    [
+     73,
+     "right: close"
+    ],
+    [
+     89,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.07
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.2351,
+     -0.5233,
+     0.0731
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100114,
+   "success": true,
+   "steps": 83,
+   "wall": 0.2622067928314209,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.05778071461853848,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     34,
+     "right: descend"
+    ],
+    [
+     55,
+     "right: close"
+    ],
+    [
+     71,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.05
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.1836,
+     -0.4688,
+     0.0736
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100115,
+   "success": true,
+   "steps": 110,
+   "wall": 0.3381979465484619,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.05746979374324772,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     61,
+     "right: descend"
+    ],
+    [
+     82,
+     "right: close"
+    ],
+    [
+     98,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.08
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.263,
+     -0.5131,
+     0.0732
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100116,
+   "success": true,
+   "steps": 108,
+   "wall": 0.3203861713409424,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.05730753792195435,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     59,
+     "right: descend"
+    ],
+    [
+     80,
+     "right: close"
+    ],
+    [
+     96,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.09
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.2596,
+     -0.474,
+     0.0729
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100117,
+   "success": true,
+   "steps": 113,
+   "wall": 0.3450028896331787,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.057648239897205855,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     64,
+     "right: descend"
+    ],
+    [
+     85,
+     "right: close"
+    ],
+    [
+     101,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.08
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.264,
+     -0.4182,
+     0.073
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100118,
+   "success": true,
+   "steps": 117,
+   "wall": 0.32825589179992676,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.05692291686660316,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     68,
+     "right: descend"
+    ],
+    [
+     89,
+     "right: close"
+    ],
+    [
+     105,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.06
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.2867,
+     -0.4453,
+     0.0721
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100119,
+   "success": true,
+   "steps": 124,
+   "wall": 0.36557793617248535,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.05783109072858337,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     75,
+     "right: descend"
+    ],
+    [
+     96,
+     "right: close"
+    ],
+    [
+     112,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.07
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.3024,
+     -0.4464,
+     0.0733
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100120,
+   "success": true,
+   "steps": 95,
+   "wall": 0.29435133934020996,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.057059201383049304,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     46,
+     "right: descend"
+    ],
+    [
+     67,
+     "right: close"
+    ],
+    [
+     83,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.1
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.2207,
+     -0.5131,
+     0.0726
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100121,
+   "success": true,
+   "steps": 107,
+   "wall": 0.316997766494751,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.05753590127154813,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     58,
+     "right: descend"
+    ],
+    [
+     79,
+     "right: close"
+    ],
+    [
+     95,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.08
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.2585,
+     -0.4589,
+     0.0731
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100122,
+   "success": true,
+   "steps": 114,
+   "wall": 0.3386502265930176,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.05743676790846471,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     65,
+     "right: descend"
+    ],
+    [
+     86,
+     "right: close"
+    ],
+    [
+     102,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.06
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.2745,
+     -0.5111,
+     0.073
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100123,
+   "success": true,
+   "steps": 108,
+   "wall": 0.3412630558013916,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.05717557124913189,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     59,
+     "right: descend"
+    ],
+    [
+     80,
+     "right: close"
+    ],
+    [
+     96,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.12
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.255,
+     -0.5357,
+     0.0726
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100124,
+   "success": true,
+   "steps": 107,
+   "wall": 0.3000056743621826,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.05712594298693556,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     58,
+     "right: descend"
+    ],
+    [
+     79,
+     "right: close"
+    ],
+    [
+     95,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.09
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.2532,
+     -0.5151,
+     0.0728
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100125,
+   "success": true,
+   "steps": 95,
+   "wall": 0.2941727638244629,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.05712208233694774,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     46,
+     "right: descend"
+    ],
+    [
+     67,
+     "right: close"
+    ],
+    [
+     83,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.08
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.2159,
+     -0.5133,
+     0.0724
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100126,
+   "success": true,
+   "steps": 120,
+   "wall": 0.3532445430755615,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.05655772614611241,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     71,
+     "right: descend"
+    ],
+    [
+     92,
+     "right: close"
+    ],
+    [
+     108,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.06
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.2894,
+     -0.4525,
+     0.0718
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100127,
+   "success": true,
+   "steps": 91,
+   "wall": 0.3001730442047119,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.05763373888081445,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     42,
+     "right: descend"
+    ],
+    [
+     63,
+     "right: close"
+    ],
+    [
+     79,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.12
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.2045,
+     -0.5189,
+     0.0729
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100128,
+   "success": true,
+   "steps": 96,
+   "wall": 0.304523229598999,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.05710857797991685,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     47,
+     "right: descend"
+    ],
+    [
+     68,
+     "right: close"
+    ],
+    [
+     84,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.09
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.2187,
+     -0.5088,
+     0.0726
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100129,
+   "success": true,
+   "steps": 99,
+   "wall": 0.3409557342529297,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.057439615958405306,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     50,
+     "right: descend"
+    ],
+    [
+     71,
+     "right: close"
+    ],
+    [
+     87,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.07
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.2265,
+     -0.4284,
+     0.0733
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100130,
+   "success": true,
+   "steps": 109,
+   "wall": 0.30071091651916504,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.0568195443559643,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     60,
+     "right: descend"
+    ],
+    [
+     81,
+     "right: close"
+    ],
+    [
+     97,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.07
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.2622,
+     -0.5123,
+     0.0723
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100131,
+   "success": true,
+   "steps": 99,
+   "wall": 0.3160696029663086,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.05794461632430291,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     50,
+     "right: descend"
+    ],
+    [
+     71,
+     "right: close"
+    ],
+    [
+     87,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.1
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.2236,
+     -0.5374,
+     0.0731
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100132,
+   "success": true,
+   "steps": 99,
+   "wall": 0.3003220558166504,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.05765336915165215,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     50,
+     "right: descend"
+    ],
+    [
+     71,
+     "right: close"
+    ],
+    [
+     87,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.08
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.2295,
+     -0.5082,
+     0.0732
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100133,
+   "success": true,
+   "steps": 97,
+   "wall": 0.2800166606903076,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.05764056295482288,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     48,
+     "right: descend"
+    ],
+    [
+     69,
+     "right: close"
+    ],
+    [
+     85,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.08
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.2193,
+     -0.4304,
+     0.0733
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100134,
+   "success": true,
+   "steps": 102,
+   "wall": 0.30330753326416016,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.05741523956062316,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     53,
+     "right: descend"
+    ],
+    [
+     74,
+     "right: close"
+    ],
+    [
+     90,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.09
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.242,
+     -0.5196,
+     0.0731
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100135,
+   "success": true,
+   "steps": 122,
+   "wall": 0.3749866485595703,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.05755898572905558,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     73,
+     "right: descend"
+    ],
+    [
+     94,
+     "right: close"
+    ],
+    [
+     110,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.12
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.2929,
+     -0.5309,
+     0.0727
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100136,
+   "success": true,
+   "steps": 88,
+   "wall": 0.2759108543395996,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.05794772572640028,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     39,
+     "right: descend"
+    ],
+    [
+     60,
+     "right: close"
+    ],
+    [
+     76,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.09
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.202,
+     -0.4747,
+     0.0736
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100137,
+   "success": true,
+   "steps": 114,
+   "wall": 0.3504340648651123,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.057963900991073826,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     65,
+     "right: descend"
+    ],
+    [
+     86,
+     "right: close"
+    ],
+    [
+     102,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.09
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.2758,
+     -0.5295,
+     0.0735
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100138,
+   "success": true,
+   "steps": 97,
+   "wall": 0.30080175399780273,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.05759804489085383,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     48,
+     "right: descend"
+    ],
+    [
+     69,
+     "right: close"
+    ],
+    [
+     85,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.07
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.2273,
+     -0.4804,
+     0.0735
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100139,
+   "success": true,
+   "steps": 120,
+   "wall": 0.3460972309112549,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.05739990156778631,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     71,
+     "right: descend"
+    ],
+    [
+     92,
+     "right: close"
+    ],
+    [
+     108,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.07
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.2944,
+     -0.4574,
+     0.0731
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100140,
+   "success": true,
+   "steps": 94,
+   "wall": 0.27626991271972656,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.057674782672440424,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     45,
+     "right: descend"
+    ],
+    [
+     66,
+     "right: close"
+    ],
+    [
+     82,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.08
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.2183,
+     -0.4652,
+     0.0732
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100141,
+   "success": true,
+   "steps": 119,
+   "wall": 0.3518710136413574,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.05734813343481475,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     70,
+     "right: descend"
+    ],
+    [
+     91,
+     "right: close"
+    ],
+    [
+     107,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.09
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.2914,
+     -0.503,
+     0.0728
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100142,
+   "success": true,
+   "steps": 104,
+   "wall": 0.3462963104248047,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.05650106912253872,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     55,
+     "right: descend"
+    ],
+    [
+     76,
+     "right: close"
+    ],
+    [
+     92,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.07
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.2429,
+     -0.4247,
+     0.0722
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100143,
+   "success": true,
+   "steps": 104,
+   "wall": 0.32337474822998047,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.057990142384889976,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     55,
+     "right: descend"
+    ],
+    [
+     76,
+     "right: close"
+    ],
+    [
+     92,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.05
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.2448,
+     -0.4611,
+     0.0734
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100144,
+   "success": true,
+   "steps": 108,
+   "wall": 0.3418262004852295,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.05700556813698909,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     59,
+     "right: descend"
+    ],
+    [
+     80,
+     "right: close"
+    ],
+    [
+     96,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.1
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.2572,
+     -0.53,
+     0.0724
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100145,
+   "success": true,
+   "steps": 93,
+   "wall": 0.27950620651245117,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.057777096823330674,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     44,
+     "right: descend"
+    ],
+    [
+     65,
+     "right: close"
+    ],
+    [
+     81,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.11
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.2113,
+     -0.5022,
+     0.0729
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100146,
+   "success": true,
+   "steps": 120,
+   "wall": 0.3444383144378662,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.057532096837814815,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     71,
+     "right: descend"
+    ],
+    [
+     92,
+     "right: close"
+    ],
+    [
+     108,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.07
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.2921,
+     -0.4966,
+     0.0729
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100147,
+   "success": true,
+   "steps": 89,
+   "wall": 0.27870845794677734,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.05757482365700753,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     40,
+     "right: descend"
+    ],
+    [
+     61,
+     "right: close"
+    ],
+    [
+     77,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.07
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.2029,
+     -0.4632,
+     0.0733
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100148,
+   "success": true,
+   "steps": 101,
+   "wall": 0.30284905433654785,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.05773155380921284,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     52,
+     "right: descend"
+    ],
+    [
+     73,
+     "right: close"
+    ],
+    [
+     89,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.1
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.2338,
+     -0.5229,
+     0.0736
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100149,
+   "success": true,
+   "steps": 117,
+   "wall": 0.3403449058532715,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.056773641176793184,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     68,
+     "right: descend"
+    ],
+    [
+     89,
+     "right: close"
+    ],
+    [
+     105,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.08
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.2881,
+     -0.5023,
+     0.0722
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100150,
+   "success": true,
+   "steps": 101,
+   "wall": 0.310133695602417,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.056758081027105535,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     52,
+     "right: descend"
+    ],
+    [
+     73,
+     "right: close"
+    ],
+    [
+     89,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.13
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.2321,
+     -0.5307,
+     0.0718
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100151,
+   "success": true,
+   "steps": 99,
+   "wall": 0.29462718963623047,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.05722971303084494,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     50,
+     "right: descend"
+    ],
+    [
+     71,
+     "right: close"
+    ],
+    [
+     87,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.05
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.2303,
+     -0.4551,
+     0.0729
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100152,
+   "success": true,
+   "steps": 113,
+   "wall": 0.3227846622467041,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.056981505900335974,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     64,
+     "right: descend"
+    ],
+    [
+     85,
+     "right: close"
+    ],
+    [
+     101,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.07
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.2774,
+     -0.4588,
+     0.0728
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100153,
+   "success": true,
+   "steps": 87,
+   "wall": 0.275036096572876,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.05781485140516042,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     38,
+     "right: descend"
+    ],
+    [
+     59,
+     "right: close"
+    ],
+    [
+     75,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.09
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.1888,
+     -0.4342,
+     0.0735
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100154,
+   "success": true,
+   "steps": 83,
+   "wall": 0.27353477478027344,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.05771987498356643,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     34,
+     "right: descend"
+    ],
+    [
+     55,
+     "right: close"
+    ],
+    [
+     71,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.08
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.1834,
+     -0.4579,
+     0.0731
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100155,
+   "success": true,
+   "steps": 86,
+   "wall": 0.27308130264282227,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.05735250710561377,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     37,
+     "right: descend"
+    ],
+    [
+     58,
+     "right: close"
+    ],
+    [
+     74,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.06
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.1826,
+     -0.4203,
+     0.0729
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100156,
+   "success": true,
+   "steps": 89,
+   "wall": 0.2712695598602295,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.05739444426695364,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     40,
+     "right: descend"
+    ],
+    [
+     61,
+     "right: close"
+    ],
+    [
+     77,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.1
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.204,
+     -0.4517,
+     0.0729
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100157,
+   "success": true,
+   "steps": 92,
+   "wall": 0.28757810592651367,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.057408609298966615,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     43,
+     "right: descend"
+    ],
+    [
+     64,
+     "right: close"
+    ],
+    [
+     80,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.09
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.1994,
+     -0.417,
+     0.0731
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100158,
+   "success": true,
+   "steps": 106,
+   "wall": 0.32719993591308594,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.05725334711354108,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     57,
+     "right: descend"
+    ],
+    [
+     78,
+     "right: close"
+    ],
+    [
+     94,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.08
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.2542,
+     -0.4877,
+     0.073
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100159,
+   "success": true,
+   "steps": 96,
+   "wall": 0.2962191104888916,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.05766365289997563,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     47,
+     "right: descend"
+    ],
+    [
+     68,
+     "right: close"
+    ],
+    [
+     84,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.09
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.2274,
+     -0.4771,
+     0.0739
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100160,
+   "success": true,
+   "steps": 119,
+   "wall": 0.3807868957519531,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.057369535925307406,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     70,
+     "right: descend"
+    ],
+    [
+     91,
+     "right: close"
+    ],
+    [
+     107,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.06
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.2846,
+     -0.4309,
+     0.0728
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100161,
+   "success": true,
+   "steps": 115,
+   "wall": 0.3506619930267334,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.05692332730648149,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     66,
+     "right: descend"
+    ],
+    [
+     87,
+     "right: close"
+    ],
+    [
+     103,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.06
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.284,
+     -0.4761,
+     0.0722
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100162,
+   "success": true,
+   "steps": 86,
+   "wall": 0.26311397552490234,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.0582605665099991,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     37,
+     "right: descend"
+    ],
+    [
+     58,
+     "right: close"
+    ],
+    [
+     74,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.08
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.1905,
+     -0.4956,
+     0.0737
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100163,
+   "success": true,
+   "steps": 100,
+   "wall": 0.3271677494049072,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.05763478823513228,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     51,
+     "right: descend"
+    ],
+    [
+     72,
+     "right: close"
+    ],
+    [
+     88,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.07
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.231,
+     -0.5148,
+     0.0729
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100164,
+   "success": true,
+   "steps": 92,
+   "wall": 0.2785511016845703,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.057956902710879006,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     43,
+     "right: descend"
+    ],
+    [
+     64,
+     "right: close"
+    ],
+    [
+     80,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.13
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.2028,
+     -0.5222,
+     0.0736
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100165,
+   "success": true,
+   "steps": 111,
+   "wall": 0.3308987617492676,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.057793282893150055,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     62,
+     "right: descend"
+    ],
+    [
+     83,
+     "right: close"
+    ],
+    [
+     99,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.09
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.2662,
+     -0.5233,
+     0.0736
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100166,
+   "success": true,
+   "steps": 81,
+   "wall": 0.2337641716003418,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.057984084397239635,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     32,
+     "right: descend"
+    ],
+    [
+     53,
+     "right: close"
+    ],
+    [
+     69,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.09
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.1794,
+     -0.4707,
+     0.0738
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100167,
+   "success": true,
+   "steps": 110,
+   "wall": 0.3354206085205078,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.05712285358216881,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     61,
+     "right: descend"
+    ],
+    [
+     82,
+     "right: close"
+    ],
+    [
+     98,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.12
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.2612,
+     -0.5248,
+     0.0724
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100168,
+   "success": true,
+   "steps": 109,
+   "wall": 0.3166060447692871,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.057699271318932224,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     60,
+     "right: descend"
+    ],
+    [
+     81,
+     "right: close"
+    ],
+    [
+     97,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.09
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.2582,
+     -0.516,
+     0.0733
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100169,
+   "success": true,
+   "steps": 90,
+   "wall": 0.2629706859588623,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.05704923658840409,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     41,
+     "right: descend"
+    ],
+    [
+     62,
+     "right: close"
+    ],
+    [
+     78,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.05
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.195,
+     -0.4344,
+     0.0726
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100170,
+   "success": true,
+   "steps": 109,
+   "wall": 0.3031959533691406,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.057205457609006374,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     60,
+     "right: descend"
+    ],
+    [
+     81,
+     "right: close"
+    ],
+    [
+     97,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.07
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.2625,
+     -0.4473,
+     0.0723
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100171,
+   "success": true,
+   "steps": 105,
+   "wall": 0.3033144474029541,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.0567634349627598,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     56,
+     "right: descend"
+    ],
+    [
+     77,
+     "right: close"
+    ],
+    [
+     93,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.15
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.2433,
+     -0.5421,
+     0.0723
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100172,
+   "success": true,
+   "steps": 93,
+   "wall": 0.2826871871948242,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.057323442342451694,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     44,
+     "right: descend"
+    ],
+    [
+     65,
+     "right: close"
+    ],
+    [
+     81,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.05
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.205,
+     -0.4281,
+     0.0727
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100173,
+   "success": true,
+   "steps": 123,
+   "wall": 0.35533571243286133,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.057402198764795,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     74,
+     "right: descend"
+    ],
+    [
+     95,
+     "right: close"
+    ],
+    [
+     111,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.07
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.3017,
+     -0.4858,
+     0.0728
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100174,
+   "success": true,
+   "steps": 103,
+   "wall": 0.29355525970458984,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.05771321921238405,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     54,
+     "right: descend"
+    ],
+    [
+     75,
+     "right: close"
+    ],
+    [
+     91,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.09
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.246,
+     -0.5041,
+     0.0733
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100175,
+   "success": true,
+   "steps": 115,
+   "wall": 0.3707571029663086,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.05711488136059281,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     66,
+     "right: descend"
+    ],
+    [
+     87,
+     "right: close"
+    ],
+    [
+     103,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.07
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.282,
+     -0.4648,
+     0.0722
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100176,
+   "success": true,
+   "steps": 98,
+   "wall": 0.3534209728240967,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.058293880094949645,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     49,
+     "right: descend"
+    ],
+    [
+     70,
+     "right: close"
+    ],
+    [
+     86,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.07
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.2199,
+     -0.4348,
+     0.0738
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100177,
+   "success": true,
+   "steps": 119,
+   "wall": 0.3610858917236328,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.05750108175282821,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     70,
+     "right: descend"
+    ],
+    [
+     91,
+     "right: close"
+    ],
+    [
+     107,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.06
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.2897,
+     -0.4403,
+     0.073
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100178,
+   "success": true,
+   "steps": 105,
+   "wall": 0.3406178951263428,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.057240205666391646,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     56,
+     "right: descend"
+    ],
+    [
+     77,
+     "right: close"
+    ],
+    [
+     93,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.08
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.2505,
+     -0.4531,
+     0.073
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100179,
+   "success": true,
+   "steps": 106,
+   "wall": 0.35231494903564453,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.05783162342899676,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     57,
+     "right: descend"
+    ],
+    [
+     78,
+     "right: close"
+    ],
+    [
+     94,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.1
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.2531,
+     -0.5157,
+     0.0731
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100180,
+   "success": true,
+   "steps": 112,
+   "wall": 0.3602585792541504,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.05711763100754428,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     63,
+     "right: descend"
+    ],
+    [
+     84,
+     "right: close"
+    ],
+    [
+     100,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.08
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.2685,
+     -0.4431,
+     0.0724
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100181,
+   "success": true,
+   "steps": 111,
+   "wall": 0.3379991054534912,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.05711363275826938,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     62,
+     "right: descend"
+    ],
+    [
+     83,
+     "right: close"
+    ],
+    [
+     99,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.08
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.2707,
+     -0.5032,
+     0.0723
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100182,
+   "success": true,
+   "steps": 79,
+   "wall": 0.2542531490325928,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.05772058503557714,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     30,
+     "right: descend"
+    ],
+    [
+     51,
+     "right: close"
+    ],
+    [
+     67,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.08
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.1756,
+     -0.4993,
+     0.0734
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100183,
+   "success": true,
+   "steps": 94,
+   "wall": 0.2962934970855713,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.057685671768886365,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     45,
+     "right: descend"
+    ],
+    [
+     66,
+     "right: close"
+    ],
+    [
+     82,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.09
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.2162,
+     -0.5095,
+     0.0736
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100184,
+   "success": true,
+   "steps": 113,
+   "wall": 0.3235771656036377,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.05707462685592013,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     64,
+     "right: descend"
+    ],
+    [
+     85,
+     "right: close"
+    ],
+    [
+     101,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.13
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.2711,
+     -0.5324,
+     0.0727
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100185,
+   "success": true,
+   "steps": 110,
+   "wall": 0.3264026641845703,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.0570383863072,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     61,
+     "right: descend"
+    ],
+    [
+     82,
+     "right: close"
+    ],
+    [
+     98,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.1
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.2663,
+     -0.4615,
+     0.0724
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100186,
+   "success": true,
+   "steps": 108,
+   "wall": 0.33065319061279297,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.056657008028273274,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     59,
+     "right: descend"
+    ],
+    [
+     80,
+     "right: close"
+    ],
+    [
+     96,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.06
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.2567,
+     -0.4851,
+     0.0721
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100187,
+   "success": true,
+   "steps": 118,
+   "wall": 0.3951599597930908,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.05737772551673074,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     69,
+     "right: descend"
+    ],
+    [
+     90,
+     "right: close"
+    ],
+    [
+     106,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.11
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.2822,
+     -0.5343,
+     0.0728
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100188,
+   "success": true,
+   "steps": 111,
+   "wall": 0.3122119903564453,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.057526723625888836,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     62,
+     "right: descend"
+    ],
+    [
+     83,
+     "right: close"
+    ],
+    [
+     99,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.06
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.2714,
+     -0.4434,
+     0.0729
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100189,
+   "success": true,
+   "steps": 119,
+   "wall": 0.3612334728240967,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.05711938028490169,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     70,
+     "right: descend"
+    ],
+    [
+     91,
+     "right: close"
+    ],
+    [
+     107,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.08
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.2935,
+     -0.4446,
+     0.0723
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100190,
+   "success": true,
+   "steps": 94,
+   "wall": 0.27912092208862305,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.05758772186751059,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     45,
+     "right: descend"
+    ],
+    [
+     66,
+     "right: close"
+    ],
+    [
+     82,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.04
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.215,
+     -0.4535,
+     0.0733
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100191,
+   "success": true,
+   "steps": 119,
+   "wall": 0.3486793041229248,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.05751894607185235,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     70,
+     "right: descend"
+    ],
+    [
+     91,
+     "right: close"
+    ],
+    [
+     107,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.09
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.2923,
+     -0.4864,
+     0.073
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100192,
+   "success": true,
+   "steps": 87,
+   "wall": 0.2597386837005615,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.057788814865218516,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     38,
+     "right: descend"
+    ],
+    [
+     59,
+     "right: close"
+    ],
+    [
+     75,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.08
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.1959,
+     -0.489,
+     0.0735
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100193,
+   "success": true,
+   "steps": 96,
+   "wall": 0.2657008171081543,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.05660838322647498,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     47,
+     "right: descend"
+    ],
+    [
+     68,
+     "right: close"
+    ],
+    [
+     84,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.15
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.2073,
+     -0.5414,
+     0.0719
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100194,
+   "success": true,
+   "steps": 118,
+   "wall": 0.3535580635070801,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.057080936298303846,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     69,
+     "right: descend"
+    ],
+    [
+     90,
+     "right: close"
+    ],
+    [
+     106,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.08
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.2887,
+     -0.4618,
+     0.0725
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100195,
+   "success": true,
+   "steps": 117,
+   "wall": 0.3384568691253662,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.05724471455606901,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     68,
+     "right: descend"
+    ],
+    [
+     89,
+     "right: close"
+    ],
+    [
+     105,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.09
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.2869,
+     -0.4485,
+     0.0725
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100196,
+   "success": true,
+   "steps": 88,
+   "wall": 0.3427252769470215,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.057464637183575806,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     39,
+     "right: descend"
+    ],
+    [
+     60,
+     "right: close"
+    ],
+    [
+     76,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.07
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.1936,
+     -0.4338,
+     0.0734
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100197,
+   "success": true,
+   "steps": 95,
+   "wall": 0.27368760108947754,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.05755886244165902,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     46,
+     "right: descend"
+    ],
+    [
+     67,
+     "right: close"
+    ],
+    [
+     83,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.09
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.2176,
+     -0.5167,
+     0.0735
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100198,
+   "success": true,
+   "steps": 88,
+   "wall": 0.24776983261108398,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.057730228679382725,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     39,
+     "right: descend"
+    ],
+    [
+     60,
+     "right: close"
+    ],
+    [
+     76,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.06
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.1979,
+     -0.4851,
+     0.0733
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100199,
+   "success": true,
+   "steps": 111,
+   "wall": 0.299802303314209,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.057747979241191634,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     62,
+     "right: descend"
+    ],
+    [
+     83,
+     "right: close"
+    ],
+    [
+     99,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.08
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.2662,
+     -0.4911,
+     0.0731
+    ]
+   },
+   "category": "success"
+  }
+ ]
+}

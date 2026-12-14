@@ -1,0 +1,63 @@
+{
+ "args": {
+  "method": "rule_based_front",
+  "ckpt": null,
+  "n_exec": null,
+  "task": "sort",
+  "condition": "hard_perturb",
+  "max_steps": null,
+  "sheets": [],
+  "sheet_every": 20,
+  "tag": "refine_sort_rule_based_front_hard_perturb"
+ },
+ "episodes": [
+  {
+   "seed": 100010,
+   "success": true,
+   "steps": 592,
+   "min_hull": 0.005121801023151395,
+   "min_surface": 0.005306824466959004,
+   "n_hull_lt1cm": 33,
+   "n_surf_lt1cm": 33,
+   "n_surf_lt3mm": 0,
+   "n_surf_lt1p5mm": 0,
+   "surf_pairs": {
+    "left/gripper_link|right/wrist_link": 33
+   },
+   "time": 19.572006464004517
+  },
+  {
+   "seed": 100012,
+   "success": true,
+   "steps": 208,
+   "min_hull": -0.03177566951286771,
+   "min_surface": 1.5250918062595753e-05,
+   "n_hull_lt1cm": 84,
+   "n_surf_lt1cm": 84,
+   "n_surf_lt3mm": 81,
+   "n_surf_lt1p5mm": 80,
+   "surf_pairs": {
+    "left/gripper_link|right/gripper_link": 17,
+    "left/gripper_link|right/wrist_link": 58,
+    "left/gripper_link|right/lower_arm_link": 9
+   },
+   "time": 11.78384017944336
+  },
+  {
+   "seed": 100025,
+   "success": false,
+   "steps": 600,
+   "min_hull": 0.0037609988819496403,
+   "min_surface": 0.0038132861304353287,
+   "n_hull_lt1cm": 15,
+   "n_surf_lt1cm": 15,
+   "n_surf_lt3mm": 0,
+   "n_surf_lt1p5mm": 0,
+   "surf_pairs": {
+    "left/gripper_link|right/wrist_link": 15
+   },
+   "time": 19.668415546417236
+  }
+ ],
+ "wall_s": 21.00223708152771
+}

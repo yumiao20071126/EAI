@@ -1,0 +1,124 @@
+{
+ "args": {
+  "method": "teacher",
+  "ckpt": null,
+  "n_exec": null,
+  "task": "sort",
+  "condition": "nominal",
+  "max_steps": null,
+  "sheets": [],
+  "sheet_every": 20,
+  "tag": "conc_sort_teacher_nominal"
+ },
+ "episodes": [
+  {
+   "seed": 100012,
+   "success": true,
+   "steps": 84,
+   "min_hull": -0.021595646704004153,
+   "min_surface": 5.06577159650668e-05,
+   "n_hull_lt1cm": 24,
+   "n_surf_lt1cm": 24,
+   "n_surf_lt3mm": 22,
+   "n_surf_lt1p5mm": 21,
+   "surf_pairs": {
+    "left/gripper_link|right/wrist_link": 14,
+    "left/gripper_link|right/gripper_link": 10
+   },
+   "time": 1.0009572505950928
+  },
+  {
+   "seed": 100053,
+   "success": true,
+   "steps": 88,
+   "min_hull": -0.0056483662062872695,
+   "min_surface": 5.1343020742886995e-05,
+   "n_hull_lt1cm": 23,
+   "n_surf_lt1cm": 22,
+   "n_surf_lt3mm": 11,
+   "n_surf_lt1p5mm": 8,
+   "surf_pairs": {
+    "left/gripper_link|right/gripper_link": 11,
+    "left/gripper_link|right/wrist_link": 10,
+    "left/gripper_link|right/moving_jaw_so101_v1_link": 1
+   },
+   "time": 0.9578497409820557
+  },
+  {
+   "seed": 100070,
+   "success": true,
+   "steps": 88,
+   "min_hull": -0.017753730932535048,
+   "min_surface": 3.109772614163472e-05,
+   "n_hull_lt1cm": 25,
+   "n_surf_lt1cm": 25,
+   "n_surf_lt3mm": 24,
+   "n_surf_lt1p5mm": 23,
+   "surf_pairs": {
+    "left/gripper_link|right/gripper_link": 11,
+    "left/gripper_link|right/wrist_link": 14
+   },
+   "time": 1.0973408222198486
+  },
+  {
+   "seed": 100078,
+   "success": true,
+   "steps": 90,
+   "min_hull": 0.05,
+   "min_surface": null,
+   "n_hull_lt1cm": 0,
+   "n_surf_lt1cm": 0,
+   "n_surf_lt3mm": 0,
+   "n_surf_lt1p5mm": 0,
+   "surf_pairs": {},
+   "time": 0.722252607345581
+  },
+  {
+   "seed": 100082,
+   "success": true,
+   "steps": 86,
+   "min_hull": 0.02183791383728498,
+   "min_surface": null,
+   "n_hull_lt1cm": 0,
+   "n_surf_lt1cm": 0,
+   "n_surf_lt3mm": 0,
+   "n_surf_lt1p5mm": 0,
+   "surf_pairs": {},
+   "time": 0.6073002815246582
+  },
+  {
+   "seed": 100083,
+   "success": true,
+   "steps": 88,
+   "min_hull": -0.030177746525132068,
+   "min_surface": 3.911456269229631e-05,
+   "n_hull_lt1cm": 24,
+   "n_surf_lt1cm": 24,
+   "n_surf_lt3mm": 23,
+   "n_surf_lt1p5mm": 22,
+   "surf_pairs": {
+    "left/gripper_link|right/wrist_link": 15,
+    "left/gripper_link|right/gripper_link": 9
+   },
+   "time": 1.0972061157226562
+  },
+  {
+   "seed": 100096,
+   "success": true,
+   "steps": 87,
+   "min_hull": -0.03370079271266887,
+   "min_surface": 2.9141623966590975e-05,
+   "n_hull_lt1cm": 25,
+   "n_surf_lt1cm": 25,
+   "n_surf_lt3mm": 24,
+   "n_surf_lt1p5mm": 24,
+   "surf_pairs": {
+    "left/gripper_link|right/wrist_link": 17,
+    "left/gripper_link|right/gripper_link": 7,
+    "left/gripper_link|right/moving_jaw_so101_v1_link": 1
+   },
+   "time": 0.8939380645751953
+  }
+ ],
+ "wall_s": 2.4822897911071777
+}

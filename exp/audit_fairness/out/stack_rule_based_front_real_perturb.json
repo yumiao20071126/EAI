@@ -1,0 +1,1704 @@
+{
+ "tag": "stack_rule_based_front_real_perturb",
+ "args": {
+  "method": "rule_based_front",
+  "ckpt": null,
+  "n_exec": null,
+  "task": "stack",
+  "condition": "real_perturb",
+  "max_steps": null,
+  "sheets": [],
+  "sheet_every": 20,
+  "tag": "stack_rule_based_front_real_perturb"
+ },
+ "n": 30,
+ "errors": 0,
+ "successes": 21,
+ "eps_hull_pen": 0,
+ "eps_hull_lt1cm": 0,
+ "eps_box_pen": 0,
+ "eps_box_lt1cm": 0,
+ "wall_s": 29.212913751602173,
+ "episodes": [
+  {
+   "seed": 100000,
+   "success": true,
+   "steps": 175,
+   "time": 4.223796844482422,
+   "min_hull": 0.05,
+   "min_box": 0.05,
+   "n_hull_pen": 0,
+   "n_hull_lt1cm": 0,
+   "n_box_pen": 0,
+   "n_box_lt1cm": 0,
+   "close_pairs": {},
+   "pen_max_mm": {
+    "robot_cube": 1.52,
+    "cube_table": 0.16,
+    "cube_cube": 0.75,
+    "robot_table": 0.0
+   },
+   "vmax": {
+    "red": 0.21158806752035883,
+    "green": 0.0021826934329002494
+   },
+   "jump_max_m": {
+    "red": 0.01103448322468377,
+    "green": 3.835712500281631e-05
+   },
+   "min_bottom_z": {
+    "red": -0.00016987508312924296,
+    "green": -6.59522439309633e-05
+   },
+   "flight_vxy_max": {
+    "red": 0.0,
+    "green": 0.0
+   },
+   "flight_steps": {
+    "red": 0,
+    "green": 0
+   },
+   "last_touch_bottom_z": {
+    "red": 0.03174929417280761,
+    "green": null
+   },
+   "left_arm_max_dev_rad": 2.550473836571143e-07,
+   "final": {
+    "red": [
+     0.2237,
+     -0.4883,
+     0.0422
+    ],
+    "green": [
+     0.2225,
+     -0.4871,
+     0.014
+    ]
+   }
+  },
+  {
+   "seed": 100001,
+   "success": false,
+   "steps": 400,
+   "time": 8.235021114349365,
+   "min_hull": 0.05,
+   "min_box": 0.05,
+   "n_hull_pen": 0,
+   "n_hull_lt1cm": 0,
+   "n_box_pen": 0,
+   "n_box_lt1cm": 0,
+   "close_pairs": {},
+   "pen_max_mm": {
+    "robot_cube": 0.89,
+    "cube_table": 0.98,
+    "cube_cube": 0.0,
+    "robot_table": 0.0
+   },
+   "vmax": {
+    "red": 0.29908305461776064,
+    "green": 0.0003302480995017251
+   },
+   "jump_max_m": {
+    "red": 0.011843916921641296,
+    "green": 4.88180214039402e-06
+   },
+   "min_bottom_z": {
+    "red": -0.0008100018914055981,
+    "green": -1.3312698028795922e-05
+   },
+   "flight_vxy_max": {
+    "red": 0.0,
+    "green": 0.0
+   },
+   "flight_steps": {
+    "red": 0,
+    "green": 0
+   },
+   "last_touch_bottom_z": {
+    "red": 0.0004898337493810263,
+    "green": null
+   },
+   "left_arm_max_dev_rad": 7.276073714646003e-07,
+   "final": {
+    "red": [
+     0.2814,
+     -0.3953,
+     0.0151
+    ],
+    "green": [
+     0.2151,
+     -0.5044,
+     0.0149
+    ]
+   }
+  },
+  {
+   "seed": 100002,
+   "success": true,
+   "steps": 171,
+   "time": 4.183022499084473,
+   "min_hull": 0.05,
+   "min_box": 0.05,
+   "n_hull_pen": 0,
+   "n_hull_lt1cm": 0,
+   "n_box_pen": 0,
+   "n_box_lt1cm": 0,
+   "close_pairs": {},
+   "pen_max_mm": {
+    "robot_cube": 1.74,
+    "cube_table": 0.36,
+    "cube_cube": 0.12,
+    "robot_table": 0.0
+   },
+   "vmax": {
+    "red": 0.3486229222542918,
+    "green": 0.0024099438487668883
+   },
+   "jump_max_m": {
+    "red": 0.010980037994597014,
+    "green": 4.3085243200664534e-05
+   },
+   "min_bottom_z": {
+    "red": -0.0002270741792314724,
+    "green": -5.834461904956692e-05
+   },
+   "flight_vxy_max": {
+    "red": 0.0,
+    "green": 0.0
+   },
+   "flight_steps": {
+    "red": 0,
+    "green": 0
+   },
+   "last_touch_bottom_z": {
+    "red": 0.03165150750354997,
+    "green": null
+   },
+   "left_arm_max_dev_rad": 1.9085235836158176e-08,
+   "final": {
+    "red": [
+     0.2278,
+     -0.4447,
+     0.0472
+    ],
+    "green": [
+     0.2395,
+     -0.4504,
+     0.0158
+    ]
+   }
+  },
+  {
+   "seed": 100003,
+   "success": true,
+   "steps": 169,
+   "time": 4.079728126525879,
+   "min_hull": 0.05,
+   "min_box": 0.05,
+   "n_hull_pen": 0,
+   "n_hull_lt1cm": 0,
+   "n_box_pen": 0,
+   "n_box_lt1cm": 0,
+   "close_pairs": {},
+   "pen_max_mm": {
+    "robot_cube": 1.53,
+    "cube_table": 0.52,
+    "cube_cube": 0.62,
+    "robot_table": 0.0
+   },
+   "vmax": {
+    "red": 0.258473178401265,
+    "green": 0.019274103746827666
+   },
+   "jump_max_m": {
+    "red": 0.009692124955778812,
+    "green": 4.361266144198613e-05
+   },
+   "min_bottom_z": {
+    "red": -0.0005226471907679685,
+    "green": -8.286569657479058e-05
+   },
+   "flight_vxy_max": {
+    "red": 0.0,
+    "green": 0.0
+   },
+   "flight_steps": {
+    "red": 0,
+    "green": 0
+   },
+   "last_touch_bottom_z": {
+    "red": 0.031896986862495286,
+    "green": null
+   },
+   "left_arm_max_dev_rad": 1.934506348444387e-07,
+   "final": {
+    "red": [
+     0.288,
+     -0.5389,
+     0.0463
+    ],
+    "green": [
+     0.3014,
+     -0.5374,
+     0.0154
+    ]
+   }
+  },
+  {
+   "seed": 100004,
+   "success": true,
+   "steps": 172,
+   "time": 4.0613954067230225,
+   "min_hull": 0.05,
+   "min_box": 0.05,
+   "n_hull_pen": 0,
+   "n_hull_lt1cm": 0,
+   "n_box_pen": 0,
+   "n_box_lt1cm": 0,
+   "close_pairs": {},
+   "pen_max_mm": {
+    "robot_cube": 1.45,
+    "cube_table": 0.32,
+    "cube_cube": 0.27,
+    "robot_table": 0.0
+   },
+   "vmax": {
+    "red": 0.2607155475552918,
+    "green": 0.0024099438497565966
+   },
+   "jump_max_m": {
+    "red": 0.01130904598562021,
+    "green": 4.3085243208229535e-05
+   },
+   "min_bottom_z": {
+    "red": -0.00031621835097205356,
+    "green": -5.83451152832877e-05
+   },
+   "flight_vxy_max": {
+    "red": 0.0,
+    "green": 0.0
+   },
+   "flight_steps": {
+    "red": 0,
+    "green": 0
+   },
+   "last_touch_bottom_z": {
+    "red": 0.03160042258549055,
+    "green": null
+   },
+   "left_arm_max_dev_rad": 1.3197743564674624e-07,
+   "final": {
+    "red": [
+     0.2415,
+     -0.5249,
+     0.046
+    ],
+    "green": [
+     0.2433,
+     -0.5216,
+     0.0158
+    ]
+   }
+  },
+  {
+   "seed": 100005,
+   "success": true,
+   "steps": 185,
+   "time": 4.445401430130005,
+   "min_hull": 0.05,
+   "min_box": 0.05,
+   "n_hull_pen": 0,
+   "n_hull_lt1cm": 0,
+   "n_box_pen": 0,
+   "n_box_lt1cm": 0,
+   "close_pairs": {},
+   "pen_max_mm": {
+    "robot_cube": 1.27,
+    "cube_table": 0.1,
+    "cube_cube": 1.01,
+    "robot_table": 0.0
+   },
+   "vmax": {
+    "red": 0.12793837012723014,
+    "green": 0.005411294419902113
+   },
+   "jump_max_m": {
+    "red": 0.00884677393493581,
+    "green": 7.207546230290786e-05
+   },
+   "min_bottom_z": {
+    "red": -0.00010315689843566275,
+    "green": -0.00011693340696423624
+   },
+   "flight_vxy_max": {
+    "red": 0.0,
+    "green": 0.0
+   },
+   "flight_steps": {
+    "red": 0,
+    "green": 0
+   },
+   "last_touch_bottom_z": {
+    "red": 0.03370908066136234,
+    "green": null
+   },
+   "left_arm_max_dev_rad": 2.640257914521271e-07,
+   "final": {
+    "red": [
+     0.2162,
+     -0.4384,
+     0.0428
+    ],
+    "green": [
+     0.2147,
+     -0.4343,
+     0.0142
+    ]
+   }
+  },
+  {
+   "seed": 100006,
+   "success": false,
+   "steps": 400,
+   "time": 6.88299822807312,
+   "min_hull": 0.05,
+   "min_box": 0.05,
+   "n_hull_pen": 0,
+   "n_hull_lt1cm": 0,
+   "n_box_pen": 0,
+   "n_box_lt1cm": 0,
+   "close_pairs": {},
+   "pen_max_mm": {
+    "robot_cube": 1.4,
+    "cube_table": 0.82,
+    "cube_cube": 0.43,
+    "robot_table": 0.0
+   },
+   "vmax": {
+    "red": 0.58755594226342,
+    "green": 0.002469729357651677
+   },
+   "jump_max_m": {
+    "red": 0.02333194704462432,
+    "green": 4.734136620785123e-05
+   },
+   "min_bottom_z": {
+    "red": -0.0012166749707071128,
+    "green": -9.015479280762365e-05
+   },
+   "flight_vxy_max": {
+    "red": 0.1607732562253096,
+    "green": 0.0
+   },
+   "flight_steps": {
+    "red": 1,
+    "green": 0
+   },
+   "last_touch_bottom_z": {
+    "red": 0.02810458664434489,
+    "green": null
+   },
+   "left_arm_max_dev_rad": 2.8510017946459243e-07,
+   "final": {
+    "red": [
+     0.2286,
+     -0.5605,
+     0.015
+    ],
+    "green": [
+     0.2364,
+     -0.5222,
+     0.0147
+    ]
+   }
+  },
+  {
+   "seed": 100007,
+   "success": true,
+   "steps": 155,
+   "time": 2.824665069580078,
+   "min_hull": 0.05,
+   "min_box": 0.05,
+   "n_hull_pen": 0,
+   "n_hull_lt1cm": 0,
+   "n_box_pen": 0,
+   "n_box_lt1cm": 0,
+   "close_pairs": {},
+   "pen_max_mm": {
+    "robot_cube": 1.06,
+    "cube_table": 0.46,
+    "cube_cube": 1.15,
+    "robot_table": 0.0
+   },
+   "vmax": {
+    "red": 0.21762228665691655,
+    "green": 0.006178439601952689
+   },
+   "jump_max_m": {
+    "red": 0.011679213441822118,
+    "green": 0.00010378026342181123
+   },
+   "min_bottom_z": {
+    "red": -0.00045770616747154574,
+    "green": -0.0002031814135005222
+   },
+   "flight_vxy_max": {
+    "red": 0.0,
+    "green": 0.0
+   },
+   "flight_steps": {
+    "red": 0,
+    "green": 0
+   },
+   "last_touch_bottom_z": {
+    "red": 0.031684375482454716,
+    "green": null
+   },
+   "left_arm_max_dev_rad": 7.792488831981359e-08,
+   "final": {
+    "red": [
+     0.2439,
+     -0.4951,
+     0.0433
+    ],
+    "green": [
+     0.2547,
+     -0.4936,
+     0.0144
+    ]
+   }
+  },
+  {
+   "seed": 100008,
+   "success": false,
+   "steps": 400,
+   "time": 7.060652017593384,
+   "min_hull": 0.05,
+   "min_box": 0.05,
+   "n_hull_pen": 0,
+   "n_hull_lt1cm": 0,
+   "n_box_pen": 0,
+   "n_box_lt1cm": 0,
+   "close_pairs": {},
+   "pen_max_mm": {
+    "robot_cube": 1.36,
+    "cube_table": 0.67,
+    "cube_cube": 0.74,
+    "robot_table": 0.0
+   },
+   "vmax": {
+    "red": 0.5310685390093854,
+    "green": 0.002409943848605045
+   },
+   "jump_max_m": {
+    "red": 0.01664422218966937,
+    "green": 4.308524319941991e-05
+   },
+   "min_bottom_z": {
+    "red": -0.0006124837727510615,
+    "green": -5.834449909788639e-05
+   },
+   "flight_vxy_max": {
+    "red": 0.16862804679745558,
+    "green": 0.0
+   },
+   "flight_steps": {
+    "red": 1,
+    "green": 0
+   },
+   "last_touch_bottom_z": {
+    "red": 7.306419119540615e-05,
+    "green": null
+   },
+   "left_arm_max_dev_rad": 8.438792178377952e-07,
+   "final": {
+    "red": [
+     0.2906,
+     -0.4803,
+     0.0145
+    ],
+    "green": [
+     0.2776,
+     -0.4432,
+     0.0157
+    ]
+   }
+  },
+  {
+   "seed": 100009,
+   "success": true,
+   "steps": 161,
+   "time": 2.84543514251709,
+   "min_hull": 0.05,
+   "min_box": 0.05,
+   "n_hull_pen": 0,
+   "n_hull_lt1cm": 0,
+   "n_box_pen": 0,
+   "n_box_lt1cm": 0,
+   "close_pairs": {},
+   "pen_max_mm": {
+    "robot_cube": 1.8,
+    "cube_table": 0.11,
+    "cube_cube": 0.65,
+    "robot_table": 0.0
+   },
+   "vmax": {
+    "red": 0.1439982467945147,
+    "green": 0.002623450877992885
+   },
+   "jump_max_m": {
+    "red": 0.011181981902820848,
+    "green": 4.3085243471344057e-05
+   },
+   "min_bottom_z": {
+    "red": -0.0001116301702760638,
+    "green": -5.835094824583817e-05
+   },
+   "flight_vxy_max": {
+    "red": 0.0,
+    "green": 0.0
+   },
+   "flight_steps": {
+    "red": 0,
+    "green": 0
+   },
+   "last_touch_bottom_z": {
+    "red": 0.03256980030990024,
+    "green": null
+   },
+   "left_arm_max_dev_rad": 2.4316796953804953e-07,
+   "final": {
+    "red": [
+     0.2194,
+     -0.4876,
+     0.0449
+    ],
+    "green": [
+     0.2076,
+     -0.4929,
+     0.0147
+    ]
+   }
+  },
+  {
+   "seed": 100010,
+   "success": true,
+   "steps": 173,
+   "time": 3.063523054122925,
+   "min_hull": 0.05,
+   "min_box": 0.05,
+   "n_hull_pen": 0,
+   "n_hull_lt1cm": 0,
+   "n_box_pen": 0,
+   "n_box_lt1cm": 0,
+   "close_pairs": {},
+   "pen_max_mm": {
+    "robot_cube": 1.22,
+    "cube_table": 0.35,
+    "cube_cube": 0.83,
+    "robot_table": 0.0
+   },
+   "vmax": {
+    "red": 0.2664980071363744,
+    "green": 0.0024099438976699535
+   },
+   "jump_max_m": {
+    "red": 0.011360819176933516,
+    "green": 4.3085243569882e-05
+   },
+   "min_bottom_z": {
+    "red": -0.00037970511065320116,
+    "green": -5.834972905028289e-05
+   },
+   "flight_vxy_max": {
+    "red": 0.0,
+    "green": 0.0
+   },
+   "flight_steps": {
+    "red": 0,
+    "green": 0
+   },
+   "last_touch_bottom_z": {
+    "red": 0.03190151006707412,
+    "green": null
+   },
+   "left_arm_max_dev_rad": 2.3793436376706723e-07,
+   "final": {
+    "red": [
+     0.2196,
+     -0.5177,
+     0.0441
+    ],
+    "green": [
+     0.2214,
+     -0.5198,
+     0.0145
+    ]
+   }
+  },
+  {
+   "seed": 100011,
+   "success": true,
+   "steps": 158,
+   "time": 2.8905887603759766,
+   "min_hull": 0.05,
+   "min_box": 0.05,
+   "n_hull_pen": 0,
+   "n_hull_lt1cm": 0,
+   "n_box_pen": 0,
+   "n_box_lt1cm": 0,
+   "close_pairs": {},
+   "pen_max_mm": {
+    "robot_cube": 1.15,
+    "cube_table": 1.07,
+    "cube_cube": 0.49,
+    "robot_table": 0.0
+   },
+   "vmax": {
+    "red": 0.2349701215352558,
+    "green": 0.0024099438479219344
+   },
+   "jump_max_m": {
+    "red": 0.012163460332585509,
+    "green": 4.786236029141658e-05
+   },
+   "min_bottom_z": {
+    "red": -0.001029821042520954,
+    "green": -8.727530109348819e-05
+   },
+   "flight_vxy_max": {
+    "red": 0.0,
+    "green": 0.0
+   },
+   "flight_steps": {
+    "red": 0,
+    "green": 0
+   },
+   "last_touch_bottom_z": {
+    "red": 0.03381185983466933,
+    "green": null
+   },
+   "left_arm_max_dev_rad": 1.162730058901218e-07,
+   "final": {
+    "red": [
+     0.2945,
+     -0.4632,
+     0.0455
+    ],
+    "green": [
+     0.2973,
+     -0.4662,
+     0.0155
+    ]
+   }
+  },
+  {
+   "seed": 100012,
+   "success": true,
+   "steps": 174,
+   "time": 3.069152593612671,
+   "min_hull": 0.05,
+   "min_box": 0.05,
+   "n_hull_pen": 0,
+   "n_hull_lt1cm": 0,
+   "n_box_pen": 0,
+   "n_box_lt1cm": 0,
+   "close_pairs": {},
+   "pen_max_mm": {
+    "robot_cube": 1.65,
+    "cube_table": 0.64,
+    "cube_cube": 0.29,
+    "robot_table": 0.0
+   },
+   "vmax": {
+    "red": 0.23556628465743676,
+    "green": 0.02117525995421376
+   },
+   "jump_max_m": {
+    "red": 0.012144380431684535,
+    "green": 6.122598880517902e-05
+   },
+   "min_bottom_z": {
+    "red": -0.0007566073380505679,
+    "green": -5.834522762193303e-05
+   },
+   "flight_vxy_max": {
+    "red": 0.0,
+    "green": 0.0
+   },
+   "flight_steps": {
+    "red": 0,
+    "green": 0
+   },
+   "last_touch_bottom_z": {
+    "red": 0.03229240510864401,
+    "green": null
+   },
+   "left_arm_max_dev_rad": 8.004558305074738e-08,
+   "final": {
+    "red": [
+     0.2132,
+     -0.4277,
+     0.0436
+    ],
+    "green": [
+     0.2127,
+     -0.427,
+     0.0141
+    ]
+   }
+  },
+  {
+   "seed": 100013,
+   "success": true,
+   "steps": 184,
+   "time": 3.2502174377441406,
+   "min_hull": 0.05,
+   "min_box": 0.05,
+   "n_hull_pen": 0,
+   "n_hull_lt1cm": 0,
+   "n_box_pen": 0,
+   "n_box_lt1cm": 0,
+   "close_pairs": {},
+   "pen_max_mm": {
+    "robot_cube": 2.12,
+    "cube_table": 0.19,
+    "cube_cube": 0.15,
+    "robot_table": 0.0
+   },
+   "vmax": {
+    "red": 0.2508613737160606,
+    "green": 0.014149385060049225
+   },
+   "jump_max_m": {
+    "red": 0.009034033592517069,
+    "green": 0.00019968750893282697
+   },
+   "min_bottom_z": {
+    "red": -0.00018666887763205478,
+    "green": -0.00011511628601190531
+   },
+   "flight_vxy_max": {
+    "red": 0.014192084169833325,
+    "green": 0.0
+   },
+   "flight_steps": {
+    "red": 1,
+    "green": 0
+   },
+   "last_touch_bottom_z": {
+    "red": 0.02994358665509759,
+    "green": null
+   },
+   "left_arm_max_dev_rad": 1.6421897774954175e-07,
+   "final": {
+    "red": [
+     0.1923,
+     -0.4792,
+     0.0449
+    ],
+    "green": [
+     0.1927,
+     -0.4845,
+     0.015
+    ]
+   }
+  },
+  {
+   "seed": 100014,
+   "success": false,
+   "steps": 400,
+   "time": 7.281062364578247,
+   "min_hull": 0.05,
+   "min_box": 0.05,
+   "n_hull_pen": 0,
+   "n_hull_lt1cm": 0,
+   "n_box_pen": 0,
+   "n_box_lt1cm": 0,
+   "close_pairs": {},
+   "pen_max_mm": {
+    "robot_cube": 2.03,
+    "cube_table": 1.45,
+    "cube_cube": 0.31,
+    "robot_table": 0.0
+   },
+   "vmax": {
+    "red": 0.49849122823919295,
+    "green": 0.0029530460978438363
+   },
+   "jump_max_m": {
+    "red": 0.015451297246055833,
+    "green": 4.308524319542331e-05
+   },
+   "min_bottom_z": {
+    "red": -0.0012770432750168637,
+    "green": -5.834382169094855e-05
+   },
+   "flight_vxy_max": {
+    "red": 0.0,
+    "green": 0.0
+   },
+   "flight_steps": {
+    "red": 0,
+    "green": 0
+   },
+   "last_touch_bottom_z": {
+    "red": 0.0735560093523217,
+    "green": null
+   },
+   "left_arm_max_dev_rad": 4.1055885913188206e-07,
+   "final": {
+    "red": [
+     0.284,
+     -0.526,
+     0.0896
+    ],
+    "green": [
+     0.2734,
+     -0.5199,
+     0.0146
+    ]
+   }
+  },
+  {
+   "seed": 100015,
+   "success": true,
+   "steps": 194,
+   "time": 3.3056845664978027,
+   "min_hull": 0.05,
+   "min_box": 0.05,
+   "n_hull_pen": 0,
+   "n_hull_lt1cm": 0,
+   "n_box_pen": 0,
+   "n_box_lt1cm": 0,
+   "close_pairs": {},
+   "pen_max_mm": {
+    "robot_cube": 2.19,
+    "cube_table": 0.19,
+    "cube_cube": 0.13,
+    "robot_table": 0.0
+   },
+   "vmax": {
+    "red": 0.22590417170392096,
+    "green": 0.0003302480995015918
+   },
+   "jump_max_m": {
+    "red": 0.008873988160312853,
+    "green": 1.590315719099609e-05
+   },
+   "min_bottom_z": {
+    "red": -0.0001934112009734524,
+    "green": -3.556735820842323e-05
+   },
+   "flight_vxy_max": {
+    "red": 0.021126974592365174,
+    "green": 0.0
+   },
+   "flight_steps": {
+    "red": 1,
+    "green": 0
+   },
+   "last_touch_bottom_z": {
+    "red": 0.03335896765507471,
+    "green": null
+   },
+   "left_arm_max_dev_rad": 2.1343636436021995e-07,
+   "final": {
+    "red": [
+     0.215,
+     -0.5214,
+     0.0447
+    ],
+    "green": [
+     0.2192,
+     -0.528,
+     0.0148
+    ]
+   }
+  },
+  {
+   "seed": 100016,
+   "success": true,
+   "steps": 180,
+   "time": 3.2450602054595947,
+   "min_hull": 0.05,
+   "min_box": 0.05,
+   "n_hull_pen": 0,
+   "n_hull_lt1cm": 0,
+   "n_box_pen": 0,
+   "n_box_lt1cm": 0,
+   "close_pairs": {},
+   "pen_max_mm": {
+    "robot_cube": 1.62,
+    "cube_table": 0.37,
+    "cube_cube": 0.21,
+    "robot_table": 0.0
+   },
+   "vmax": {
+    "red": 0.24688168605576347,
+    "green": 0.00240994384862429
+   },
+   "jump_max_m": {
+    "red": 0.00890852190603085,
+    "green": 4.3085243199564476e-05
+   },
+   "min_bottom_z": {
+    "red": -0.0002659460412976714,
+    "green": -5.834451611153382e-05
+   },
+   "flight_vxy_max": {
+    "red": 0.04334138335667022,
+    "green": 0.0
+   },
+   "flight_steps": {
+    "red": 1,
+    "green": 0
+   },
+   "last_touch_bottom_z": {
+    "red": 0.03527192383888403,
+    "green": null
+   },
+   "left_arm_max_dev_rad": 1.7179101874376101e-07,
+   "final": {
+    "red": [
+     0.2889,
+     -0.4703,
+     0.0467
+    ],
+    "green": [
+     0.2847,
+     -0.4726,
+     0.0156
+    ]
+   }
+  },
+  {
+   "seed": 100017,
+   "success": false,
+   "steps": 400,
+   "time": 6.8030922412872314,
+   "min_hull": 0.05,
+   "min_box": 0.05,
+   "n_hull_pen": 0,
+   "n_hull_lt1cm": 0,
+   "n_box_pen": 0,
+   "n_box_lt1cm": 0,
+   "close_pairs": {},
+   "pen_max_mm": {
+    "robot_cube": 1.01,
+    "cube_table": 1.32,
+    "cube_cube": 0.0,
+    "robot_table": 0.0
+   },
+   "vmax": {
+    "red": 0.22578392838514122,
+    "green": 0.002409943882207444
+   },
+   "jump_max_m": {
+    "red": 0.010367163317387266,
+    "green": 4.308524345418269e-05
+   },
+   "min_bottom_z": {
+    "red": -0.001271012250769813,
+    "green": -5.835068447849513e-05
+   },
+   "flight_vxy_max": {
+    "red": 0.0,
+    "green": 0.0
+   },
+   "flight_steps": {
+    "red": 0,
+    "green": 0
+   },
+   "last_touch_bottom_z": {
+    "red": -0.00015089009118508453,
+    "green": null
+   },
+   "left_arm_max_dev_rad": 4.2419958390382817e-07,
+   "final": {
+    "red": [
+     0.2798,
+     -0.3913,
+     0.0157
+    ],
+    "green": [
+     0.2167,
+     -0.5127,
+     0.0149
+    ]
+   }
+  },
+  {
+   "seed": 100018,
+   "success": true,
+   "steps": 397,
+   "time": 7.206459283828735,
+   "min_hull": 0.05,
+   "min_box": 0.05,
+   "n_hull_pen": 0,
+   "n_hull_lt1cm": 0,
+   "n_box_pen": 0,
+   "n_box_lt1cm": 0,
+   "close_pairs": {},
+   "pen_max_mm": {
+    "robot_cube": 1.13,
+    "cube_table": 0.52,
+    "cube_cube": 0.8,
+    "robot_table": 0.0
+   },
+   "vmax": {
+    "red": 0.6598743564584238,
+    "green": 0.0024099439358412173
+   },
+   "jump_max_m": {
+    "red": 0.021872658289225952,
+    "green": 4.308524386044477e-05
+   },
+   "min_bottom_z": {
+    "red": -0.00045596879689535977,
+    "green": -5.835357942079837e-05
+   },
+   "flight_vxy_max": {
+    "red": 0.0,
+    "green": 0.0
+   },
+   "flight_steps": {
+    "red": 0,
+    "green": 0
+   },
+   "last_touch_bottom_z": {
+    "red": 0.03324071467997171,
+    "green": null
+   },
+   "left_arm_max_dev_rad": 5.977231740672551e-07,
+   "final": {
+    "red": [
+     0.2782,
+     -0.4841,
+     0.044
+    ],
+    "green": [
+     0.2773,
+     -0.4757,
+     0.0148
+    ]
+   }
+  },
+  {
+   "seed": 100019,
+   "success": false,
+   "steps": 400,
+   "time": 6.872499704360962,
+   "min_hull": 0.05,
+   "min_box": 0.05,
+   "n_hull_pen": 0,
+   "n_hull_lt1cm": 0,
+   "n_box_pen": 0,
+   "n_box_lt1cm": 0,
+   "close_pairs": {},
+   "pen_max_mm": {
+    "robot_cube": 1.17,
+    "cube_table": 1.87,
+    "cube_cube": 1.71,
+    "robot_table": 0.0
+   },
+   "vmax": {
+    "red": 0.41485222166344016,
+    "green": 0.03539230199051835
+   },
+   "jump_max_m": {
+    "red": 0.015396584007611624,
+    "green": 0.0013095901182073751
+   },
+   "min_bottom_z": {
+    "red": -0.0017819516053975814,
+    "green": -0.0007557102924090793
+   },
+   "flight_vxy_max": {
+    "red": 0.0,
+    "green": 0.0
+   },
+   "flight_steps": {
+    "red": 0,
+    "green": 0
+   },
+   "last_touch_bottom_z": {
+    "red": 0.027286308267072512,
+    "green": null
+   },
+   "left_arm_max_dev_rad": 4.878592798629455e-07,
+   "final": {
+    "red": [
+     0.1984,
+     -0.5092,
+     0.0141
+    ],
+    "green": [
+     0.2325,
+     -0.4783,
+     0.0153
+    ]
+   }
+  },
+  {
+   "seed": 100020,
+   "success": false,
+   "steps": 400,
+   "time": 7.022846221923828,
+   "min_hull": 0.05,
+   "min_box": 0.05,
+   "n_hull_pen": 0,
+   "n_hull_lt1cm": 0,
+   "n_box_pen": 0,
+   "n_box_lt1cm": 0,
+   "close_pairs": {},
+   "pen_max_mm": {
+    "robot_cube": 0.99,
+    "cube_table": 0.85,
+    "cube_cube": 1.47,
+    "robot_table": 0.0
+   },
+   "vmax": {
+    "red": 0.14921788509946837,
+    "green": 0.291830093328381
+   },
+   "jump_max_m": {
+    "red": 0.011294589310314785,
+    "green": 0.012437040583383454
+   },
+   "min_bottom_z": {
+    "red": -0.0008460763349729967,
+    "green": -0.0009634010653904977
+   },
+   "flight_vxy_max": {
+    "red": 0.0,
+    "green": 0.0
+   },
+   "flight_steps": {
+    "red": 0,
+    "green": 0
+   },
+   "last_touch_bottom_z": {
+    "red": 0.1606541457136249,
+    "green": 0.13721984042651522
+   },
+   "left_arm_max_dev_rad": 2.6909024053445307e-07,
+   "final": {
+    "red": [
+     0.2188,
+     -0.4659,
+     0.182
+    ],
+    "green": [
+     0.1988,
+     -0.4969,
+     0.1605
+    ]
+   }
+  },
+  {
+   "seed": 100021,
+   "success": true,
+   "steps": 316,
+   "time": 5.6115336418151855,
+   "min_hull": 0.05,
+   "min_box": 0.05,
+   "n_hull_pen": 0,
+   "n_hull_lt1cm": 0,
+   "n_box_pen": 0,
+   "n_box_lt1cm": 0,
+   "close_pairs": {},
+   "pen_max_mm": {
+    "robot_cube": 1.37,
+    "cube_table": 1.01,
+    "cube_cube": 0.17,
+    "robot_table": 0.0
+   },
+   "vmax": {
+    "red": 0.36234767621058694,
+    "green": 0.0080608099379039
+   },
+   "jump_max_m": {
+    "red": 0.013713473962107028,
+    "green": 7.295593288229407e-05
+   },
+   "min_bottom_z": {
+    "red": -0.0010053748988087061,
+    "green": -0.0001240449880252261
+   },
+   "flight_vxy_max": {
+    "red": 0.03253759563964721,
+    "green": 0.0
+   },
+   "flight_steps": {
+    "red": 1,
+    "green": 0
+   },
+   "last_touch_bottom_z": {
+    "red": 0.034975802257655404,
+    "green": null
+   },
+   "left_arm_max_dev_rad": 4.6596212466276654e-07,
+   "final": {
+    "red": [
+     0.3016,
+     -0.4478,
+     0.0429
+    ],
+    "green": [
+     0.2912,
+     -0.4518,
+     0.0141
+    ]
+   }
+  },
+  {
+   "seed": 100022,
+   "success": true,
+   "steps": 321,
+   "time": 5.626993179321289,
+   "min_hull": 0.05,
+   "min_box": 0.05,
+   "n_hull_pen": 0,
+   "n_hull_lt1cm": 0,
+   "n_box_pen": 0,
+   "n_box_lt1cm": 0,
+   "close_pairs": {},
+   "pen_max_mm": {
+    "robot_cube": 1.56,
+    "cube_table": 1.61,
+    "cube_cube": 0.14,
+    "robot_table": 0.0
+   },
+   "vmax": {
+    "red": 0.3703991656643259,
+    "green": 0.0024099438514796866
+   },
+   "jump_max_m": {
+    "red": 0.011991475786000377,
+    "green": 4.3085243221323654e-05
+   },
+   "min_bottom_z": {
+    "red": -0.0016140376047421735,
+    "green": -5.834580605139188e-05
+   },
+   "flight_vxy_max": {
+    "red": 0.012201595223488761,
+    "green": 0.0
+   },
+   "flight_steps": {
+    "red": 1,
+    "green": 0
+   },
+   "last_touch_bottom_z": {
+    "red": 0.03538407258730582,
+    "green": null
+   },
+   "left_arm_max_dev_rad": 2.802582983463253e-07,
+   "final": {
+    "red": [
+     0.2648,
+     -0.4388,
+     0.0465
+    ],
+    "green": [
+     0.2732,
+     -0.434,
+     0.0155
+    ]
+   }
+  },
+  {
+   "seed": 100023,
+   "success": true,
+   "steps": 176,
+   "time": 3.175712823867798,
+   "min_hull": 0.05,
+   "min_box": 0.05,
+   "n_hull_pen": 0,
+   "n_hull_lt1cm": 0,
+   "n_box_pen": 0,
+   "n_box_lt1cm": 0,
+   "close_pairs": {},
+   "pen_max_mm": {
+    "robot_cube": 1.54,
+    "cube_table": 0.1,
+    "cube_cube": 0.72,
+    "robot_table": 0.0
+   },
+   "vmax": {
+    "red": 0.12178406330260434,
+    "green": 0.00695161596336153
+   },
+   "jump_max_m": {
+    "red": 0.008915497756837972,
+    "green": 4.493593258591922e-05
+   },
+   "min_bottom_z": {
+    "red": -0.0001082289169154621,
+    "green": -8.141424007112111e-05
+   },
+   "flight_vxy_max": {
+    "red": 0.0,
+    "green": 0.0
+   },
+   "flight_steps": {
+    "red": 0,
+    "green": 0
+   },
+   "last_touch_bottom_z": {
+    "red": 0.03108792826887937,
+    "green": null
+   },
+   "left_arm_max_dev_rad": 7.176884730952793e-08,
+   "final": {
+    "red": [
+     0.2798,
+     -0.4805,
+     0.0451
+    ],
+    "green": [
+     0.2833,
+     -0.4727,
+     0.0155
+    ]
+   }
+  },
+  {
+   "seed": 100024,
+   "success": true,
+   "steps": 189,
+   "time": 3.3399300575256348,
+   "min_hull": 0.05,
+   "min_box": 0.05,
+   "n_hull_pen": 0,
+   "n_hull_lt1cm": 0,
+   "n_box_pen": 0,
+   "n_box_lt1cm": 0,
+   "close_pairs": {},
+   "pen_max_mm": {
+    "robot_cube": 1.01,
+    "cube_table": 0.49,
+    "cube_cube": 0.19,
+    "robot_table": 0.0
+   },
+   "vmax": {
+    "red": 0.1863047301687722,
+    "green": 0.0024099438484828034
+   },
+   "jump_max_m": {
+    "red": 0.012415208694478798,
+    "green": 4.308524319846391e-05
+   },
+   "min_bottom_z": {
+    "red": -0.00035776218973196904,
+    "green": -5.8344402821245214e-05
+   },
+   "flight_vxy_max": {
+    "red": 0.0,
+    "green": 0.0
+   },
+   "flight_steps": {
+    "red": 0,
+    "green": 0
+   },
+   "last_touch_bottom_z": {
+    "red": 0.031138007989171324,
+    "green": null
+   },
+   "left_arm_max_dev_rad": 1.801331113160387e-07,
+   "final": {
+    "red": [
+     0.2226,
+     -0.5426,
+     0.0453
+    ],
+    "green": [
+     0.2241,
+     -0.531,
+     0.0152
+    ]
+   }
+  },
+  {
+   "seed": 100025,
+   "success": true,
+   "steps": 185,
+   "time": 3.2338449954986572,
+   "min_hull": 0.05,
+   "min_box": 0.05,
+   "n_hull_pen": 0,
+   "n_hull_lt1cm": 0,
+   "n_box_pen": 0,
+   "n_box_lt1cm": 0,
+   "close_pairs": {},
+   "pen_max_mm": {
+    "robot_cube": 1.52,
+    "cube_table": 0.38,
+    "cube_cube": 0.55,
+    "robot_table": 0.0
+   },
+   "vmax": {
+    "red": 0.1552104086978989,
+    "green": 0.008345068900989985
+   },
+   "jump_max_m": {
+    "red": 0.013209106105424707,
+    "green": 0.0003921441446989424
+   },
+   "min_bottom_z": {
+    "red": -0.00037294420542816065,
+    "green": -0.00032121808812113177
+   },
+   "flight_vxy_max": {
+    "red": 0.0,
+    "green": 0.0
+   },
+   "flight_steps": {
+    "red": 0,
+    "green": 0
+   },
+   "last_touch_bottom_z": {
+    "red": 0.03064723146646436,
+    "green": null
+   },
+   "left_arm_max_dev_rad": 6.373299288320311e-08,
+   "final": {
+    "red": [
+     0.1966,
+     -0.5215,
+     0.0458
+    ],
+    "green": [
+     0.1963,
+     -0.52,
+     0.0154
+    ]
+   }
+  },
+  {
+   "seed": 100026,
+   "success": true,
+   "steps": 390,
+   "time": 6.747025489807129,
+   "min_hull": 0.05,
+   "min_box": 0.05,
+   "n_hull_pen": 0,
+   "n_hull_lt1cm": 0,
+   "n_box_pen": 0,
+   "n_box_lt1cm": 0,
+   "close_pairs": {},
+   "pen_max_mm": {
+    "robot_cube": 2.15,
+    "cube_table": 2.72,
+    "cube_cube": 0.18,
+    "robot_table": 0.0
+   },
+   "vmax": {
+    "red": 0.33704340977859126,
+    "green": 0.0024099438481142987
+   },
+   "jump_max_m": {
+    "red": 0.024568154795956053,
+    "green": 4.3085243195661944e-05
+   },
+   "min_bottom_z": {
+    "red": -0.0027539146810305667,
+    "green": -6.323686525132668e-05
+   },
+   "flight_vxy_max": {
+    "red": 0.18046729009433873,
+    "green": 0.0
+   },
+   "flight_steps": {
+    "red": 3,
+    "green": 0
+   },
+   "last_touch_bottom_z": {
+    "red": 0.03246837728879968,
+    "green": null
+   },
+   "left_arm_max_dev_rad": 1.9096880632396562e-07,
+   "final": {
+    "red": [
+     0.1858,
+     -0.4567,
+     0.0453
+    ],
+    "green": [
+     0.1882,
+     -0.4585,
+     0.0148
+    ]
+   }
+  },
+  {
+   "seed": 100027,
+   "success": true,
+   "steps": 210,
+   "time": 3.760112762451172,
+   "min_hull": 0.05,
+   "min_box": 0.05,
+   "n_hull_pen": 0,
+   "n_hull_lt1cm": 0,
+   "n_box_pen": 0,
+   "n_box_lt1cm": 0,
+   "close_pairs": {},
+   "pen_max_mm": {
+    "robot_cube": 1.55,
+    "cube_table": 0.56,
+    "cube_cube": 0.23,
+    "robot_table": 0.0
+   },
+   "vmax": {
+    "red": 0.2831727228646946,
+    "green": 0.002409943871548407
+   },
+   "jump_max_m": {
+    "red": 0.008918029052227263,
+    "green": 4.308524337204913e-05
+   },
+   "min_bottom_z": {
+    "red": -0.0005576580719829465,
+    "green": -0.00010714329959338534
+   },
+   "flight_vxy_max": {
+    "red": 0.0,
+    "green": 0.0
+   },
+   "flight_steps": {
+    "red": 0,
+    "green": 0
+   },
+   "last_touch_bottom_z": {
+    "red": 0.02830049841506864,
+    "green": null
+   },
+   "left_arm_max_dev_rad": 2.0183484927827067e-07,
+   "final": {
+    "red": [
+     0.2939,
+     -0.5041,
+     0.0435
+    ],
+    "green": [
+     0.2869,
+     -0.5014,
+     0.0142
+    ]
+   }
+  },
+  {
+   "seed": 100028,
+   "success": false,
+   "steps": 400,
+   "time": 6.629361867904663,
+   "min_hull": 0.05,
+   "min_box": 0.05,
+   "n_hull_pen": 0,
+   "n_hull_lt1cm": 0,
+   "n_box_pen": 0,
+   "n_box_lt1cm": 0,
+   "close_pairs": {},
+   "pen_max_mm": {
+    "robot_cube": 1.21,
+    "cube_table": 0.93,
+    "cube_cube": 0.0,
+    "robot_table": 0.0
+   },
+   "vmax": {
+    "red": 0.01438966337611892,
+    "green": 0.00033024809950158807
+   },
+   "jump_max_m": {
+    "red": 0.0013817614332564563,
+    "green": 4.88180214039402e-06
+   },
+   "min_bottom_z": {
+    "red": -0.0009210172437967915,
+    "green": -1.3312698032466597e-05
+   },
+   "flight_vxy_max": {
+    "red": 0.0,
+    "green": 0.0
+   },
+   "flight_steps": {
+    "red": 0,
+    "green": 0
+   },
+   "last_touch_bottom_z": {
+    "red": -2.651741182074438e-05,
+    "green": null
+   },
+   "left_arm_max_dev_rad": 4.7288343973939106e-07,
+   "final": {
+    "red": [
+     0.2492,
+     -0.42,
+     0.0158
+    ],
+    "green": [
+     0.206,
+     -0.5349,
+     0.0147
+    ]
+   }
+  },
+  {
+   "seed": 100029,
+   "success": false,
+   "steps": 400,
+   "time": 6.869395732879639,
+   "min_hull": 0.05,
+   "min_box": 0.05,
+   "n_hull_pen": 0,
+   "n_hull_lt1cm": 0,
+   "n_box_pen": 0,
+   "n_box_lt1cm": 0,
+   "close_pairs": {},
+   "pen_max_mm": {
+    "robot_cube": 2.03,
+    "cube_table": 2.22,
+    "cube_cube": 0.49,
+    "robot_table": 0.0
+   },
+   "vmax": {
+    "red": 0.6553336246620731,
+    "green": 0.0024099438731697426
+   },
+   "jump_max_m": {
+    "red": 0.022759392884878698,
+    "green": 4.3085243387314593e-05
+   },
+   "min_bottom_z": {
+    "red": -0.0022071942332074768,
+    "green": -8.31059953808784e-05
+   },
+   "flight_vxy_max": {
+    "red": 0.0,
+    "green": 0.0
+   },
+   "flight_steps": {
+    "red": 0,
+    "green": 0
+   },
+   "last_touch_bottom_z": {
+    "red": 0.03031315551429458,
+    "green": null
+   },
+   "left_arm_max_dev_rad": 1.0544604003293045e-06,
+   "final": {
+    "red": [
+     0.2784,
+     -0.5433,
+     0.0153
+    ],
+    "green": [
+     0.2854,
+     -0.5079,
+     0.0158
+    ]
+   }
+  }
+ ]
+}

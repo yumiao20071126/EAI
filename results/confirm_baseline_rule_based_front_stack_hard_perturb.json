@@ -1,0 +1,8773 @@
+{
+ "method": "rule_based_front",
+ "task": "stack",
+ "condition": "hard_perturb",
+ "seeds": [
+  100100,
+  100199
+ ],
+ "episodes": 100,
+ "successes": 17,
+ "success_rate": 0.17,
+ "avg_steps_success": 223.47058823529412,
+ "avg_steps_all": 369.99,
+ "train_info": {
+  "type": "rule-based (no training)",
+  "tuned_on_seeds": "[0, 50100) only, conditions nominal + real_perturb (hard_perturb never used for tuning)",
+  "method_overrides": {
+   "use_wrist": false,
+   "wrist_place_refine": false
+  },
+  "params": {
+   "look_d0": [
+    0.15,
+    0.13,
+    0.11
+   ],
+   "look_d1": [
+    0.1,
+    0.09,
+    0.08
+   ],
+   "look_recenter": 2,
+   "pre_h": 0.05,
+   "lift_h": 0.12,
+   "carry_h": 0.1,
+   "grasp_depth": 0.096,
+   "open_center_x": 0.019,
+   "use_wrist": false,
+   "wrist_max_dev": 0.06,
+   "max_tilt_deg": 45.0,
+   "joint_speed": 1.5,
+   "descend_speed": 0.1,
+   "gripper_open": 0.9,
+   "gripper_closed": -0.15,
+   "close_steps": 10,
+   "settle_max": 25,
+   "grasp_ok_thresh": 0.08,
+   "place_clear": 0.004,
+   "release_open": 0.45,
+   "max_attempts": 3,
+   "lift_speed": 0.18,
+   "sort_concurrent_sep": 0.08,
+   "wrist_place_refine": false
+  }
+ },
+ "failure_breakdown": {
+  "misplaced_on_table": 33,
+  "missed_grasp": 42,
+  "misplaced_on_green": 4,
+  "not_released_or_timeout": 3,
+  "success": 17,
+  "perception_miss": 1
+ },
+ "front_perception_err_cm": {
+  "median": 2.95,
+  "p90": 4.854000000000001,
+  "max": 7.75
+ },
+ "wrist_refine_err_cm": {
+  "median": null,
+  "p90": null
+ },
+ "notes": "Rule-based visual IK, front camera only (previous-team design): HSV segmentation + nominal-extrinsics back-projection, numeric IK, open-loop staged grasp/place; proprioceptive grasp check, front-camera re-detection/verification and retries kept. Uses only obs images + reported joint state; no privileged state. 480x640 images.",
+ "wall_time_s": 113.88465666770935,
+ "episodes_detail": [
+  {
+   "seed": 100100,
+   "success": false,
+   "steps": 400,
+   "wall": 6.849328279495239,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.001242465336073334,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     80,
+     "right: descend"
+    ],
+    [
+     97,
+     "right: close"
+    ],
+    [
+     113,
+     "right: lift"
+    ],
+    [
+     137,
+     "right: picked red gripper=-0.146 ok=False"
+    ],
+    [
+     194,
+     "right: pregrasp"
+    ],
+    [
+     262,
+     "right: descend"
+    ],
+    [
+     283,
+     "right: close"
+    ],
+    [
+     299,
+     "right: lift"
+    ],
+    [
+     323,
+     "right: picked red gripper=-0.153 ok=False"
+    ],
+    [
+     377,
+     "right: pregrasp"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 2.52,
+    "green": 2.37
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    -0.14567334949970245,
+    -0.15319299697875977
+   ],
+   "attempts": {
+    "right": 3
+   },
+   "final": {
+    "red": [
+     0.2769,
+     -0.4368,
+     0.0147
+    ],
+    "green": [
+     0.2453,
+     -0.469,
+     0.0141
+    ]
+   },
+   "category": "misplaced_on_table"
+  },
+  {
+   "seed": 100101,
+   "success": false,
+   "steps": 400,
+   "wall": 6.834781169891357,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.0001438469983468492,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     70,
+     "right: descend"
+    ],
+    [
+     91,
+     "right: close"
+    ],
+    [
+     107,
+     "right: lift"
+    ],
+    [
+     131,
+     "right: picked red gripper=-0.152 ok=False"
+    ],
+    [
+     195,
+     "right: pregrasp"
+    ],
+    [
+     247,
+     "right: descend"
+    ],
+    [
+     268,
+     "right: close"
+    ],
+    [
+     284,
+     "right: lift"
+    ],
+    [
+     308,
+     "right: picked red gripper=-0.151 ok=False"
+    ],
+    [
+     352,
+     "right: pregrasp"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 3.86,
+    "green": 3.41
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    -0.15174968540668488,
+    -0.15096355974674225
+   ],
+   "attempts": {
+    "right": 3
+   },
+   "final": {
+    "red": [
+     0.2501,
+     -0.5428,
+     0.0144
+    ],
+    "green": [
+     0.1985,
+     -0.5057,
+     0.0149
+    ]
+   },
+   "category": "misplaced_on_table"
+  },
+  {
+   "seed": 100102,
+   "success": false,
+   "steps": 400,
+   "wall": 6.869295358657837,
+   "ever_grasp": {
+    "red": false,
+    "green": false
+   },
+   "max_red_bottom": 0.0,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     48,
+     "right: descend"
+    ],
+    [
+     69,
+     "right: close"
+    ],
+    [
+     85,
+     "right: lift"
+    ],
+    [
+     109,
+     "right: picked red gripper=-0.129 ok=False"
+    ],
+    [
+     147,
+     "right: pregrasp"
+    ],
+    [
+     198,
+     "right: descend"
+    ],
+    [
+     219,
+     "right: close"
+    ],
+    [
+     237,
+     "right: lift"
+    ],
+    [
+     261,
+     "right: picked red gripper=-0.127 ok=False"
+    ],
+    [
+     313,
+     "right: pregrasp"
+    ],
+    [
+     358,
+     "right: descend"
+    ],
+    [
+     379,
+     "right: close"
+    ],
+    [
+     395,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 3.69,
+    "green": 3.63
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    -0.12894435226917267,
+    -0.12738178670406342
+   ],
+   "attempts": {
+    "right": 3
+   },
+   "final": {
+    "red": [
+     0.2014,
+     -0.4692,
+     0.0139
+    ],
+    "green": [
+     0.2533,
+     -0.4849,
+     0.0149
+    ]
+   },
+   "category": "missed_grasp"
+  },
+  {
+   "seed": 100103,
+   "success": false,
+   "steps": 400,
+   "wall": 6.8179590702056885,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.00019071723419717204,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     59,
+     "right: descend"
+    ],
+    [
+     80,
+     "right: close"
+    ],
+    [
+     96,
+     "right: lift"
+    ],
+    [
+     120,
+     "right: picked red gripper=-0.151 ok=False"
+    ],
+    [
+     166,
+     "right: pregrasp"
+    ],
+    [
+     230,
+     "right: descend"
+    ],
+    [
+     251,
+     "right: close"
+    ],
+    [
+     267,
+     "right: lift"
+    ],
+    [
+     291,
+     "right: picked red gripper=-0.158 ok=False"
+    ],
+    [
+     352,
+     "right: pregrasp"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 4.54,
+    "green": 4.84
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    -0.151004359126091,
+    -0.1582651436328888
+   ],
+   "attempts": {
+    "right": 3
+   },
+   "final": {
+    "red": [
+     0.2282,
+     -0.4339,
+     0.0142
+    ],
+    "green": [
+     0.23,
+     -0.512,
+     0.0149
+    ]
+   },
+   "category": "misplaced_on_table"
+  },
+  {
+   "seed": 100104,
+   "success": false,
+   "steps": 400,
+   "wall": 7.029290676116943,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.0988523374158583,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     82,
+     "right: descend"
+    ],
+    [
+     99,
+     "right: close"
+    ],
+    [
+     115,
+     "right: lift"
+    ],
+    [
+     139,
+     "right: picked red gripper=0.339 ok=True"
+    ],
+    [
+     139,
+     "stack: carry"
+    ],
+    [
+     170,
+     "stack: lower"
+    ],
+    [
+     246,
+     "verify: red@2s [ 0.2269915  -0.51256383] green [ 0.20349745 -0.50025962]"
+    ],
+    [
+     246,
+     "stack: red not on green -> retry"
+    ],
+    [
+     246,
+     "right: pregrasp"
+    ],
+    [
+     294,
+     "right: descend"
+    ],
+    [
+     316,
+     "right: close"
+    ],
+    [
+     332,
+     "right: lift"
+    ],
+    [
+     356,
+     "right: picked red gripper=-0.123 ok=False"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 1.3,
+    "green": 1.86
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.33852049708366394,
+    -0.1231551468372345
+   ],
+   "attempts": {
+    "right": 2
+   },
+   "final": {
+    "red": [
+     0.2092,
+     -0.5159,
+     0.0472
+    ],
+    "green": [
+     0.193,
+     -0.5094,
+     0.0161
+    ]
+   },
+   "category": "misplaced_on_green"
+  },
+  {
+   "seed": 100105,
+   "success": false,
+   "steps": 400,
+   "wall": 7.005137920379639,
+   "ever_grasp": {
+    "red": false,
+    "green": false
+   },
+   "max_red_bottom": 0.00010184054338742074,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     34,
+     "right: descend"
+    ],
+    [
+     55,
+     "right: close"
+    ],
+    [
+     71,
+     "right: lift"
+    ],
+    [
+     95,
+     "right: picked red gripper=-0.150 ok=False"
+    ],
+    [
+     128,
+     "right: pregrasp"
+    ],
+    [
+     184,
+     "right: descend"
+    ],
+    [
+     210,
+     "right: close"
+    ],
+    [
+     227,
+     "right: lift"
+    ],
+    [
+     251,
+     "right: picked red gripper=-0.147 ok=False"
+    ],
+    [
+     308,
+     "right: pregrasp"
+    ],
+    [
+     345,
+     "right: descend"
+    ],
+    [
+     366,
+     "right: close"
+    ],
+    [
+     382,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 5.37,
+    "green": 5.97
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    -0.15028800070285797,
+    -0.14705626666545868
+   ],
+   "attempts": {
+    "right": 3
+   },
+   "final": {
+    "red": [
+     0.1667,
+     -0.4152,
+     0.015
+    ],
+    "green": [
+     0.2303,
+     -0.5209,
+     0.0148
+    ]
+   },
+   "category": "missed_grasp"
+  },
+  {
+   "seed": 100106,
+   "success": false,
+   "steps": 400,
+   "wall": 6.9417290687561035,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.0005780667769796095,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     39,
+     "right: descend"
+    ],
+    [
+     61,
+     "right: close"
+    ],
+    [
+     77,
+     "right: lift"
+    ],
+    [
+     101,
+     "right: picked red gripper=-0.108 ok=False"
+    ],
+    [
+     138,
+     "right: pregrasp"
+    ],
+    [
+     180,
+     "right: descend"
+    ],
+    [
+     201,
+     "right: close"
+    ],
+    [
+     217,
+     "right: lift"
+    ],
+    [
+     241,
+     "right: picked red gripper=-0.107 ok=False"
+    ],
+    [
+     287,
+     "right: pregrasp"
+    ],
+    [
+     318,
+     "right: descend"
+    ],
+    [
+     339,
+     "right: close"
+    ],
+    [
+     355,
+     "right: lift"
+    ],
+    [
+     379,
+     "right: picked red gripper=-0.108 ok=False"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 2.51,
+    "green": 2.6
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    -0.10783243924379349,
+    -0.1066865622997284,
+    -0.1084446981549263
+   ],
+   "attempts": {
+    "right": 3
+   },
+   "final": {
+    "red": [
+     0.1967,
+     -0.5196,
+     0.0149
+    ],
+    "green": [
+     0.2283,
+     -0.4287,
+     0.0136
+    ]
+   },
+   "category": "misplaced_on_table"
+  },
+  {
+   "seed": 100107,
+   "success": false,
+   "steps": 400,
+   "wall": 6.811565160751343,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.10051085360500643,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     84,
+     "right: descend"
+    ],
+    [
+     105,
+     "right: close"
+    ],
+    [
+     121,
+     "right: lift"
+    ],
+    [
+     145,
+     "right: picked red gripper=0.120 ok=True"
+    ],
+    [
+     145,
+     "stack: carry"
+    ],
+    [
+     217,
+     "stack: lower"
+    ],
+    [
+     303,
+     "verify: red@2s [ 0.23640544 -0.57798103] green [ 0.2585068  -0.54187699]"
+    ],
+    [
+     303,
+     "stack: red not on green -> retry"
+    ],
+    [
+     303,
+     "right: pregrasp"
+    ],
+    [
+     358,
+     "right: descend"
+    ],
+    [
+     379,
+     "right: close"
+    ],
+    [
+     395,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 1.53,
+    "green": 1.85
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.12039214372634888
+   ],
+   "attempts": {
+    "right": 2
+   },
+   "final": {
+    "red": [
+     0.2244,
+     -0.581,
+     0.0178
+    ],
+    "green": [
+     0.277,
+     -0.5408,
+     0.016
+    ]
+   },
+   "category": "not_released_or_timeout"
+  },
+  {
+   "seed": 100108,
+   "success": false,
+   "steps": 400,
+   "wall": 7.019284248352051,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.07970139914389898,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     45,
+     "right: descend"
+    ],
+    [
+     66,
+     "right: close"
+    ],
+    [
+     82,
+     "right: lift"
+    ],
+    [
+     106,
+     "right: picked red gripper=-0.125 ok=False"
+    ],
+    [
+     142,
+     "right: pregrasp"
+    ],
+    [
+     204,
+     "right: descend"
+    ],
+    [
+     225,
+     "right: close"
+    ],
+    [
+     241,
+     "right: lift"
+    ],
+    [
+     265,
+     "right: picked red gripper=0.193 ok=True"
+    ],
+    [
+     265,
+     "stack: carry"
+    ],
+    [
+     311,
+     "stack: lower"
+    ],
+    [
+     399,
+     "verify: red@2s [ 0.28366912 -0.50453304] green [ 0.29008339 -0.47188121]"
+    ],
+    [
+     399,
+     "stack: red not on green -> retry"
+    ],
+    [
+     399,
+     "right: pregrasp"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 2.97,
+    "green": 2.87
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    -0.12496836483478546,
+    0.19264176487922668
+   ],
+   "attempts": {
+    "right": 3
+   },
+   "final": {
+    "red": [
+     0.2996,
+     -0.4931,
+     0.015
+    ],
+    "green": [
+     0.306,
+     -0.4475,
+     0.0139
+    ]
+   },
+   "category": "misplaced_on_table"
+  },
+  {
+   "seed": 100109,
+   "success": false,
+   "steps": 400,
+   "wall": 7.581615447998047,
+   "ever_grasp": {
+    "red": false,
+    "green": false
+   },
+   "max_red_bottom": 0.0,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     84,
+     "right: descend"
+    ],
+    [
+     90,
+     "right: close"
+    ],
+    [
+     106,
+     "right: lift"
+    ],
+    [
+     130,
+     "right: picked red gripper=-0.150 ok=False"
+    ],
+    [
+     194,
+     "right: pregrasp"
+    ],
+    [
+     276,
+     "right: descend"
+    ],
+    [
+     287,
+     "right: close"
+    ],
+    [
+     303,
+     "right: lift"
+    ],
+    [
+     327,
+     "right: picked red gripper=-0.150 ok=False"
+    ],
+    [
+     394,
+     "right: pregrasp"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 5.2,
+    "green": 4.92
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    -0.1496816873550415,
+    -0.1496938318014145
+   ],
+   "attempts": {
+    "right": 3
+   },
+   "final": {
+    "red": [
+     0.2949,
+     -0.5378,
+     0.0159
+    ],
+    "green": [
+     0.2703,
+     -0.4928,
+     0.0159
+    ]
+   },
+   "category": "missed_grasp"
+  },
+  {
+   "seed": 100110,
+   "success": false,
+   "steps": 400,
+   "wall": 6.9781999588012695,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.09903517012010635,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     24,
+     "right: descend"
+    ],
+    [
+     45,
+     "right: close"
+    ],
+    [
+     61,
+     "right: lift"
+    ],
+    [
+     85,
+     "right: picked red gripper=0.118 ok=True"
+    ],
+    [
+     85,
+     "stack: carry"
+    ],
+    [
+     134,
+     "stack: lower"
+    ],
+    [
+     223,
+     "verify: red@2s [ 0.24645099 -0.42588621] green [ 0.28328316 -0.45822648]"
+    ],
+    [
+     223,
+     "stack: red not on green -> retry"
+    ],
+    [
+     223,
+     "right: pregrasp"
+    ],
+    [
+     277,
+     "right: descend"
+    ],
+    [
+     298,
+     "right: close"
+    ],
+    [
+     314,
+     "right: lift"
+    ],
+    [
+     338,
+     "right: picked red gripper=-0.151 ok=False"
+    ],
+    [
+     386,
+     "right: pregrasp"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 2.95,
+    "green": 2.3
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.1175876259803772,
+    -0.15117450058460236
+   ],
+   "attempts": {
+    "right": 3
+   },
+   "final": {
+    "red": [
+     0.2714,
+     -0.4408,
+     0.0142
+    ],
+    "green": [
+     0.3055,
+     -0.4614,
+     0.016
+    ]
+   },
+   "category": "misplaced_on_table"
+  },
+  {
+   "seed": 100111,
+   "success": false,
+   "steps": 400,
+   "wall": 7.55491042137146,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.0,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     80,
+     "right: descend"
+    ],
+    [
+     97,
+     "right: close"
+    ],
+    [
+     113,
+     "right: lift"
+    ],
+    [
+     137,
+     "right: picked red gripper=-0.121 ok=False"
+    ],
+    [
+     196,
+     "right: pregrasp"
+    ],
+    [
+     278,
+     "right: descend"
+    ],
+    [
+     284,
+     "right: close"
+    ],
+    [
+     300,
+     "right: lift"
+    ],
+    [
+     324,
+     "right: picked red gripper=-0.120 ok=False"
+    ],
+    [
+     397,
+     "right: pregrasp"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 3.61,
+    "green": 3.16
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    -0.12110036611557007,
+    -0.12049641460180283
+   ],
+   "attempts": {
+    "right": 3
+   },
+   "final": {
+    "red": [
+     0.2868,
+     -0.542,
+     0.0144
+    ],
+    "green": [
+     0.2882,
+     -0.4403,
+     0.0143
+    ]
+   },
+   "category": "misplaced_on_table"
+  },
+  {
+   "seed": 100112,
+   "success": false,
+   "steps": 400,
+   "wall": 7.285737991333008,
+   "ever_grasp": {
+    "red": false,
+    "green": false
+   },
+   "max_red_bottom": 0.0,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     55,
+     "right: descend"
+    ],
+    [
+     76,
+     "right: close"
+    ],
+    [
+     94,
+     "right: lift"
+    ],
+    [
+     118,
+     "right: picked red gripper=-0.149 ok=False"
+    ],
+    [
+     161,
+     "right: pregrasp"
+    ],
+    [
+     207,
+     "right: descend"
+    ],
+    [
+     228,
+     "right: close"
+    ],
+    [
+     244,
+     "right: lift"
+    ],
+    [
+     268,
+     "right: picked red gripper=-0.151 ok=False"
+    ],
+    [
+     309,
+     "right: pregrasp"
+    ],
+    [
+     355,
+     "right: descend"
+    ],
+    [
+     376,
+     "right: close"
+    ],
+    [
+     392,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 4.8,
+    "green": 4.17
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    -0.14937761425971985,
+    -0.15088914334774017
+   ],
+   "attempts": {
+    "right": 3
+   },
+   "final": {
+    "red": [
+     0.2412,
+     -0.4165,
+     0.0225
+    ],
+    "green": [
+     0.2097,
+     -0.5384,
+     0.014
+    ]
+   },
+   "category": "missed_grasp"
+  },
+  {
+   "seed": 100113,
+   "success": true,
+   "steps": 310,
+   "wall": 5.448133230209351,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.10081872885737225,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     34,
+     "right: descend"
+    ],
+    [
+     55,
+     "right: close"
+    ],
+    [
+     71,
+     "right: lift"
+    ],
+    [
+     95,
+     "right: picked red gripper=-0.149 ok=False"
+    ],
+    [
+     123,
+     "right: pregrasp"
+    ],
+    [
+     181,
+     "right: descend"
+    ],
+    [
+     203,
+     "right: close"
+    ],
+    [
+     219,
+     "right: lift"
+    ],
+    [
+     243,
+     "right: picked red gripper=0.176 ok=True"
+    ],
+    [
+     243,
+     "stack: carry"
+    ],
+    [
+     281,
+     "stack: lower"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.7,
+    "green": 0.41
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    -0.1493212878704071,
+    0.17648161947727203
+   ],
+   "attempts": {
+    "right": 2
+   },
+   "final": {
+    "red": [
+     0.2865,
+     -0.4758,
+     0.0434
+    ],
+    "green": [
+     0.2912,
+     -0.4837,
+     0.0141
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100114,
+   "success": true,
+   "steps": 184,
+   "wall": 3.3537442684173584,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.09839936314803752,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     38,
+     "right: descend"
+    ],
+    [
+     59,
+     "right: close"
+    ],
+    [
+     75,
+     "right: lift"
+    ],
+    [
+     99,
+     "right: picked red gripper=0.308 ok=True"
+    ],
+    [
+     99,
+     "stack: carry"
+    ],
+    [
+     147,
+     "stack: lower"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 1.49,
+    "green": 1.74
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.3081219792366028
+   ],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.3004,
+     -0.4762,
+     0.0452
+    ],
+    "green": [
+     0.2973,
+     -0.4766,
+     0.0144
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100115,
+   "success": false,
+   "steps": 400,
+   "wall": 6.872132778167725,
+   "ever_grasp": {
+    "red": false,
+    "green": false
+   },
+   "max_red_bottom": 0.0,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     32,
+     "right: descend"
+    ],
+    [
+     54,
+     "right: close"
+    ],
+    [
+     70,
+     "right: lift"
+    ],
+    [
+     94,
+     "right: picked red gripper=-0.144 ok=False"
+    ],
+    [
+     124,
+     "right: pregrasp"
+    ],
+    [
+     178,
+     "right: descend"
+    ],
+    [
+     199,
+     "right: close"
+    ],
+    [
+     215,
+     "right: lift"
+    ],
+    [
+     239,
+     "right: picked red gripper=-0.145 ok=False"
+    ],
+    [
+     294,
+     "right: pregrasp"
+    ],
+    [
+     324,
+     "right: descend"
+    ],
+    [
+     346,
+     "right: close"
+    ],
+    [
+     362,
+     "right: lift"
+    ],
+    [
+     386,
+     "right: picked red gripper=-0.155 ok=False"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 3.7,
+    "green": 3.8
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    -0.14390011131763458,
+    -0.14511986076831818,
+    -0.15508030354976654
+   ],
+   "attempts": {
+    "right": 3
+   },
+   "final": {
+    "red": [
+     0.2053,
+     -0.5136,
+     0.0148
+    ],
+    "green": [
+     0.2428,
+     -0.4418,
+     0.0159
+    ]
+   },
+   "category": "missed_grasp"
+  },
+  {
+   "seed": 100116,
+   "success": false,
+   "steps": 400,
+   "wall": 6.7739527225494385,
+   "ever_grasp": {
+    "red": false,
+    "green": false
+   },
+   "max_red_bottom": 0.0,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     51,
+     "right: descend"
+    ],
+    [
+     72,
+     "right: close"
+    ],
+    [
+     88,
+     "right: lift"
+    ],
+    [
+     112,
+     "right: picked red gripper=-0.151 ok=False"
+    ],
+    [
+     153,
+     "right: pregrasp"
+    ],
+    [
+     211,
+     "right: descend"
+    ],
+    [
+     232,
+     "right: close"
+    ],
+    [
+     248,
+     "right: lift"
+    ],
+    [
+     272,
+     "right: picked red gripper=-0.146 ok=False"
+    ],
+    [
+     328,
+     "right: pregrasp"
+    ],
+    [
+     376,
+     "right: descend"
+    ],
+    [
+     397,
+     "right: close"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 3.01,
+    "green": 3.42
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    -0.15089404582977295,
+    -0.14605115354061127
+   ],
+   "attempts": {
+    "right": 3
+   },
+   "final": {
+    "red": [
+     0.2672,
+     -0.4912,
+     0.0161
+    ],
+    "green": [
+     0.2541,
+     -0.5275,
+     0.014
+    ]
+   },
+   "category": "missed_grasp"
+  },
+  {
+   "seed": 100117,
+   "success": false,
+   "steps": 400,
+   "wall": 6.74226188659668,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.00022754017673384114,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     70,
+     "right: descend"
+    ],
+    [
+     91,
+     "right: close"
+    ],
+    [
+     107,
+     "right: lift"
+    ],
+    [
+     131,
+     "right: picked red gripper=-0.128 ok=False"
+    ],
+    [
+     184,
+     "right: pregrasp"
+    ],
+    [
+     257,
+     "right: descend"
+    ],
+    [
+     278,
+     "right: close"
+    ],
+    [
+     294,
+     "right: lift"
+    ],
+    [
+     318,
+     "right: picked red gripper=-0.125 ok=False"
+    ],
+    [
+     380,
+     "right: pregrasp"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 2.93,
+    "green": 3.18
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    -0.12767396867275238,
+    -0.1254517138004303
+   ],
+   "attempts": {
+    "right": 3
+   },
+   "final": {
+    "red": [
+     0.2605,
+     -0.404,
+     0.0154
+    ],
+    "green": [
+     0.2919,
+     -0.4569,
+     0.0141
+    ]
+   },
+   "category": "misplaced_on_table"
+  },
+  {
+   "seed": 100118,
+   "success": false,
+   "steps": 400,
+   "wall": 7.25747275352478,
+   "ever_grasp": {
+    "red": false,
+    "green": false
+   },
+   "max_red_bottom": 0.0,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     84,
+     "right: descend"
+    ],
+    [
+     90,
+     "right: close"
+    ],
+    [
+     106,
+     "right: lift"
+    ],
+    [
+     130,
+     "right: picked red gripper=-0.152 ok=False"
+    ],
+    [
+     192,
+     "right: pregrasp"
+    ],
+    [
+     274,
+     "right: descend"
+    ],
+    [
+     288,
+     "right: close"
+    ],
+    [
+     307,
+     "right: lift"
+    ],
+    [
+     331,
+     "right: picked red gripper=-0.153 ok=False"
+    ],
+    [
+     391,
+     "right: pregrasp"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 3.86,
+    "green": 3.21
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    -0.15226395428180695,
+    -0.1525358408689499
+   ],
+   "attempts": {
+    "right": 3
+   },
+   "final": {
+    "red": [
+     0.299,
+     -0.4391,
+     0.016
+    ],
+    "green": [
+     0.2193,
+     -0.4335,
+     0.0147
+    ]
+   },
+   "category": "missed_grasp"
+  },
+  {
+   "seed": 100119,
+   "success": false,
+   "steps": 400,
+   "wall": 6.758731365203857,
+   "ever_grasp": {
+    "red": false,
+    "green": false
+   },
+   "max_red_bottom": 0.0,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     64,
+     "right: descend"
+    ],
+    [
+     85,
+     "right: close"
+    ],
+    [
+     101,
+     "right: lift"
+    ],
+    [
+     125,
+     "right: picked red gripper=-0.126 ok=False"
+    ],
+    [
+     176,
+     "right: pregrasp"
+    ],
+    [
+     221,
+     "right: descend"
+    ],
+    [
+     242,
+     "right: close"
+    ],
+    [
+     258,
+     "right: lift"
+    ],
+    [
+     282,
+     "right: picked red gripper=-0.127 ok=False"
+    ],
+    [
+     318,
+     "right: pregrasp"
+    ],
+    [
+     366,
+     "right: descend"
+    ],
+    [
+     387,
+     "right: close"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 3.23,
+    "green": 3.36
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    -0.12635602056980133,
+    -0.12739227712154388
+   ],
+   "attempts": {
+    "right": 3
+   },
+   "final": {
+    "red": [
+     0.26,
+     -0.4287,
+     0.0154
+    ],
+    "green": [
+     0.3086,
+     -0.5124,
+     0.0163
+    ]
+   },
+   "category": "missed_grasp"
+  },
+  {
+   "seed": 100120,
+   "success": false,
+   "steps": 400,
+   "wall": 6.703238487243652,
+   "ever_grasp": {
+    "red": false,
+    "green": false
+   },
+   "max_red_bottom": 0.0,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     70,
+     "right: descend"
+    ],
+    [
+     99,
+     "right: close"
+    ],
+    [
+     115,
+     "right: lift"
+    ],
+    [
+     139,
+     "right: picked red gripper=-0.142 ok=False"
+    ],
+    [
+     203,
+     "right: pregrasp"
+    ],
+    [
+     254,
+     "right: descend"
+    ],
+    [
+     275,
+     "right: close"
+    ],
+    [
+     291,
+     "right: lift"
+    ],
+    [
+     315,
+     "right: picked red gripper=-0.145 ok=False"
+    ],
+    [
+     357,
+     "right: pregrasp"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 4.16,
+    "green": 4.03
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    -0.14200066030025482,
+    -0.14468972384929657
+   ],
+   "attempts": {
+    "right": 3
+   },
+   "final": {
+    "red": [
+     0.2669,
+     -0.4742,
+     0.0152
+    ],
+    "green": [
+     0.1922,
+     -0.4281,
+     0.0136
+    ]
+   },
+   "category": "missed_grasp"
+  },
+  {
+   "seed": 100121,
+   "success": false,
+   "steps": 400,
+   "wall": 7.38751745223999,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.0962439892673577,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     60,
+     "right: descend"
+    ],
+    [
+     81,
+     "right: close"
+    ],
+    [
+     97,
+     "right: lift"
+    ],
+    [
+     121,
+     "right: picked red gripper=0.126 ok=True"
+    ],
+    [
+     121,
+     "stack: carry"
+    ],
+    [
+     153,
+     "stack: lower"
+    ],
+    [
+     233,
+     "verify: red@2s [ 0.31678981 -0.3995849 ] green [ 0.30402626 -0.44223773]"
+    ],
+    [
+     233,
+     "stack: red not on green -> retry"
+    ],
+    [
+     233,
+     "right: pregrasp"
+    ],
+    [
+     313,
+     "right: descend"
+    ],
+    [
+     327,
+     "right: close"
+    ],
+    [
+     343,
+     "right: lift"
+    ],
+    [
+     367,
+     "right: picked red gripper=0.154 ok=True"
+    ],
+    [
+     367,
+     "stack: carry"
+    ],
+    [
+     377,
+     "stack: lower"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 3.07,
+    "green": 3.18
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.12631641328334808,
+    0.15419146418571472
+   ],
+   "attempts": {
+    "right": 2
+   },
+   "final": {
+    "red": [
+     0.2995,
+     -0.4624,
+     0.0451
+    ],
+    "green": [
+     0.3097,
+     -0.4734,
+     0.0147
+    ]
+   },
+   "category": "misplaced_on_green"
+  },
+  {
+   "seed": 100122,
+   "success": false,
+   "steps": 400,
+   "wall": 6.753873348236084,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 2.432272756828016e-05,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     64,
+     "right: descend"
+    ],
+    [
+     85,
+     "right: close"
+    ],
+    [
+     101,
+     "right: lift"
+    ],
+    [
+     125,
+     "right: picked red gripper=-0.156 ok=False"
+    ],
+    [
+     176,
+     "right: pregrasp"
+    ],
+    [
+     235,
+     "right: descend"
+    ],
+    [
+     256,
+     "right: close"
+    ],
+    [
+     272,
+     "right: lift"
+    ],
+    [
+     296,
+     "right: picked red gripper=-0.146 ok=False"
+    ],
+    [
+     344,
+     "right: pregrasp"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 2.01,
+    "green": 2.22
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    -0.1563899666070938,
+    -0.14593233168125153
+   ],
+   "attempts": {
+    "right": 3
+   },
+   "final": {
+    "red": [
+     0.2853,
+     -0.5203,
+     0.0148
+    ],
+    "green": [
+     0.222,
+     -0.4978,
+     0.0135
+    ]
+   },
+   "category": "misplaced_on_table"
+  },
+  {
+   "seed": 100123,
+   "success": false,
+   "steps": 400,
+   "wall": 7.257975816726685,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.10164937489273296,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     51,
+     "right: descend"
+    ],
+    [
+     72,
+     "right: close"
+    ],
+    [
+     88,
+     "right: lift"
+    ],
+    [
+     112,
+     "right: picked red gripper=0.122 ok=True"
+    ],
+    [
+     112,
+     "stack: carry"
+    ],
+    [
+     133,
+     "stack: lower"
+    ],
+    [
+     201,
+     "verify: red@2s [ 0.15397803 -0.43842111] green [ 0.17178548 -0.4711979 ]"
+    ],
+    [
+     201,
+     "stack: red not on green -> retry"
+    ],
+    [
+     201,
+     "right: pregrasp"
+    ],
+    [
+     283,
+     "right: descend"
+    ],
+    [
+     304,
+     "right: close"
+    ],
+    [
+     320,
+     "right: lift"
+    ],
+    [
+     345,
+     "right: picked red gripper=0.096 ok=True"
+    ],
+    [
+     345,
+     "stack: carry"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 2.24,
+    "green": 2.57
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.12176825851202011,
+    0.09640637785196304
+   ],
+   "attempts": {
+    "right": 2
+   },
+   "final": {
+    "red": [
+     0.1672,
+     -0.4653,
+     0.0731
+    ],
+    "green": [
+     0.1982,
+     -0.4894,
+     0.0144
+    ]
+   },
+   "category": "not_released_or_timeout"
+  },
+  {
+   "seed": 100124,
+   "success": false,
+   "steps": 400,
+   "wall": 6.693371772766113,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.0,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     56,
+     "right: descend"
+    ],
+    [
+     77,
+     "right: close"
+    ],
+    [
+     93,
+     "right: lift"
+    ],
+    [
+     118,
+     "right: picked red gripper=-0.150 ok=False"
+    ],
+    [
+     163,
+     "right: pregrasp"
+    ],
+    [
+     214,
+     "right: descend"
+    ],
+    [
+     235,
+     "right: close"
+    ],
+    [
+     251,
+     "right: lift"
+    ],
+    [
+     275,
+     "right: picked red gripper=-0.149 ok=False"
+    ],
+    [
+     317,
+     "right: pregrasp"
+    ],
+    [
+     399,
+     "right: descend"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 4.2,
+    "green": 3.9
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    -0.1495220959186554,
+    -0.14902552962303162
+   ],
+   "attempts": {
+    "right": 3
+   },
+   "final": {
+    "red": [
+     0.2097,
+     -0.5258,
+     0.0148
+    ],
+    "green": [
+     0.3054,
+     -0.4239,
+     0.0139
+    ]
+   },
+   "category": "misplaced_on_table"
+  },
+  {
+   "seed": 100125,
+   "success": false,
+   "steps": 400,
+   "wall": 7.172718286514282,
+   "ever_grasp": {
+    "red": false,
+    "green": false
+   },
+   "max_red_bottom": 8.975656068576851e-05,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     74,
+     "right: descend"
+    ],
+    [
+     95,
+     "right: close"
+    ],
+    [
+     111,
+     "right: lift"
+    ],
+    [
+     135,
+     "right: picked red gripper=-0.143 ok=False"
+    ],
+    [
+     201,
+     "right: pregrasp"
+    ],
+    [
+     233,
+     "right: descend"
+    ],
+    [
+     262,
+     "right: close"
+    ],
+    [
+     278,
+     "right: lift"
+    ],
+    [
+     302,
+     "right: picked red gripper=-0.140 ok=False"
+    ],
+    [
+     331,
+     "right: pregrasp"
+    ],
+    [
+     395,
+     "right: descend"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 3.82,
+    "green": 3.09
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    -0.1429745852947235,
+    -0.1397264450788498
+   ],
+   "attempts": {
+    "right": 3
+   },
+   "final": {
+    "red": [
+     0.1522,
+     -0.4864,
+     0.014
+    ],
+    "green": [
+     0.2999,
+     -0.4902,
+     0.0153
+    ]
+   },
+   "category": "missed_grasp"
+  },
+  {
+   "seed": 100126,
+   "success": true,
+   "steps": 194,
+   "wall": 3.384843349456787,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.09887944961064071,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     70,
+     "right: descend"
+    ],
+    [
+     91,
+     "right: close"
+    ],
+    [
+     107,
+     "right: lift"
+    ],
+    [
+     131,
+     "right: picked red gripper=0.277 ok=True"
+    ],
+    [
+     131,
+     "stack: carry"
+    ],
+    [
+     148,
+     "stack: lower"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.26,
+    "green": 0.38
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.2772665321826935
+   ],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.2317,
+     -0.5367,
+     0.0447
+    ],
+    "green": [
+     0.2347,
+     -0.5362,
+     0.0143
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100127,
+   "success": false,
+   "steps": 400,
+   "wall": 6.815337419509888,
+   "ever_grasp": {
+    "red": false,
+    "green": false
+   },
+   "max_red_bottom": 5.943230519290382e-05,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     39,
+     "right: descend"
+    ],
+    [
+     60,
+     "right: close"
+    ],
+    [
+     77,
+     "right: lift"
+    ],
+    [
+     101,
+     "right: picked red gripper=-0.145 ok=False"
+    ],
+    [
+     144,
+     "right: pregrasp"
+    ],
+    [
+     226,
+     "right: descend"
+    ],
+    [
+     247,
+     "right: close"
+    ],
+    [
+     263,
+     "right: lift"
+    ],
+    [
+     287,
+     "right: picked red gripper=-0.146 ok=False"
+    ],
+    [
+     380,
+     "right: pregrasp"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 3.0,
+    "green": 2.61
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    -0.1452077031135559,
+    -0.14553415775299072
+   ],
+   "attempts": {
+    "right": 3
+   },
+   "final": {
+    "red": [
+     0.1608,
+     -0.4719,
+     0.0139
+    ],
+    "green": [
+     0.3106,
+     -0.5125,
+     0.0161
+    ]
+   },
+   "category": "missed_grasp"
+  },
+  {
+   "seed": 100128,
+   "success": false,
+   "steps": 400,
+   "wall": 6.833885431289673,
+   "ever_grasp": {
+    "red": false,
+    "green": false
+   },
+   "max_red_bottom": 0.0,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     43,
+     "right: descend"
+    ],
+    [
+     64,
+     "right: close"
+    ],
+    [
+     80,
+     "right: lift"
+    ],
+    [
+     104,
+     "right: picked red gripper=-0.128 ok=False"
+    ],
+    [
+     139,
+     "right: pregrasp"
+    ],
+    [
+     190,
+     "right: descend"
+    ],
+    [
+     211,
+     "right: close"
+    ],
+    [
+     227,
+     "right: lift"
+    ],
+    [
+     251,
+     "right: picked red gripper=-0.128 ok=False"
+    ],
+    [
+     303,
+     "right: pregrasp"
+    ],
+    [
+     344,
+     "right: descend"
+    ],
+    [
+     365,
+     "right: close"
+    ],
+    [
+     381,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 4.54,
+    "green": 4.81
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    -0.12776318192481995,
+    -0.1277582347393036
+   ],
+   "attempts": {
+    "right": 3
+   },
+   "final": {
+    "red": [
+     0.1968,
+     -0.4989,
+     0.0154
+    ],
+    "green": [
+     0.2975,
+     -0.427,
+     0.0162
+    ]
+   },
+   "category": "missed_grasp"
+  },
+  {
+   "seed": 100129,
+   "success": false,
+   "steps": 400,
+   "wall": 6.957742929458618,
+   "ever_grasp": {
+    "red": false,
+    "green": false
+   },
+   "max_red_bottom": 0.0,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     34,
+     "right: descend"
+    ],
+    [
+     55,
+     "right: close"
+    ],
+    [
+     71,
+     "right: lift"
+    ],
+    [
+     95,
+     "right: picked red gripper=-0.155 ok=False"
+    ],
+    [
+     126,
+     "right: pregrasp"
+    ],
+    [
+     185,
+     "right: descend"
+    ],
+    [
+     206,
+     "right: close"
+    ],
+    [
+     222,
+     "right: lift"
+    ],
+    [
+     246,
+     "right: picked red gripper=-0.143 ok=False"
+    ],
+    [
+     304,
+     "right: pregrasp"
+    ],
+    [
+     336,
+     "right: descend"
+    ],
+    [
+     357,
+     "right: close"
+    ],
+    [
+     373,
+     "right: lift"
+    ],
+    [
+     397,
+     "right: picked red gripper=-0.155 ok=False"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 3.8,
+    "green": 3.5
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    -0.15532323718070984,
+    -0.14277997612953186,
+    -0.15531469881534576
+   ],
+   "attempts": {
+    "right": 3
+   },
+   "final": {
+    "red": [
+     0.2099,
+     -0.4302,
+     0.0156
+    ],
+    "green": [
+     0.2987,
+     -0.4292,
+     0.0142
+    ]
+   },
+   "category": "missed_grasp"
+  },
+  {
+   "seed": 100130,
+   "success": true,
+   "steps": 177,
+   "wall": 3.1485962867736816,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.10512278940444444,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     29,
+     "right: descend"
+    ],
+    [
+     50,
+     "right: close"
+    ],
+    [
+     67,
+     "right: lift"
+    ],
+    [
+     91,
+     "right: picked red gripper=0.199 ok=True"
+    ],
+    [
+     91,
+     "stack: carry"
+    ],
+    [
+     135,
+     "stack: lower"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 2.13,
+    "green": 2.28
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.19866718351840973
+   ],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.2729,
+     -0.5193,
+     0.0409
+    ],
+    "green": [
+     0.2798,
+     -0.5168,
+     0.0135
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100131,
+   "success": true,
+   "steps": 166,
+   "wall": 2.891442060470581,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.08239796924887197,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     53,
+     "right: descend"
+    ],
+    [
+     74,
+     "right: close"
+    ],
+    [
+     90,
+     "right: lift"
+    ],
+    [
+     114,
+     "right: picked red gripper=0.153 ok=True"
+    ],
+    [
+     114,
+     "stack: carry"
+    ],
+    [
+     133,
+     "stack: lower"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 2.17,
+    "green": 1.71
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.152626633644104
+   ],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.2487,
+     -0.4122,
+     0.046
+    ],
+    "green": [
+     0.2393,
+     -0.4199,
+     0.0156
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100132,
+   "success": false,
+   "steps": 400,
+   "wall": 7.086104393005371,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.07506855648284609,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     52,
+     "right: descend"
+    ],
+    [
+     73,
+     "right: close"
+    ],
+    [
+     89,
+     "right: lift"
+    ],
+    [
+     113,
+     "right: picked red gripper=-0.115 ok=False"
+    ],
+    [
+     154,
+     "right: pregrasp"
+    ],
+    [
+     205,
+     "right: descend"
+    ],
+    [
+     226,
+     "right: close"
+    ],
+    [
+     242,
+     "right: lift"
+    ],
+    [
+     266,
+     "right: picked red gripper=0.252 ok=True"
+    ],
+    [
+     266,
+     "stack: carry"
+    ],
+    [
+     280,
+     "stack: lower"
+    ],
+    [
+     365,
+     "verify: red@2s [ 0.22413505 -0.38754544] green [ 0.24283044 -0.41800507]"
+    ],
+    [
+     365,
+     "stack: red not on green -> retry"
+    ],
+    [
+     365,
+     "right: pregrasp"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 2.06,
+    "green": 2.4
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    -0.11458087712526321,
+    0.25171512365341187
+   ],
+   "attempts": {
+    "right": 3
+   },
+   "final": {
+    "red": [
+     0.2063,
+     -0.4133,
+     0.0159
+    ],
+    "green": [
+     0.2289,
+     -0.4374,
+     0.015
+    ]
+   },
+   "category": "misplaced_on_table"
+  },
+  {
+   "seed": 100133,
+   "success": false,
+   "steps": 400,
+   "wall": 6.96898889541626,
+   "ever_grasp": {
+    "red": false,
+    "green": false
+   },
+   "max_red_bottom": 0.0,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     65,
+     "right: descend"
+    ],
+    [
+     86,
+     "right: close"
+    ],
+    [
+     102,
+     "right: lift"
+    ],
+    [
+     126,
+     "right: picked red gripper=-0.144 ok=False"
+    ],
+    [
+     176,
+     "right: pregrasp"
+    ],
+    [
+     243,
+     "right: descend"
+    ],
+    [
+     264,
+     "right: close"
+    ],
+    [
+     280,
+     "right: lift"
+    ],
+    [
+     304,
+     "right: picked red gripper=-0.144 ok=False"
+    ],
+    [
+     357,
+     "right: pregrasp"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 3.43,
+    "green": 3.13
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    -0.14443419873714447,
+    -0.14446336030960083
+   ],
+   "attempts": {
+    "right": 3
+   },
+   "final": {
+    "red": [
+     0.288,
+     -0.4262,
+     0.0161
+    ],
+    "green": [
+     0.2029,
+     -0.4931,
+     0.0136
+    ]
+   },
+   "category": "missed_grasp"
+  },
+  {
+   "seed": 100134,
+   "success": false,
+   "steps": 400,
+   "wall": 7.110210418701172,
+   "ever_grasp": {
+    "red": false,
+    "green": false
+   },
+   "max_red_bottom": 5.022277058021503e-05,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     63,
+     "right: descend"
+    ],
+    [
+     84,
+     "right: close"
+    ],
+    [
+     100,
+     "right: lift"
+    ],
+    [
+     124,
+     "right: picked red gripper=-0.146 ok=False"
+    ],
+    [
+     173,
+     "right: pregrasp"
+    ],
+    [
+     255,
+     "right: descend"
+    ],
+    [
+     276,
+     "right: close"
+    ],
+    [
+     292,
+     "right: lift"
+    ],
+    [
+     316,
+     "right: picked red gripper=-0.144 ok=False"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 4.57,
+    "green": 3.83
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    -0.14635686576366425,
+    -0.14381219446659088
+   ],
+   "attempts": {
+    "right": 2
+   },
+   "final": {
+    "red": [
+     0.2641,
+     -0.5483,
+     0.0148
+    ],
+    "green": [
+     0.2033,
+     -0.4652,
+     0.015
+    ]
+   },
+   "category": "missed_grasp"
+  },
+  {
+   "seed": 100135,
+   "success": false,
+   "steps": 400,
+   "wall": 7.245599746704102,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.0985137435846783,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     82,
+     "right: descend"
+    ],
+    [
+     99,
+     "right: close"
+    ],
+    [
+     115,
+     "right: lift"
+    ],
+    [
+     139,
+     "right: picked red gripper=-0.140 ok=False"
+    ],
+    [
+     210,
+     "right: pregrasp"
+    ],
+    [
+     276,
+     "right: descend"
+    ],
+    [
+     297,
+     "right: close"
+    ],
+    [
+     314,
+     "right: lift"
+    ],
+    [
+     338,
+     "right: picked red gripper=0.214 ok=True"
+    ],
+    [
+     338,
+     "stack: carry"
+    ],
+    [
+     358,
+     "stack: lower"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 2.13,
+    "green": 1.69
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    -0.14009587466716766,
+    0.21415965259075165
+   ],
+   "attempts": {
+    "right": 2
+   },
+   "final": {
+    "red": [
+     0.1869,
+     -0.4176,
+     0.0148
+    ],
+    "green": [
+     0.2247,
+     -0.4271,
+     0.0161
+    ]
+   },
+   "category": "misplaced_on_table"
+  },
+  {
+   "seed": 100136,
+   "success": false,
+   "steps": 400,
+   "wall": 7.0289247035980225,
+   "ever_grasp": {
+    "red": false,
+    "green": false
+   },
+   "max_red_bottom": 0.0001868390536983143,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     35,
+     "right: descend"
+    ],
+    [
+     56,
+     "right: close"
+    ],
+    [
+     72,
+     "right: lift"
+    ],
+    [
+     96,
+     "right: picked red gripper=-0.146 ok=False"
+    ],
+    [
+     124,
+     "right: pregrasp"
+    ],
+    [
+     197,
+     "right: descend"
+    ],
+    [
+     218,
+     "right: close"
+    ],
+    [
+     242,
+     "right: lift"
+    ],
+    [
+     266,
+     "right: picked red gripper=-0.143 ok=False"
+    ],
+    [
+     334,
+     "right: pregrasp"
+    ],
+    [
+     369,
+     "right: descend"
+    ],
+    [
+     390,
+     "right: close"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 3.52,
+    "green": 3.94
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    -0.14612339437007904,
+    -0.14317725598812103
+   ],
+   "attempts": {
+    "right": 3
+   },
+   "final": {
+    "red": [
+     0.2142,
+     -0.4543,
+     0.0151
+    ],
+    "green": [
+     0.2917,
+     -0.5401,
+     0.0153
+    ]
+   },
+   "category": "missed_grasp"
+  },
+  {
+   "seed": 100137,
+   "success": false,
+   "steps": 400,
+   "wall": 7.027493953704834,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.10050450978327233,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     56,
+     "right: descend"
+    ],
+    [
+     77,
+     "right: close"
+    ],
+    [
+     93,
+     "right: lift"
+    ],
+    [
+     117,
+     "right: picked red gripper=0.172 ok=True"
+    ],
+    [
+     117,
+     "stack: carry"
+    ],
+    [
+     130,
+     "stack: lower"
+    ],
+    [
+     207,
+     "verify: red@2s [ 0.19791988 -0.44925264] green [ 0.22320326 -0.47692593]"
+    ],
+    [
+     207,
+     "stack: red not on green -> retry"
+    ],
+    [
+     207,
+     "right: pregrasp"
+    ],
+    [
+     243,
+     "right: descend"
+    ],
+    [
+     264,
+     "right: close"
+    ],
+    [
+     280,
+     "right: lift"
+    ],
+    [
+     304,
+     "right: picked red gripper=-0.147 ok=False"
+    ],
+    [
+     348,
+     "right: pregrasp"
+    ],
+    [
+     370,
+     "right: descend"
+    ],
+    [
+     391,
+     "right: close"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 2.7,
+    "green": 3.05
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.17177681624889374,
+    -0.14698553085327148
+   ],
+   "attempts": {
+    "right": 3
+   },
+   "final": {
+    "red": [
+     0.1961,
+     -0.4948,
+     0.0158
+    ],
+    "green": [
+     0.2515,
+     -0.4871,
+     0.0136
+    ]
+   },
+   "category": "misplaced_on_table"
+  },
+  {
+   "seed": 100138,
+   "success": true,
+   "steps": 185,
+   "wall": 3.4692282676696777,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.0964412519497652,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     51,
+     "right: descend"
+    ],
+    [
+     72,
+     "right: close"
+    ],
+    [
+     88,
+     "right: lift"
+    ],
+    [
+     112,
+     "right: picked red gripper=0.172 ok=True"
+    ],
+    [
+     112,
+     "stack: carry"
+    ],
+    [
+     148,
+     "stack: lower"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 2.19,
+    "green": 2.4
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.1719236820936203
+   ],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.2958,
+     -0.435,
+     0.0448
+    ],
+    "green": [
+     0.2978,
+     -0.4376,
+     0.0143
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100139,
+   "success": true,
+   "steps": 176,
+   "wall": 3.110836982727051,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.10406329623181053,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     62,
+     "right: descend"
+    ],
+    [
+     83,
+     "right: close"
+    ],
+    [
+     99,
+     "right: lift"
+    ],
+    [
+     124,
+     "right: picked red gripper=0.116 ok=True"
+    ],
+    [
+     124,
+     "stack: carry"
+    ],
+    [
+     143,
+     "stack: lower"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 3.27,
+    "green": 3.0
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.11638006567955017
+   ],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.2322,
+     -0.4984,
+     0.0413
+    ],
+    "green": [
+     0.2302,
+     -0.4987,
+     0.0135
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100140,
+   "success": false,
+   "steps": 400,
+   "wall": 7.2205047607421875,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.0,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     45,
+     "right: descend"
+    ],
+    [
+     66,
+     "right: close"
+    ],
+    [
+     82,
+     "right: lift"
+    ],
+    [
+     106,
+     "right: picked red gripper=-0.112 ok=False"
+    ],
+    [
+     143,
+     "right: pregrasp"
+    ],
+    [
+     201,
+     "right: descend"
+    ],
+    [
+     222,
+     "right: close"
+    ],
+    [
+     238,
+     "right: lift"
+    ],
+    [
+     262,
+     "right: picked red gripper=-0.113 ok=False"
+    ],
+    [
+     319,
+     "right: pregrasp"
+    ],
+    [
+     362,
+     "right: descend"
+    ],
+    [
+     383,
+     "right: close"
+    ],
+    [
+     399,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 2.2,
+    "green": 2.54
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    -0.11200205236673355,
+    -0.1126098781824112
+   ],
+   "attempts": {
+    "right": 3
+   },
+   "final": {
+    "red": [
+     0.2321,
+     -0.4637,
+     0.0145
+    ],
+    "green": [
+     0.2893,
+     -0.5325,
+     0.0162
+    ]
+   },
+   "category": "misplaced_on_table"
+  },
+  {
+   "seed": 100141,
+   "success": false,
+   "steps": 400,
+   "wall": 7.904307842254639,
+   "ever_grasp": {
+    "red": false,
+    "green": false
+   },
+   "max_red_bottom": 0.0,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     84,
+     "right: descend"
+    ],
+    [
+     90,
+     "right: close"
+    ],
+    [
+     106,
+     "right: lift"
+    ],
+    [
+     130,
+     "right: picked red gripper=-0.110 ok=False"
+    ],
+    [
+     193,
+     "right: pregrasp"
+    ],
+    [
+     275,
+     "right: descend"
+    ],
+    [
+     281,
+     "right: close"
+    ],
+    [
+     298,
+     "right: lift"
+    ],
+    [
+     322,
+     "right: picked red gripper=-0.109 ok=False"
+    ],
+    [
+     386,
+     "right: pregrasp"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 5.64,
+    "green": 5.24
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    -0.1095951646566391,
+    -0.10885220021009445
+   ],
+   "attempts": {
+    "right": 3
+   },
+   "final": {
+    "red": [
+     0.3037,
+     -0.4982,
+     0.0139
+    ],
+    "green": [
+     0.301,
+     -0.4235,
+     0.0136
+    ]
+   },
+   "category": "missed_grasp"
+  },
+  {
+   "seed": 100142,
+   "success": true,
+   "steps": 194,
+   "wall": 3.438570022583008,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.09796048059916987,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     52,
+     "right: descend"
+    ],
+    [
+     73,
+     "right: close"
+    ],
+    [
+     89,
+     "right: lift"
+    ],
+    [
+     113,
+     "right: picked red gripper=0.106 ok=True"
+    ],
+    [
+     113,
+     "stack: carry"
+    ],
+    [
+     162,
+     "stack: lower"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.77,
+    "green": 0.81
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.105760358273983
+   ],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.2007,
+     -0.4409,
+     0.0413
+    ],
+    "green": [
+     0.2061,
+     -0.4415,
+     0.0136
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100143,
+   "success": false,
+   "steps": 400,
+   "wall": 6.892179250717163,
+   "ever_grasp": {
+    "red": false,
+    "green": false
+   },
+   "max_red_bottom": 0.0,
+   "events": [
+    [
+     16,
+     "stack: cube not found"
+    ]
+   ],
+   "front_err_cm": {
+    "red": null,
+    "green": 7.75
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [],
+   "attempts": {},
+   "final": {
+    "red": [
+     0.2813,
+     -0.5338,
+     0.0145
+    ],
+    "green": [
+     0.2092,
+     -0.473,
+     0.0162
+    ]
+   },
+   "category": "perception_miss"
+  },
+  {
+   "seed": 100144,
+   "success": false,
+   "steps": 400,
+   "wall": 7.2797205448150635,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.09593190356347278,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     59,
+     "right: descend"
+    ],
+    [
+     80,
+     "right: close"
+    ],
+    [
+     96,
+     "right: lift"
+    ],
+    [
+     120,
+     "right: picked red gripper=-0.139 ok=False"
+    ],
+    [
+     167,
+     "right: pregrasp"
+    ],
+    [
+     229,
+     "right: descend"
+    ],
+    [
+     250,
+     "right: close"
+    ],
+    [
+     268,
+     "right: lift"
+    ],
+    [
+     293,
+     "right: picked red gripper=0.187 ok=True"
+    ],
+    [
+     293,
+     "stack: carry"
+    ],
+    [
+     310,
+     "stack: lower"
+    ],
+    [
+     390,
+     "verify: red@2s [ 0.26594296 -0.38150749] green [ 0.28668487 -0.41946378]"
+    ],
+    [
+     390,
+     "stack: red not on green -> retry"
+    ],
+    [
+     390,
+     "right: pregrasp"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 2.93,
+    "green": 2.75
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    -0.13932937383651733,
+    0.18667840957641602
+   ],
+   "attempts": {
+    "right": 3
+   },
+   "final": {
+    "red": [
+     0.2675,
+     -0.4138,
+     0.0138
+    ],
+    "green": [
+     0.2874,
+     -0.4469,
+     0.0137
+    ]
+   },
+   "category": "misplaced_on_table"
+  },
+  {
+   "seed": 100145,
+   "success": true,
+   "steps": 398,
+   "wall": 7.099778175354004,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.09823527694711236,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     43,
+     "right: descend"
+    ],
+    [
+     64,
+     "right: close"
+    ],
+    [
+     81,
+     "right: lift"
+    ],
+    [
+     105,
+     "right: picked red gripper=0.158 ok=True"
+    ],
+    [
+     105,
+     "stack: carry"
+    ],
+    [
+     128,
+     "stack: lower"
+    ],
+    [
+     213,
+     "verify: red@2s [ 0.28081936 -0.49388188] green [ 0.25414353 -0.49516355]"
+    ],
+    [
+     213,
+     "stack: red not on green -> retry"
+    ],
+    [
+     213,
+     "right: pregrasp"
+    ],
+    [
+     283,
+     "right: descend"
+    ],
+    [
+     304,
+     "right: close"
+    ],
+    [
+     320,
+     "right: lift"
+    ],
+    [
+     344,
+     "right: picked red gripper=0.149 ok=True"
+    ],
+    [
+     344,
+     "stack: carry"
+    ],
+    [
+     356,
+     "stack: lower"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 1.23,
+    "green": 1.2
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.15764103829860687,
+    0.14916442334651947
+   ],
+   "attempts": {
+    "right": 2
+   },
+   "final": {
+    "red": [
+     0.2432,
+     -0.4919,
+     0.0466
+    ],
+    "green": [
+     0.2426,
+     -0.4905,
+     0.0159
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100146,
+   "success": false,
+   "steps": 400,
+   "wall": 7.277017831802368,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.1008532683609057,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     58,
+     "right: descend"
+    ],
+    [
+     79,
+     "right: close"
+    ],
+    [
+     95,
+     "right: lift"
+    ],
+    [
+     119,
+     "right: picked red gripper=0.214 ok=True"
+    ],
+    [
+     119,
+     "stack: carry"
+    ],
+    [
+     153,
+     "stack: lower"
+    ],
+    [
+     241,
+     "verify: red@2s [ 0.27484064 -0.46975024] green [ 0.29717254 -0.45627191]"
+    ],
+    [
+     241,
+     "stack: red not on green -> retry"
+    ],
+    [
+     241,
+     "right: pregrasp"
+    ],
+    [
+     297,
+     "right: descend"
+    ],
+    [
+     318,
+     "right: close"
+    ],
+    [
+     334,
+     "right: lift"
+    ],
+    [
+     358,
+     "right: picked red gripper=0.207 ok=True"
+    ],
+    [
+     358,
+     "stack: carry"
+    ],
+    [
+     376,
+     "stack: lower"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.97,
+    "green": 1.22
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.21379908919334412,
+    0.20738175511360168
+   ],
+   "attempts": {
+    "right": 2
+   },
+   "final": {
+    "red": [
+     0.2981,
+     -0.4586,
+     0.0422
+    ],
+    "green": [
+     0.3085,
+     -0.461,
+     0.0137
+    ]
+   },
+   "category": "misplaced_on_green"
+  },
+  {
+   "seed": 100147,
+   "success": false,
+   "steps": 400,
+   "wall": 7.235978841781616,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 7.283290396706971e-06,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     27,
+     "right: descend"
+    ],
+    [
+     48,
+     "right: close"
+    ],
+    [
+     64,
+     "right: lift"
+    ],
+    [
+     88,
+     "right: picked red gripper=-0.146 ok=False"
+    ],
+    [
+     124,
+     "right: pregrasp"
+    ],
+    [
+     206,
+     "right: descend"
+    ],
+    [
+     227,
+     "right: close"
+    ],
+    [
+     243,
+     "right: lift"
+    ],
+    [
+     267,
+     "right: picked red gripper=-0.156 ok=False"
+    ],
+    [
+     360,
+     "right: pregrasp"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 2.91,
+    "green": 2.75
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    -0.14569801092147827,
+    -0.1556718647480011
+   ],
+   "attempts": {
+    "right": 3
+   },
+   "final": {
+    "red": [
+     0.1604,
+     -0.4295,
+     0.015
+    ],
+    "green": [
+     0.2139,
+     -0.5336,
+     0.014
+    ]
+   },
+   "category": "misplaced_on_table"
+  },
+  {
+   "seed": 100148,
+   "success": false,
+   "steps": 400,
+   "wall": 7.282486915588379,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.0,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     37,
+     "right: descend"
+    ],
+    [
+     59,
+     "right: close"
+    ],
+    [
+     76,
+     "right: lift"
+    ],
+    [
+     100,
+     "right: picked red gripper=-0.153 ok=False"
+    ],
+    [
+     138,
+     "right: pregrasp"
+    ],
+    [
+     220,
+     "right: descend"
+    ],
+    [
+     242,
+     "right: close"
+    ],
+    [
+     258,
+     "right: lift"
+    ],
+    [
+     282,
+     "right: picked red gripper=-0.153 ok=False"
+    ],
+    [
+     366,
+     "right: pregrasp"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 5.34,
+    "green": 4.91
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    -0.15314796566963196,
+    -0.15288296341896057
+   ],
+   "attempts": {
+    "right": 3
+   },
+   "final": {
+    "red": [
+     0.2089,
+     -0.5312,
+     0.0157
+    ],
+    "green": [
+     0.1964,
+     -0.4445,
+     0.0152
+    ]
+   },
+   "category": "misplaced_on_table"
+  },
+  {
+   "seed": 100149,
+   "success": false,
+   "steps": 400,
+   "wall": 7.220301628112793,
+   "ever_grasp": {
+    "red": false,
+    "green": false
+   },
+   "max_red_bottom": 0.0,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     72,
+     "right: descend"
+    ],
+    [
+     93,
+     "right: close"
+    ],
+    [
+     109,
+     "right: lift"
+    ],
+    [
+     133,
+     "right: picked red gripper=-0.154 ok=False"
+    ],
+    [
+     187,
+     "right: pregrasp"
+    ],
+    [
+     257,
+     "right: descend"
+    ],
+    [
+     278,
+     "right: close"
+    ],
+    [
+     294,
+     "right: lift"
+    ],
+    [
+     318,
+     "right: picked red gripper=-0.154 ok=False"
+    ],
+    [
+     372,
+     "right: pregrasp"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 4.19,
+    "green": 3.77
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    -0.1537310630083084,
+    -0.15416041016578674
+   ],
+   "attempts": {
+    "right": 3
+   },
+   "final": {
+    "red": [
+     0.2972,
+     -0.5112,
+     0.0146
+    ],
+    "green": [
+     0.2181,
+     -0.4535,
+     0.0155
+    ]
+   },
+   "category": "missed_grasp"
+  },
+  {
+   "seed": 100150,
+   "success": false,
+   "steps": 400,
+   "wall": 7.011569976806641,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.0,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     44,
+     "right: descend"
+    ],
+    [
+     65,
+     "right: close"
+    ],
+    [
+     81,
+     "right: lift"
+    ],
+    [
+     105,
+     "right: picked red gripper=-0.117 ok=False"
+    ],
+    [
+     141,
+     "right: pregrasp"
+    ],
+    [
+     188,
+     "right: descend"
+    ],
+    [
+     209,
+     "right: close"
+    ],
+    [
+     225,
+     "right: lift"
+    ],
+    [
+     249,
+     "right: picked red gripper=-0.119 ok=False"
+    ],
+    [
+     298,
+     "right: pregrasp"
+    ],
+    [
+     340,
+     "right: descend"
+    ],
+    [
+     361,
+     "right: close"
+    ],
+    [
+     377,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 2.27,
+    "green": 2.3
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    -0.11682353913784027,
+    -0.118576779961586
+   ],
+   "attempts": {
+    "right": 3
+   },
+   "final": {
+    "red": [
+     0.2411,
+     -0.5408,
+     0.0161
+    ],
+    "green": [
+     0.2251,
+     -0.4396,
+     0.0151
+    ]
+   },
+   "category": "misplaced_on_table"
+  },
+  {
+   "seed": 100151,
+   "success": true,
+   "steps": 163,
+   "wall": 3.0202417373657227,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.09761706662035784,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     33,
+     "right: descend"
+    ],
+    [
+     54,
+     "right: close"
+    ],
+    [
+     78,
+     "right: lift"
+    ],
+    [
+     102,
+     "right: picked red gripper=0.251 ok=True"
+    ],
+    [
+     102,
+     "stack: carry"
+    ],
+    [
+     130,
+     "stack: lower"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 1.72,
+    "green": 2.0
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.25077036023139954
+   ],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.2159,
+     -0.4757,
+     0.046
+    ],
+    "green": [
+     0.2281,
+     -0.4774,
+     0.0158
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100152,
+   "success": false,
+   "steps": 400,
+   "wall": 7.046045780181885,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.09153584449213155,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     74,
+     "right: descend"
+    ],
+    [
+     95,
+     "right: close"
+    ],
+    [
+     111,
+     "right: lift"
+    ],
+    [
+     135,
+     "right: picked red gripper=-0.150 ok=False"
+    ],
+    [
+     191,
+     "right: pregrasp"
+    ],
+    [
+     262,
+     "right: descend"
+    ],
+    [
+     283,
+     "right: close"
+    ],
+    [
+     299,
+     "right: lift"
+    ],
+    [
+     323,
+     "right: picked red gripper=0.208 ok=True"
+    ],
+    [
+     323,
+     "stack: carry"
+    ],
+    [
+     361,
+     "stack: lower"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 2.62,
+    "green": 3.38
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    -0.15021711587905884,
+    0.20794227719306946
+   ],
+   "attempts": {
+    "right": 2
+   },
+   "final": {
+    "red": [
+     0.2725,
+     -0.5234,
+     0.0158
+    ],
+    "green": [
+     0.2342,
+     -0.5361,
+     0.0145
+    ]
+   },
+   "category": "misplaced_on_table"
+  },
+  {
+   "seed": 100153,
+   "success": false,
+   "steps": 400,
+   "wall": 7.127434730529785,
+   "ever_grasp": {
+    "red": false,
+    "green": false
+   },
+   "max_red_bottom": 0.0011300221254127371,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     45,
+     "right: descend"
+    ],
+    [
+     67,
+     "right: close"
+    ],
+    [
+     83,
+     "right: lift"
+    ],
+    [
+     107,
+     "right: picked red gripper=-0.154 ok=False"
+    ],
+    [
+     142,
+     "right: pregrasp"
+    ],
+    [
+     181,
+     "right: descend"
+    ],
+    [
+     202,
+     "right: close"
+    ],
+    [
+     218,
+     "right: lift"
+    ],
+    [
+     242,
+     "right: picked red gripper=-0.154 ok=False"
+    ],
+    [
+     274,
+     "right: pregrasp"
+    ],
+    [
+     323,
+     "right: descend"
+    ],
+    [
+     344,
+     "right: close"
+    ],
+    [
+     360,
+     "right: lift"
+    ],
+    [
+     384,
+     "right: picked red gripper=-0.152 ok=False"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 2.4,
+    "green": 2.82
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    -0.15432503819465637,
+    -0.1543181836605072,
+    -0.15190483629703522
+   ],
+   "attempts": {
+    "right": 3
+   },
+   "final": {
+    "red": [
+     0.1842,
+     -0.4294,
+     0.0158
+    ],
+    "green": [
+     0.2692,
+     -0.5211,
+     0.0144
+    ]
+   },
+   "category": "missed_grasp"
+  },
+  {
+   "seed": 100154,
+   "success": false,
+   "steps": 400,
+   "wall": 7.132611513137817,
+   "ever_grasp": {
+    "red": false,
+    "green": false
+   },
+   "max_red_bottom": 0.0,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     50,
+     "right: descend"
+    ],
+    [
+     71,
+     "right: close"
+    ],
+    [
+     87,
+     "right: lift"
+    ],
+    [
+     111,
+     "right: picked red gripper=-0.148 ok=False"
+    ],
+    [
+     163,
+     "right: pregrasp"
+    ],
+    [
+     194,
+     "right: descend"
+    ],
+    [
+     215,
+     "right: close"
+    ],
+    [
+     232,
+     "right: lift"
+    ],
+    [
+     256,
+     "right: picked red gripper=-0.148 ok=False"
+    ],
+    [
+     291,
+     "right: pregrasp"
+    ],
+    [
+     340,
+     "right: descend"
+    ],
+    [
+     361,
+     "right: close"
+    ],
+    [
+     377,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 3.6,
+    "green": 3.67
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    -0.14817483723163605,
+    -0.14764007925987244
+   ],
+   "attempts": {
+    "right": 3
+   },
+   "final": {
+    "red": [
+     0.1953,
+     -0.4517,
+     0.0149
+    ],
+    "green": [
+     0.2268,
+     -0.4482,
+     0.0147
+    ]
+   },
+   "category": "missed_grasp"
+  },
+  {
+   "seed": 100155,
+   "success": false,
+   "steps": 400,
+   "wall": 7.1317033767700195,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.09211935192038925,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     45,
+     "right: descend"
+    ],
+    [
+     66,
+     "right: close"
+    ],
+    [
+     82,
+     "right: lift"
+    ],
+    [
+     106,
+     "right: picked red gripper=0.201 ok=True"
+    ],
+    [
+     106,
+     "stack: carry"
+    ],
+    [
+     134,
+     "stack: lower"
+    ],
+    [
+     213,
+     "verify: red@2s [ 0.22300782 -0.51774198] green None"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 2.04,
+    "green": 2.01
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.20063847303390503
+   ],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.203,
+     -0.5175,
+     0.0429
+    ],
+    "green": [
+     0.1957,
+     -0.5331,
+     0.0141
+    ]
+   },
+   "category": "misplaced_on_green"
+  },
+  {
+   "seed": 100156,
+   "success": false,
+   "steps": 400,
+   "wall": 7.298645496368408,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.1015821493386673,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     26,
+     "right: descend"
+    ],
+    [
+     47,
+     "right: close"
+    ],
+    [
+     63,
+     "right: lift"
+    ],
+    [
+     87,
+     "right: picked red gripper=0.183 ok=True"
+    ],
+    [
+     87,
+     "stack: carry"
+    ],
+    [
+     130,
+     "stack: lower"
+    ],
+    [
+     214,
+     "verify: red@2s [ 0.2181519  -0.55887403] green [ 0.24508961 -0.55156551]"
+    ],
+    [
+     214,
+     "stack: red not on green -> retry"
+    ],
+    [
+     214,
+     "right: pregrasp"
+    ],
+    [
+     296,
+     "right: descend"
+    ],
+    [
+     317,
+     "right: close"
+    ],
+    [
+     333,
+     "right: lift"
+    ],
+    [
+     358,
+     "right: picked red gripper=-0.146 ok=False"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 3.69,
+    "green": 4.12
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.18336333334445953,
+    -0.14637614786624908
+   ],
+   "attempts": {
+    "right": 2
+   },
+   "final": {
+    "red": [
+     0.258,
+     -0.5577,
+     0.0149
+    ],
+    "green": [
+     0.2838,
+     -0.5371,
+     0.015
+    ]
+   },
+   "category": "misplaced_on_table"
+  },
+  {
+   "seed": 100157,
+   "success": true,
+   "steps": 164,
+   "wall": 3.0244674682617188,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.09855436821153692,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     40,
+     "right: descend"
+    ],
+    [
+     61,
+     "right: close"
+    ],
+    [
+     81,
+     "right: lift"
+    ],
+    [
+     105,
+     "right: picked red gripper=0.161 ok=True"
+    ],
+    [
+     105,
+     "stack: carry"
+    ],
+    [
+     122,
+     "stack: lower"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 2.37,
+    "green": 2.49
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.16086672246456146
+   ],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.232,
+     -0.4703,
+     0.041
+    ],
+    "green": [
+     0.2404,
+     -0.466,
+     0.0137
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100158,
+   "success": false,
+   "steps": 400,
+   "wall": 7.042354345321655,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.0,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     62,
+     "right: descend"
+    ],
+    [
+     83,
+     "right: close"
+    ],
+    [
+     100,
+     "right: lift"
+    ],
+    [
+     124,
+     "right: picked red gripper=-0.118 ok=False"
+    ],
+    [
+     172,
+     "right: pregrasp"
+    ],
+    [
+     228,
+     "right: descend"
+    ],
+    [
+     249,
+     "right: close"
+    ],
+    [
+     265,
+     "right: lift"
+    ],
+    [
+     289,
+     "right: picked red gripper=-0.115 ok=False"
+    ],
+    [
+     334,
+     "right: pregrasp"
+    ],
+    [
+     394,
+     "right: descend"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 2.18,
+    "green": 2.82
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    -0.11836294829845428,
+    -0.1152709424495697
+   ],
+   "attempts": {
+    "right": 3
+   },
+   "final": {
+    "red": [
+     0.2611,
+     -0.4994,
+     0.0158
+    ],
+    "green": [
+     0.2131,
+     -0.4279,
+     0.0141
+    ]
+   },
+   "category": "misplaced_on_table"
+  },
+  {
+   "seed": 100159,
+   "success": false,
+   "steps": 400,
+   "wall": 7.2053728103637695,
+   "ever_grasp": {
+    "red": false,
+    "green": false
+   },
+   "max_red_bottom": 3.8572164003321946e-05,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     20,
+     "right: descend"
+    ],
+    [
+     37,
+     "right: close"
+    ],
+    [
+     53,
+     "right: lift"
+    ],
+    [
+     78,
+     "right: picked red gripper=-0.151 ok=False"
+    ],
+    [
+     110,
+     "right: pregrasp"
+    ],
+    [
+     165,
+     "right: descend"
+    ],
+    [
+     186,
+     "right: close"
+    ],
+    [
+     202,
+     "right: lift"
+    ],
+    [
+     226,
+     "right: picked red gripper=-0.147 ok=False"
+    ],
+    [
+     283,
+     "right: pregrasp"
+    ],
+    [
+     298,
+     "right: descend"
+    ],
+    [
+     315,
+     "right: close"
+    ],
+    [
+     331,
+     "right: lift"
+    ],
+    [
+     356,
+     "right: picked red gripper=-0.151 ok=False"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 4.31,
+    "green": 4.15
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    -0.15136823058128357,
+    -0.14724430441856384,
+    -0.15136469900608063
+   ],
+   "attempts": {
+    "right": 3
+   },
+   "final": {
+    "red": [
+     0.186,
+     -0.4938,
+     0.0148
+    ],
+    "green": [
+     0.3086,
+     -0.5269,
+     0.0146
+    ]
+   },
+   "category": "missed_grasp"
+  },
+  {
+   "seed": 100160,
+   "success": false,
+   "steps": 400,
+   "wall": 6.895562648773193,
+   "ever_grasp": {
+    "red": false,
+    "green": false
+   },
+   "max_red_bottom": 0.0024166382144322762,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     74,
+     "right: descend"
+    ],
+    [
+     95,
+     "right: close"
+    ],
+    [
+     111,
+     "right: lift"
+    ],
+    [
+     135,
+     "right: picked red gripper=-0.113 ok=False"
+    ],
+    [
+     190,
+     "right: pregrasp"
+    ],
+    [
+     260,
+     "right: descend"
+    ],
+    [
+     283,
+     "right: close"
+    ],
+    [
+     299,
+     "right: lift"
+    ],
+    [
+     323,
+     "right: picked red gripper=-0.113 ok=False"
+    ],
+    [
+     378,
+     "right: pregrasp"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 2.38,
+    "green": 2.58
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    -0.11325078457593918,
+    -0.11325875669717789
+   ],
+   "attempts": {
+    "right": 3
+   },
+   "final": {
+    "red": [
+     0.2807,
+     -0.4711,
+     0.0137
+    ],
+    "green": [
+     0.2123,
+     -0.4772,
+     0.0149
+    ]
+   },
+   "category": "missed_grasp"
+  },
+  {
+   "seed": 100161,
+   "success": false,
+   "steps": 400,
+   "wall": 7.005977630615234,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.09764964847568133,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     67,
+     "right: descend"
+    ],
+    [
+     88,
+     "right: close"
+    ],
+    [
+     104,
+     "right: lift"
+    ],
+    [
+     128,
+     "right: picked red gripper=0.218 ok=True"
+    ],
+    [
+     128,
+     "stack: carry"
+    ],
+    [
+     148,
+     "stack: lower"
+    ],
+    [
+     226,
+     "verify: red@2s [ 0.22066315 -0.55355656] green [ 0.21738163 -0.53025065]"
+    ],
+    [
+     226,
+     "stack: red not on green -> retry"
+    ],
+    [
+     226,
+     "right: pregrasp"
+    ],
+    [
+     272,
+     "right: descend"
+    ],
+    [
+     293,
+     "right: close"
+    ],
+    [
+     309,
+     "right: lift"
+    ],
+    [
+     333,
+     "right: picked red gripper=-0.150 ok=False"
+    ],
+    [
+     372,
+     "right: pregrasp"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.4,
+    "green": 0.9
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.21842209994792938,
+    -0.15036197006702423
+   ],
+   "attempts": {
+    "right": 3
+   },
+   "final": {
+    "red": [
+     0.24,
+     -0.529,
+     0.0159
+    ],
+    "green": [
+     0.2424,
+     -0.493,
+     0.0164
+    ]
+   },
+   "category": "misplaced_on_table"
+  },
+  {
+   "seed": 100162,
+   "success": false,
+   "steps": 400,
+   "wall": 6.994440317153931,
+   "ever_grasp": {
+    "red": false,
+    "green": false
+   },
+   "max_red_bottom": 0.0019243776376789944,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     50,
+     "right: descend"
+    ],
+    [
+     71,
+     "right: close"
+    ],
+    [
+     87,
+     "right: lift"
+    ],
+    [
+     111,
+     "right: picked red gripper=-0.157 ok=False"
+    ],
+    [
+     150,
+     "right: pregrasp"
+    ],
+    [
+     195,
+     "right: descend"
+    ],
+    [
+     216,
+     "right: close"
+    ],
+    [
+     232,
+     "right: lift"
+    ],
+    [
+     256,
+     "right: picked red gripper=-0.151 ok=False"
+    ],
+    [
+     296,
+     "right: pregrasp"
+    ],
+    [
+     342,
+     "right: descend"
+    ],
+    [
+     363,
+     "right: close"
+    ],
+    [
+     380,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 4.31,
+    "green": 3.67
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    -0.15748485922813416,
+    -0.15074360370635986
+   ],
+   "attempts": {
+    "right": 3
+   },
+   "final": {
+    "red": [
+     0.1262,
+     -0.5209,
+     0.0162
+    ],
+    "green": [
+     0.2385,
+     -0.4251,
+     0.0144
+    ]
+   },
+   "category": "missed_grasp"
+  },
+  {
+   "seed": 100163,
+   "success": false,
+   "steps": 400,
+   "wall": 7.0026774406433105,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.10223191048240593,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     46,
+     "right: descend"
+    ],
+    [
+     67,
+     "right: close"
+    ],
+    [
+     83,
+     "right: lift"
+    ],
+    [
+     107,
+     "right: picked red gripper=0.176 ok=True"
+    ],
+    [
+     107,
+     "stack: carry"
+    ],
+    [
+     140,
+     "stack: lower"
+    ],
+    [
+     227,
+     "verify: red@2s [ 0.23256652 -0.45093153] green [ 0.26579861 -0.47858837]"
+    ],
+    [
+     227,
+     "stack: red not on green -> retry"
+    ],
+    [
+     227,
+     "right: pregrasp"
+    ],
+    [
+     274,
+     "right: descend"
+    ],
+    [
+     295,
+     "right: close"
+    ],
+    [
+     311,
+     "right: lift"
+    ],
+    [
+     335,
+     "right: picked red gripper=-0.152 ok=False"
+    ],
+    [
+     384,
+     "right: pregrasp"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 2.04,
+    "green": 1.43
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.1758677214384079,
+    -0.15236768126487732
+   ],
+   "attempts": {
+    "right": 3
+   },
+   "final": {
+    "red": [
+     0.233,
+     -0.5086,
+     0.0138
+    ],
+    "green": [
+     0.2788,
+     -0.4846,
+     0.0159
+    ]
+   },
+   "category": "misplaced_on_table"
+  },
+  {
+   "seed": 100164,
+   "success": false,
+   "steps": 400,
+   "wall": 6.9701642990112305,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.0006407478573890249,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     47,
+     "right: descend"
+    ],
+    [
+     76,
+     "right: close"
+    ],
+    [
+     100,
+     "right: lift"
+    ],
+    [
+     124,
+     "right: picked red gripper=-0.144 ok=False"
+    ],
+    [
+     160,
+     "right: pregrasp"
+    ],
+    [
+     207,
+     "right: descend"
+    ],
+    [
+     230,
+     "right: close"
+    ],
+    [
+     246,
+     "right: lift"
+    ],
+    [
+     270,
+     "right: picked red gripper=-0.156 ok=False"
+    ],
+    [
+     316,
+     "right: pregrasp"
+    ],
+    [
+     355,
+     "right: descend"
+    ],
+    [
+     376,
+     "right: close"
+    ],
+    [
+     392,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.96,
+    "green": 1.36
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    -0.14362992346286774,
+    -0.15572276711463928
+   ],
+   "attempts": {
+    "right": 3
+   },
+   "final": {
+    "red": [
+     0.1907,
+     -0.4448,
+     0.0157
+    ],
+    "green": [
+     0.2752,
+     -0.4966,
+     0.016
+    ]
+   },
+   "category": "misplaced_on_table"
+  },
+  {
+   "seed": 100165,
+   "success": false,
+   "steps": 400,
+   "wall": 7.03135347366333,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.08656684369504875,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     31,
+     "right: descend"
+    ],
+    [
+     57,
+     "right: close"
+    ],
+    [
+     73,
+     "right: lift"
+    ],
+    [
+     97,
+     "right: picked red gripper=0.168 ok=True"
+    ],
+    [
+     97,
+     "stack: carry"
+    ],
+    [
+     147,
+     "stack: lower"
+    ],
+    [
+     235,
+     "verify: red@2s [ 0.25596008 -0.49161762] green [ 0.29064074 -0.4947482 ]"
+    ],
+    [
+     235,
+     "stack: red not on green -> retry"
+    ],
+    [
+     235,
+     "right: pregrasp"
+    ],
+    [
+     292,
+     "right: descend"
+    ],
+    [
+     313,
+     "right: close"
+    ],
+    [
+     329,
+     "right: lift"
+    ],
+    [
+     353,
+     "right: picked red gripper=-0.150 ok=False"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 2.47,
+    "green": 2.39
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.1681133657693863,
+    -0.1498570740222931
+   ],
+   "attempts": {
+    "right": 2
+   },
+   "final": {
+    "red": [
+     0.2769,
+     -0.4963,
+     0.0145
+    ],
+    "green": [
+     0.3121,
+     -0.4844,
+     0.0159
+    ]
+   },
+   "category": "misplaced_on_table"
+  },
+  {
+   "seed": 100166,
+   "success": false,
+   "steps": 400,
+   "wall": 6.69675087928772,
+   "ever_grasp": {
+    "red": false,
+    "green": false
+   },
+   "max_red_bottom": 0.0,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     68,
+     "right: descend"
+    ],
+    [
+     89,
+     "right: close"
+    ],
+    [
+     105,
+     "right: lift"
+    ],
+    [
+     129,
+     "right: picked red gripper=-0.145 ok=False"
+    ],
+    [
+     192,
+     "right: pregrasp"
+    ],
+    [
+     235,
+     "right: descend"
+    ],
+    [
+     256,
+     "right: close"
+    ],
+    [
+     272,
+     "right: lift"
+    ],
+    [
+     296,
+     "right: picked red gripper=-0.144 ok=False"
+    ],
+    [
+     331,
+     "right: pregrasp"
+    ],
+    [
+     397,
+     "right: descend"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 4.99,
+    "green": 4.67
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    -0.14495782554149628,
+    -0.14424847066402435
+   ],
+   "attempts": {
+    "right": 3
+   },
+   "final": {
+    "red": [
+     0.1924,
+     -0.4746,
+     0.0163
+    ],
+    "green": [
+     0.2563,
+     -0.4975,
+     0.0147
+    ]
+   },
+   "category": "missed_grasp"
+  },
+  {
+   "seed": 100167,
+   "success": false,
+   "steps": 400,
+   "wall": 6.8785080909729,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.08980413125021461,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     51,
+     "right: descend"
+    ],
+    [
+     72,
+     "right: close"
+    ],
+    [
+     88,
+     "right: lift"
+    ],
+    [
+     112,
+     "right: picked red gripper=0.150 ok=True"
+    ],
+    [
+     112,
+     "stack: carry"
+    ],
+    [
+     135,
+     "stack: lower"
+    ],
+    [
+     212,
+     "verify: red@2s [ 0.1630667  -0.39686049] green [ 0.1996502  -0.41572819]"
+    ],
+    [
+     212,
+     "stack: red not on green -> retry"
+    ],
+    [
+     212,
+     "right: pregrasp"
+    ],
+    [
+     241,
+     "right: descend"
+    ],
+    [
+     262,
+     "right: close"
+    ],
+    [
+     278,
+     "right: lift"
+    ],
+    [
+     302,
+     "right: picked red gripper=-0.152 ok=False"
+    ],
+    [
+     340,
+     "right: pregrasp"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 3.77,
+    "green": 4.28
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.15013569593429565,
+    -0.15158258378505707
+   ],
+   "attempts": {
+    "right": 3
+   },
+   "final": {
+    "red": [
+     0.2002,
+     -0.4188,
+     0.0154
+    ],
+    "green": [
+     0.2402,
+     -0.4291,
+     0.016
+    ]
+   },
+   "category": "misplaced_on_table"
+  },
+  {
+   "seed": 100168,
+   "success": false,
+   "steps": 400,
+   "wall": 7.34332799911499,
+   "ever_grasp": {
+    "red": false,
+    "green": false
+   },
+   "max_red_bottom": 0.0,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     82,
+     "right: descend"
+    ],
+    [
+     99,
+     "right: close"
+    ],
+    [
+     115,
+     "right: lift"
+    ],
+    [
+     139,
+     "right: picked red gripper=-0.150 ok=False"
+    ],
+    [
+     198,
+     "right: pregrasp"
+    ],
+    [
+     280,
+     "right: descend"
+    ],
+    [
+     286,
+     "right: close"
+    ],
+    [
+     302,
+     "right: lift"
+    ],
+    [
+     326,
+     "right: picked red gripper=-0.150 ok=False"
+    ],
+    [
+     388,
+     "right: pregrasp"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 5.93,
+    "green": 5.46
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    -0.15006884932518005,
+    -0.15006887912750244
+   ],
+   "attempts": {
+    "right": 3
+   },
+   "final": {
+    "red": [
+     0.2974,
+     -0.5362,
+     0.0139
+    ],
+    "green": [
+     0.2488,
+     -0.4628,
+     0.016
+    ]
+   },
+   "category": "missed_grasp"
+  },
+  {
+   "seed": 100169,
+   "success": false,
+   "steps": 400,
+   "wall": 7.299485445022583,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.09737571076366605,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     46,
+     "right: descend"
+    ],
+    [
+     67,
+     "right: close"
+    ],
+    [
+     84,
+     "right: lift"
+    ],
+    [
+     108,
+     "right: picked red gripper=0.226 ok=True"
+    ],
+    [
+     108,
+     "stack: carry"
+    ],
+    [
+     145,
+     "stack: lower"
+    ],
+    [
+     228,
+     "verify: red@2s [ 0.31715709 -0.3913099 ] green [ 0.30587522 -0.42376104]"
+    ],
+    [
+     228,
+     "stack: red not on green -> retry"
+    ],
+    [
+     228,
+     "right: pregrasp"
+    ],
+    [
+     310,
+     "right: descend"
+    ],
+    [
+     321,
+     "right: close"
+    ],
+    [
+     337,
+     "right: lift"
+    ],
+    [
+     361,
+     "right: picked red gripper=-0.151 ok=False"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 1.63,
+    "green": 1.48
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.22632528841495514,
+    -0.15061981976032257
+   ],
+   "attempts": {
+    "right": 2
+   },
+   "final": {
+    "red": [
+     0.3037,
+     -0.3984,
+     0.0161
+    ],
+    "green": [
+     0.2949,
+     -0.4332,
+     0.0138
+    ]
+   },
+   "category": "misplaced_on_table"
+  },
+  {
+   "seed": 100170,
+   "success": false,
+   "steps": 400,
+   "wall": 6.865066766738892,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.0,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     78,
+     "right: descend"
+    ],
+    [
+     95,
+     "right: close"
+    ],
+    [
+     111,
+     "right: lift"
+    ],
+    [
+     135,
+     "right: picked red gripper=-0.150 ok=False"
+    ],
+    [
+     191,
+     "right: pregrasp"
+    ],
+    [
+     259,
+     "right: descend"
+    ],
+    [
+     280,
+     "right: close"
+    ],
+    [
+     296,
+     "right: lift"
+    ],
+    [
+     320,
+     "right: picked red gripper=-0.152 ok=False"
+    ],
+    [
+     373,
+     "right: pregrasp"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 2.6,
+    "green": 2.39
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    -0.15038621425628662,
+    -0.15177197754383087
+   ],
+   "attempts": {
+    "right": 3
+   },
+   "final": {
+    "red": [
+     0.2849,
+     -0.496,
+     0.0136
+    ],
+    "green": [
+     0.2085,
+     -0.4903,
+     0.015
+    ]
+   },
+   "category": "misplaced_on_table"
+  },
+  {
+   "seed": 100171,
+   "success": false,
+   "steps": 400,
+   "wall": 6.79617977142334,
+   "ever_grasp": {
+    "red": false,
+    "green": false
+   },
+   "max_red_bottom": 0.0,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     46,
+     "right: descend"
+    ],
+    [
+     67,
+     "right: close"
+    ],
+    [
+     83,
+     "right: lift"
+    ],
+    [
+     107,
+     "right: picked red gripper=-0.146 ok=False"
+    ],
+    [
+     146,
+     "right: pregrasp"
+    ],
+    [
+     228,
+     "right: descend"
+    ],
+    [
+     249,
+     "right: close"
+    ],
+    [
+     265,
+     "right: lift"
+    ],
+    [
+     289,
+     "right: picked red gripper=-0.147 ok=False"
+    ],
+    [
+     368,
+     "right: pregrasp"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 5.01,
+    "green": 4.28
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    -0.1459963619709015,
+    -0.14654912054538727
+   ],
+   "attempts": {
+    "right": 3
+   },
+   "final": {
+    "red": [
+     0.2238,
+     -0.5387,
+     0.015
+    ],
+    "green": [
+     0.2456,
+     -0.4259,
+     0.0146
+    ]
+   },
+   "category": "missed_grasp"
+  },
+  {
+   "seed": 100172,
+   "success": true,
+   "steps": 168,
+   "wall": 2.9527406692504883,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.10125149478253458,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     51,
+     "right: descend"
+    ],
+    [
+     72,
+     "right: close"
+    ],
+    [
+     88,
+     "right: lift"
+    ],
+    [
+     112,
+     "right: picked red gripper=0.090 ok=True"
+    ],
+    [
+     112,
+     "stack: carry"
+    ],
+    [
+     124,
+     "stack: lower"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 1.84,
+    "green": 1.7
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.08959667384624481
+   ],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.2202,
+     -0.4604,
+     0.0468
+    ],
+    "green": [
+     0.2137,
+     -0.4686,
+     0.016
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100173,
+   "success": false,
+   "steps": 400,
+   "wall": 6.802396774291992,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.00027674572145095465,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     63,
+     "right: descend"
+    ],
+    [
+     84,
+     "right: close"
+    ],
+    [
+     100,
+     "right: lift"
+    ],
+    [
+     124,
+     "right: picked red gripper=-0.148 ok=False"
+    ],
+    [
+     174,
+     "right: pregrasp"
+    ],
+    [
+     229,
+     "right: descend"
+    ],
+    [
+     250,
+     "right: close"
+    ],
+    [
+     266,
+     "right: lift"
+    ],
+    [
+     291,
+     "right: picked red gripper=-0.150 ok=False"
+    ],
+    [
+     342,
+     "right: pregrasp"
+    ],
+    [
+     392,
+     "right: descend"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 2.86,
+    "green": 3.41
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    -0.148057758808136,
+    -0.14956775307655334
+   ],
+   "attempts": {
+    "right": 3
+   },
+   "final": {
+    "red": [
+     0.2751,
+     -0.5087,
+     0.014
+    ],
+    "green": [
+     0.2027,
+     -0.5321,
+     0.0158
+    ]
+   },
+   "category": "misplaced_on_table"
+  },
+  {
+   "seed": 100174,
+   "success": false,
+   "steps": 400,
+   "wall": 6.875422239303589,
+   "ever_grasp": {
+    "red": false,
+    "green": true
+   },
+   "max_red_bottom": 0.0,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     34,
+     "right: descend"
+    ],
+    [
+     55,
+     "right: close"
+    ],
+    [
+     71,
+     "right: lift"
+    ],
+    [
+     95,
+     "right: picked red gripper=-0.143 ok=False"
+    ],
+    [
+     121,
+     "right: pregrasp"
+    ],
+    [
+     185,
+     "right: descend"
+    ],
+    [
+     207,
+     "right: close"
+    ],
+    [
+     223,
+     "right: lift"
+    ],
+    [
+     247,
+     "right: picked red gripper=-0.140 ok=False"
+    ],
+    [
+     309,
+     "right: pregrasp"
+    ],
+    [
+     341,
+     "right: descend"
+    ],
+    [
+     362,
+     "right: close"
+    ],
+    [
+     379,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 4.93,
+    "green": 4.53
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    -0.14347484707832336,
+    -0.13962513208389282
+   ],
+   "attempts": {
+    "right": 3
+   },
+   "final": {
+    "red": [
+     0.2328,
+     -0.5287,
+     0.0164
+    ],
+    "green": [
+     0.188,
+     -0.4753,
+     0.1158
+    ]
+   },
+   "category": "missed_grasp"
+  },
+  {
+   "seed": 100175,
+   "success": false,
+   "steps": 400,
+   "wall": 6.794139385223389,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.00011655138049517129,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     71,
+     "right: descend"
+    ],
+    [
+     92,
+     "right: close"
+    ],
+    [
+     108,
+     "right: lift"
+    ],
+    [
+     132,
+     "right: picked red gripper=-0.110 ok=False"
+    ],
+    [
+     196,
+     "right: pregrasp"
+    ],
+    [
+     262,
+     "right: descend"
+    ],
+    [
+     283,
+     "right: close"
+    ],
+    [
+     299,
+     "right: lift"
+    ],
+    [
+     323,
+     "right: picked red gripper=-0.110 ok=False"
+    ],
+    [
+     375,
+     "right: pregrasp"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 3.79,
+    "green": 3.52
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    -0.10991783440113068,
+    -0.11023295670747757
+   ],
+   "attempts": {
+    "right": 3
+   },
+   "final": {
+    "red": [
+     0.2919,
+     -0.4546,
+     0.0144
+    ],
+    "green": [
+     0.213,
+     -0.4777,
+     0.0144
+    ]
+   },
+   "category": "misplaced_on_table"
+  },
+  {
+   "seed": 100176,
+   "success": true,
+   "steps": 379,
+   "wall": 6.631724119186401,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.09798886003605002,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     48,
+     "right: descend"
+    ],
+    [
+     69,
+     "right: close"
+    ],
+    [
+     85,
+     "right: lift"
+    ],
+    [
+     109,
+     "right: picked red gripper=0.161 ok=True"
+    ],
+    [
+     109,
+     "stack: carry"
+    ],
+    [
+     137,
+     "stack: lower"
+    ],
+    [
+     229,
+     "verify: red@2s [ 0.19898237 -0.53504235] green [ 0.22022561 -0.52751054]"
+    ],
+    [
+     229,
+     "stack: red not on green -> retry"
+    ],
+    [
+     229,
+     "right: pregrasp"
+    ],
+    [
+     266,
+     "right: descend"
+    ],
+    [
+     287,
+     "right: close"
+    ],
+    [
+     303,
+     "right: lift"
+    ],
+    [
+     327,
+     "right: picked red gripper=0.160 ok=True"
+    ],
+    [
+     327,
+     "stack: carry"
+    ],
+    [
+     347,
+     "stack: lower"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.23,
+    "green": 0.94
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.16057761013507843,
+    0.15980443358421326
+   ],
+   "attempts": {
+    "right": 2
+   },
+   "final": {
+    "red": [
+     0.2251,
+     -0.5236,
+     0.0478
+    ],
+    "green": [
+     0.226,
+     -0.5201,
+     0.0163
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100177,
+   "success": false,
+   "steps": 400,
+   "wall": 6.931731700897217,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.08731838150480227,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     58,
+     "right: descend"
+    ],
+    [
+     79,
+     "right: close"
+    ],
+    [
+     95,
+     "right: lift"
+    ],
+    [
+     119,
+     "right: picked red gripper=-0.119 ok=False"
+    ],
+    [
+     166,
+     "right: pregrasp"
+    ],
+    [
+     221,
+     "right: descend"
+    ],
+    [
+     242,
+     "right: close"
+    ],
+    [
+     258,
+     "right: lift"
+    ],
+    [
+     282,
+     "right: picked red gripper=0.213 ok=True"
+    ],
+    [
+     282,
+     "stack: carry"
+    ],
+    [
+     295,
+     "stack: lower"
+    ],
+    [
+     373,
+     "verify: red@2s [ 0.19316098 -0.51252216] green [ 0.23198123 -0.50625468]"
+    ],
+    [
+     373,
+     "stack: red not on green -> retry"
+    ],
+    [
+     373,
+     "right: pregrasp"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 3.17,
+    "green": 3.36
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    -0.11869882792234421,
+    0.21282394230365753
+   ],
+   "attempts": {
+    "right": 3
+   },
+   "final": {
+    "red": [
+     0.2216,
+     -0.5273,
+     0.0157
+    ],
+    "green": [
+     0.2657,
+     -0.5052,
+     0.0156
+    ]
+   },
+   "category": "misplaced_on_table"
+  },
+  {
+   "seed": 100178,
+   "success": true,
+   "steps": 207,
+   "wall": 3.7294366359710693,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.09352258078670783,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     80,
+     "right: descend"
+    ],
+    [
+     97,
+     "right: close"
+    ],
+    [
+     113,
+     "right: lift"
+    ],
+    [
+     137,
+     "right: picked red gripper=0.210 ok=True"
+    ],
+    [
+     137,
+     "stack: carry"
+    ],
+    [
+     163,
+     "stack: lower"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 2.22,
+    "green": 2.22
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.21033047139644623
+   ],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.2534,
+     -0.4775,
+     0.0425
+    ],
+    "green": [
+     0.2492,
+     -0.4912,
+     0.0137
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100179,
+   "success": true,
+   "steps": 194,
+   "wall": 3.504598617553711,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.10376398494035448,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     61,
+     "right: descend"
+    ],
+    [
+     82,
+     "right: close"
+    ],
+    [
+     98,
+     "right: lift"
+    ],
+    [
+     122,
+     "right: picked red gripper=0.157 ok=True"
+    ],
+    [
+     122,
+     "stack: carry"
+    ],
+    [
+     158,
+     "stack: lower"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 1.18,
+    "green": 1.53
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.15704132616519928
+   ],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.3074,
+     -0.4283,
+     0.0447
+    ],
+    "green": [
+     0.31,
+     -0.4229,
+     0.0151
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100180,
+   "success": false,
+   "steps": 400,
+   "wall": 6.878541946411133,
+   "ever_grasp": {
+    "red": false,
+    "green": false
+   },
+   "max_red_bottom": 0.0,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     84,
+     "right: descend"
+    ],
+    [
+     105,
+     "right: close"
+    ],
+    [
+     121,
+     "right: lift"
+    ],
+    [
+     145,
+     "right: picked red gripper=-0.145 ok=False"
+    ],
+    [
+     227,
+     "right: pregrasp"
+    ],
+    [
+     299,
+     "right: descend"
+    ],
+    [
+     320,
+     "right: close"
+    ],
+    [
+     336,
+     "right: lift"
+    ],
+    [
+     360,
+     "right: picked red gripper=-0.150 ok=False"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 5.51,
+    "green": 5.53
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    -0.14467300474643707,
+    -0.14990234375
+   ],
+   "attempts": {
+    "right": 2
+   },
+   "final": {
+    "red": [
+     0.2611,
+     -0.5253,
+     0.0159
+    ],
+    "green": [
+     0.3096,
+     -0.5061,
+     0.0138
+    ]
+   },
+   "category": "missed_grasp"
+  },
+  {
+   "seed": 100181,
+   "success": false,
+   "steps": 400,
+   "wall": 7.032294034957886,
+   "ever_grasp": {
+    "red": false,
+    "green": false
+   },
+   "max_red_bottom": 0.0,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     72,
+     "right: descend"
+    ],
+    [
+     93,
+     "right: close"
+    ],
+    [
+     109,
+     "right: lift"
+    ],
+    [
+     133,
+     "right: picked red gripper=-0.152 ok=False"
+    ],
+    [
+     187,
+     "right: pregrasp"
+    ],
+    [
+     266,
+     "right: descend"
+    ],
+    [
+     281,
+     "right: close"
+    ],
+    [
+     297,
+     "right: lift"
+    ],
+    [
+     321,
+     "right: picked red gripper=-0.152 ok=False"
+    ],
+    [
+     382,
+     "right: pregrasp"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 5.07,
+    "green": 4.65
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    -0.15178115665912628,
+    -0.15178513526916504
+   ],
+   "attempts": {
+    "right": 3
+   },
+   "final": {
+    "red": [
+     0.2829,
+     -0.5072,
+     0.0143
+    ],
+    "green": [
+     0.1974,
+     -0.4977,
+     0.0155
+    ]
+   },
+   "category": "missed_grasp"
+  },
+  {
+   "seed": 100182,
+   "success": false,
+   "steps": 400,
+   "wall": 6.775924205780029,
+   "ever_grasp": {
+    "red": false,
+    "green": false
+   },
+   "max_red_bottom": 0.0005507684304816712,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     69,
+     "right: descend"
+    ],
+    [
+     90,
+     "right: close"
+    ],
+    [
+     106,
+     "right: lift"
+    ],
+    [
+     130,
+     "right: picked red gripper=-0.147 ok=False"
+    ],
+    [
+     192,
+     "right: pregrasp"
+    ],
+    [
+     243,
+     "right: descend"
+    ],
+    [
+     264,
+     "right: close"
+    ],
+    [
+     280,
+     "right: lift"
+    ],
+    [
+     304,
+     "right: picked red gripper=-0.150 ok=False"
+    ],
+    [
+     346,
+     "right: pregrasp"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 4.49,
+    "green": 4.34
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    -0.14727364480495453,
+    -0.14980794489383698
+   ],
+   "attempts": {
+    "right": 3
+   },
+   "final": {
+    "red": [
+     0.2081,
+     -0.4467,
+     0.0154
+    ],
+    "green": [
+     0.2358,
+     -0.3885,
+     0.0163
+    ]
+   },
+   "category": "missed_grasp"
+  },
+  {
+   "seed": 100183,
+   "success": false,
+   "steps": 400,
+   "wall": 6.776395320892334,
+   "ever_grasp": {
+    "red": false,
+    "green": false
+   },
+   "max_red_bottom": 0.0,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     38,
+     "right: descend"
+    ],
+    [
+     60,
+     "right: close"
+    ],
+    [
+     76,
+     "right: lift"
+    ],
+    [
+     100,
+     "right: picked red gripper=-0.141 ok=False"
+    ],
+    [
+     136,
+     "right: pregrasp"
+    ],
+    [
+     218,
+     "right: descend"
+    ],
+    [
+     239,
+     "right: close"
+    ],
+    [
+     255,
+     "right: lift"
+    ],
+    [
+     279,
+     "right: picked red gripper=-0.144 ok=False"
+    ],
+    [
+     358,
+     "right: pregrasp"
+    ],
+    [
+     388,
+     "right: descend"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 4.07,
+    "green": 3.57
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    -0.1414644569158554,
+    -0.14447534084320068
+   ],
+   "attempts": {
+    "right": 3
+   },
+   "final": {
+    "red": [
+     0.2007,
+     -0.5104,
+     0.0156
+    ],
+    "green": [
+     0.1904,
+     -0.4437,
+     0.0136
+    ]
+   },
+   "category": "missed_grasp"
+  },
+  {
+   "seed": 100184,
+   "success": false,
+   "steps": 400,
+   "wall": 6.779086589813232,
+   "ever_grasp": {
+    "red": false,
+    "green": false
+   },
+   "max_red_bottom": 0.0,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     71,
+     "right: descend"
+    ],
+    [
+     92,
+     "right: close"
+    ],
+    [
+     108,
+     "right: lift"
+    ],
+    [
+     132,
+     "right: picked red gripper=-0.151 ok=False"
+    ],
+    [
+     187,
+     "right: pregrasp"
+    ],
+    [
+     261,
+     "right: descend"
+    ],
+    [
+     282,
+     "right: close"
+    ],
+    [
+     298,
+     "right: lift"
+    ],
+    [
+     322,
+     "right: picked red gripper=-0.151 ok=False"
+    ],
+    [
+     379,
+     "right: pregrasp"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 3.68,
+    "green": 2.6
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    -0.15125593543052673,
+    -0.15125581622123718
+   ],
+   "attempts": {
+    "right": 3
+   },
+   "final": {
+    "red": [
+     0.2965,
+     -0.5364,
+     0.0165
+    ],
+    "green": [
+     0.193,
+     -0.4605,
+     0.0139
+    ]
+   },
+   "category": "missed_grasp"
+  },
+  {
+   "seed": 100185,
+   "success": false,
+   "steps": 400,
+   "wall": 6.922593355178833,
+   "ever_grasp": {
+    "red": false,
+    "green": false
+   },
+   "max_red_bottom": 2.6470101578045246e-05,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     44,
+     "right: descend"
+    ],
+    [
+     65,
+     "right: close"
+    ],
+    [
+     81,
+     "right: lift"
+    ],
+    [
+     105,
+     "right: picked red gripper=-0.152 ok=False"
+    ],
+    [
+     142,
+     "right: pregrasp"
+    ],
+    [
+     186,
+     "right: descend"
+    ],
+    [
+     207,
+     "right: close"
+    ],
+    [
+     223,
+     "right: lift"
+    ],
+    [
+     247,
+     "right: picked red gripper=-0.152 ok=False"
+    ],
+    [
+     295,
+     "right: pregrasp"
+    ],
+    [
+     335,
+     "right: descend"
+    ],
+    [
+     356,
+     "right: close"
+    ],
+    [
+     372,
+     "right: lift"
+    ],
+    [
+     396,
+     "right: picked red gripper=-0.152 ok=False"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 3.86,
+    "green": 3.21
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    -0.1515670120716095,
+    -0.1518828421831131,
+    -0.15157079696655273
+   ],
+   "attempts": {
+    "right": 3
+   },
+   "final": {
+    "red": [
+     0.1824,
+     -0.4288,
+     0.0157
+    ],
+    "green": [
+     0.2979,
+     -0.4769,
+     0.0143
+    ]
+   },
+   "category": "missed_grasp"
+  },
+  {
+   "seed": 100186,
+   "success": true,
+   "steps": 389,
+   "wall": 6.821650981903076,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.09889708229340069,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     61,
+     "right: descend"
+    ],
+    [
+     82,
+     "right: close"
+    ],
+    [
+     98,
+     "right: lift"
+    ],
+    [
+     122,
+     "right: picked red gripper=0.277 ok=True"
+    ],
+    [
+     122,
+     "stack: carry"
+    ],
+    [
+     138,
+     "stack: lower"
+    ],
+    [
+     220,
+     "verify: red@2s [ 0.21033497 -0.4012828 ] green [ 0.19750836 -0.41884068]"
+    ],
+    [
+     220,
+     "stack: red not on green -> retry"
+    ],
+    [
+     220,
+     "right: pregrasp"
+    ],
+    [
+     264,
+     "right: descend"
+    ],
+    [
+     285,
+     "right: close"
+    ],
+    [
+     301,
+     "right: lift"
+    ],
+    [
+     325,
+     "right: picked red gripper=0.302 ok=True"
+    ],
+    [
+     325,
+     "stack: carry"
+    ],
+    [
+     356,
+     "stack: lower"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 2.32,
+    "green": 2.1
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.2772776484489441,
+    0.3015860617160797
+   ],
+   "attempts": {
+    "right": 2
+   },
+   "final": {
+    "red": [
+     0.1954,
+     -0.425,
+     0.0436
+    ],
+    "green": [
+     0.2021,
+     -0.4339,
+     0.014
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100187,
+   "success": false,
+   "steps": 400,
+   "wall": 6.997459411621094,
+   "ever_grasp": {
+    "red": false,
+    "green": false
+   },
+   "max_red_bottom": 0.0003941703886422218,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     73,
+     "right: descend"
+    ],
+    [
+     94,
+     "right: close"
+    ],
+    [
+     110,
+     "right: lift"
+    ],
+    [
+     134,
+     "right: picked red gripper=-0.133 ok=False"
+    ],
+    [
+     189,
+     "right: pregrasp"
+    ],
+    [
+     271,
+     "right: descend"
+    ],
+    [
+     285,
+     "right: close"
+    ],
+    [
+     301,
+     "right: lift"
+    ],
+    [
+     325,
+     "right: picked red gripper=-0.130 ok=False"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 2.17,
+    "green": 1.97
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    -0.1329854428768158,
+    -0.13007375597953796
+   ],
+   "attempts": {
+    "right": 2
+   },
+   "final": {
+    "red": [
+     0.3214,
+     -0.5804,
+     0.0157
+    ],
+    "green": [
+     0.191,
+     -0.4663,
+     0.0157
+    ]
+   },
+   "category": "missed_grasp"
+  },
+  {
+   "seed": 100188,
+   "success": false,
+   "steps": 400,
+   "wall": 6.922451734542847,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.10156288674080655,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     48,
+     "right: descend"
+    ],
+    [
+     69,
+     "right: close"
+    ],
+    [
+     85,
+     "right: lift"
+    ],
+    [
+     109,
+     "right: picked red gripper=-0.154 ok=False"
+    ],
+    [
+     146,
+     "right: pregrasp"
+    ],
+    [
+     194,
+     "right: descend"
+    ],
+    [
+     215,
+     "right: close"
+    ],
+    [
+     231,
+     "right: lift"
+    ],
+    [
+     255,
+     "right: picked red gripper=0.169 ok=True"
+    ],
+    [
+     255,
+     "stack: carry"
+    ],
+    [
+     267,
+     "stack: lower"
+    ],
+    [
+     358,
+     "verify: red@2s [ 0.21482062 -0.47485939] green [ 0.20168217 -0.45619059]"
+    ],
+    [
+     358,
+     "stack: red not on green -> retry"
+    ],
+    [
+     358,
+     "right: pregrasp"
+    ],
+    [
+     396,
+     "right: descend"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 1.75,
+    "green": 2.18
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    -0.1535107046365738,
+    0.16936174035072327
+   ],
+   "attempts": {
+    "right": 3
+   },
+   "final": {
+    "red": [
+     0.2188,
+     -0.4705,
+     0.0142
+    ],
+    "green": [
+     0.2108,
+     -0.4361,
+     0.0152
+    ]
+   },
+   "category": "misplaced_on_table"
+  },
+  {
+   "seed": 100189,
+   "success": false,
+   "steps": 400,
+   "wall": 7.197807788848877,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.08860227656542718,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     75,
+     "right: descend"
+    ],
+    [
+     96,
+     "right: close"
+    ],
+    [
+     112,
+     "right: lift"
+    ],
+    [
+     136,
+     "right: picked red gripper=-0.152 ok=False"
+    ],
+    [
+     191,
+     "right: pregrasp"
+    ],
+    [
+     270,
+     "right: descend"
+    ],
+    [
+     287,
+     "right: close"
+    ],
+    [
+     303,
+     "right: lift"
+    ],
+    [
+     327,
+     "right: picked red gripper=0.136 ok=True"
+    ],
+    [
+     327,
+     "stack: carry"
+    ],
+    [
+     340,
+     "stack: lower"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 1.37,
+    "green": 1.48
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    -0.15152525901794434,
+    0.1357080042362213
+   ],
+   "attempts": {
+    "right": 2
+   },
+   "final": {
+    "red": [
+     0.268,
+     -0.5343,
+     0.0143
+    ],
+    "green": [
+     0.2781,
+     -0.5028,
+     0.0138
+    ]
+   },
+   "category": "misplaced_on_table"
+  },
+  {
+   "seed": 100190,
+   "success": false,
+   "steps": 400,
+   "wall": 6.816408634185791,
+   "ever_grasp": {
+    "red": false,
+    "green": false
+   },
+   "max_red_bottom": 0.0,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     62,
+     "right: descend"
+    ],
+    [
+     83,
+     "right: close"
+    ],
+    [
+     99,
+     "right: lift"
+    ],
+    [
+     123,
+     "right: picked red gripper=-0.145 ok=False"
+    ],
+    [
+     171,
+     "right: pregrasp"
+    ],
+    [
+     230,
+     "right: descend"
+    ],
+    [
+     251,
+     "right: close"
+    ],
+    [
+     267,
+     "right: lift"
+    ],
+    [
+     291,
+     "right: picked red gripper=-0.145 ok=False"
+    ],
+    [
+     340,
+     "right: pregrasp"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 3.4,
+    "green": 3.03
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    -0.14464733004570007,
+    -0.14460381865501404
+   ],
+   "attempts": {
+    "right": 3
+   },
+   "final": {
+    "red": [
+     0.2725,
+     -0.4333,
+     0.0147
+    ],
+    "green": [
+     0.2132,
+     -0.458,
+     0.0139
+    ]
+   },
+   "category": "missed_grasp"
+  },
+  {
+   "seed": 100191,
+   "success": false,
+   "steps": 400,
+   "wall": 7.03993034362793,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.0914498342746829,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     70,
+     "right: descend"
+    ],
+    [
+     91,
+     "right: close"
+    ],
+    [
+     107,
+     "right: lift"
+    ],
+    [
+     131,
+     "right: picked red gripper=0.254 ok=True"
+    ],
+    [
+     131,
+     "stack: carry"
+    ],
+    [
+     155,
+     "stack: lower"
+    ],
+    [
+     231,
+     "verify: red@2s [ 0.16693332 -0.3864647 ] green [ 0.18613742 -0.40301065]"
+    ],
+    [
+     231,
+     "stack: red not on green -> retry"
+    ],
+    [
+     231,
+     "right: pregrasp"
+    ],
+    [
+     313,
+     "right: descend"
+    ],
+    [
+     334,
+     "right: close"
+    ],
+    [
+     350,
+     "right: lift"
+    ],
+    [
+     374,
+     "right: picked red gripper=0.196 ok=True"
+    ],
+    [
+     374,
+     "stack: carry"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 2.94,
+    "green": 3.03
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.25437939167022705,
+    0.19607611000537872
+   ],
+   "attempts": {
+    "right": 2
+   },
+   "final": {
+    "red": [
+     0.1923,
+     -0.3885,
+     0.0899
+    ],
+    "green": [
+     0.1937,
+     -0.4321,
+     0.016
+    ]
+   },
+   "category": "not_released_or_timeout"
+  },
+  {
+   "seed": 100192,
+   "success": false,
+   "steps": 400,
+   "wall": 6.85969877243042,
+   "ever_grasp": {
+    "red": false,
+    "green": false
+   },
+   "max_red_bottom": 0.0,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     64,
+     "right: descend"
+    ],
+    [
+     85,
+     "right: close"
+    ],
+    [
+     101,
+     "right: lift"
+    ],
+    [
+     125,
+     "right: picked red gripper=-0.115 ok=False"
+    ],
+    [
+     174,
+     "right: pregrasp"
+    ],
+    [
+     233,
+     "right: descend"
+    ],
+    [
+     254,
+     "right: close"
+    ],
+    [
+     270,
+     "right: lift"
+    ],
+    [
+     294,
+     "right: picked red gripper=-0.115 ok=False"
+    ],
+    [
+     343,
+     "right: pregrasp"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 4.69,
+    "green": 5.05
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    -0.11542478948831558,
+    -0.11541205644607544
+   ],
+   "attempts": {
+    "right": 3
+   },
+   "final": {
+    "red": [
+     0.3057,
+     -0.4712,
+     0.0144
+    ],
+    "green": [
+     0.2414,
+     -0.4756,
+     0.0152
+    ]
+   },
+   "category": "missed_grasp"
+  },
+  {
+   "seed": 100193,
+   "success": false,
+   "steps": 400,
+   "wall": 6.879337787628174,
+   "ever_grasp": {
+    "red": false,
+    "green": false
+   },
+   "max_red_bottom": 0.0,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     31,
+     "right: descend"
+    ],
+    [
+     52,
+     "right: close"
+    ],
+    [
+     68,
+     "right: lift"
+    ],
+    [
+     92,
+     "right: picked red gripper=-0.145 ok=False"
+    ],
+    [
+     117,
+     "right: pregrasp"
+    ],
+    [
+     181,
+     "right: descend"
+    ],
+    [
+     203,
+     "right: close"
+    ],
+    [
+     219,
+     "right: lift"
+    ],
+    [
+     243,
+     "right: picked red gripper=-0.146 ok=False"
+    ],
+    [
+     304,
+     "right: pregrasp"
+    ],
+    [
+     338,
+     "right: descend"
+    ],
+    [
+     359,
+     "right: close"
+    ],
+    [
+     375,
+     "right: lift"
+    ],
+    [
+     399,
+     "right: picked red gripper=-0.145 ok=False"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 4.33,
+    "green": 4.1
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    -0.14494647085666656,
+    -0.14646078646183014,
+    -0.1448795348405838
+   ],
+   "attempts": {
+    "right": 3
+   },
+   "final": {
+    "red": [
+     0.2167,
+     -0.4759,
+     0.0165
+    ],
+    "green": [
+     0.3015,
+     -0.4398,
+     0.0165
+    ]
+   },
+   "category": "missed_grasp"
+  },
+  {
+   "seed": 100194,
+   "success": false,
+   "steps": 400,
+   "wall": 6.937658786773682,
+   "ever_grasp": {
+    "red": false,
+    "green": false
+   },
+   "max_red_bottom": 0.0,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     70,
+     "right: descend"
+    ],
+    [
+     91,
+     "right: close"
+    ],
+    [
+     107,
+     "right: lift"
+    ],
+    [
+     131,
+     "right: picked red gripper=-0.120 ok=False"
+    ],
+    [
+     185,
+     "right: pregrasp"
+    ],
+    [
+     262,
+     "right: descend"
+    ],
+    [
+     279,
+     "right: close"
+    ],
+    [
+     295,
+     "right: lift"
+    ],
+    [
+     319,
+     "right: picked red gripper=-0.120 ok=False"
+    ],
+    [
+     383,
+     "right: pregrasp"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 1.15,
+    "green": 1.0
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    -0.1203068345785141,
+    -0.12030426412820816
+   ],
+   "attempts": {
+    "right": 3
+   },
+   "final": {
+    "red": [
+     0.3012,
+     -0.4625,
+     0.0139
+    ],
+    "green": [
+     0.248,
+     -0.5095,
+     0.0163
+    ]
+   },
+   "category": "missed_grasp"
+  },
+  {
+   "seed": 100195,
+   "success": false,
+   "steps": 400,
+   "wall": 6.63842511177063,
+   "ever_grasp": {
+    "red": false,
+    "green": false
+   },
+   "max_red_bottom": 0.0,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     72,
+     "right: descend"
+    ],
+    [
+     93,
+     "right: close"
+    ],
+    [
+     109,
+     "right: lift"
+    ],
+    [
+     133,
+     "right: picked red gripper=-0.151 ok=False"
+    ],
+    [
+     199,
+     "right: pregrasp"
+    ],
+    [
+     257,
+     "right: descend"
+    ],
+    [
+     279,
+     "right: close"
+    ],
+    [
+     295,
+     "right: lift"
+    ],
+    [
+     319,
+     "right: picked red gripper=-0.157 ok=False"
+    ],
+    [
+     366,
+     "right: pregrasp"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 1.65,
+    "green": 2.18
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    -0.15089526772499084,
+    -0.15673965215682983
+   ],
+   "attempts": {
+    "right": 3
+   },
+   "final": {
+    "red": [
+     0.2767,
+     -0.525,
+     0.0152
+    ],
+    "green": [
+     0.2346,
+     -0.5239,
+     0.0139
+    ]
+   },
+   "category": "missed_grasp"
+  },
+  {
+   "seed": 100196,
+   "success": false,
+   "steps": 400,
+   "wall": 7.008832216262817,
+   "ever_grasp": {
+    "red": false,
+    "green": false
+   },
+   "max_red_bottom": 0.0,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     47,
+     "right: descend"
+    ],
+    [
+     68,
+     "right: close"
+    ],
+    [
+     84,
+     "right: lift"
+    ],
+    [
+     108,
+     "right: picked red gripper=-0.151 ok=False"
+    ],
+    [
+     145,
+     "right: pregrasp"
+    ],
+    [
+     191,
+     "right: descend"
+    ],
+    [
+     212,
+     "right: close"
+    ],
+    [
+     228,
+     "right: lift"
+    ],
+    [
+     252,
+     "right: picked red gripper=-0.151 ok=False"
+    ],
+    [
+     298,
+     "right: pregrasp"
+    ],
+    [
+     342,
+     "right: descend"
+    ],
+    [
+     363,
+     "right: close"
+    ],
+    [
+     380,
+     "right: lift"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 2.66,
+    "green": 2.71
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    -0.15083615481853485,
+    -0.15087208151817322
+   ],
+   "attempts": {
+    "right": 3
+   },
+   "final": {
+    "red": [
+     0.1982,
+     -0.4248,
+     0.0149
+    ],
+    "green": [
+     0.3047,
+     -0.5123,
+     0.0154
+    ]
+   },
+   "category": "missed_grasp"
+  },
+  {
+   "seed": 100197,
+   "success": true,
+   "steps": 151,
+   "wall": 2.6966495513916016,
+   "ever_grasp": {
+    "red": true,
+    "green": false
+   },
+   "max_red_bottom": 0.102633891354683,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     38,
+     "right: descend"
+    ],
+    [
+     60,
+     "right: close"
+    ],
+    [
+     76,
+     "right: lift"
+    ],
+    [
+     100,
+     "right: picked red gripper=0.171 ok=True"
+    ],
+    [
+     100,
+     "stack: carry"
+    ],
+    [
+     118,
+     "stack: lower"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 1.93,
+    "green": 2.1
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.1710076481103897
+   ],
+   "attempts": {
+    "right": 1
+   },
+   "final": {
+    "red": [
+     0.213,
+     -0.4427,
+     0.0474
+    ],
+    "green": [
+     0.22,
+     -0.4491,
+     0.0164
+    ]
+   },
+   "category": "success"
+  },
+  {
+   "seed": 100198,
+   "success": false,
+   "steps": 400,
+   "wall": 6.651640892028809,
+   "ever_grasp": {
+    "red": false,
+    "green": false
+   },
+   "max_red_bottom": 2.9521135502114104e-06,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     30,
+     "right: descend"
+    ],
+    [
+     51,
+     "right: close"
+    ],
+    [
+     67,
+     "right: lift"
+    ],
+    [
+     91,
+     "right: picked red gripper=-0.144 ok=False"
+    ],
+    [
+     118,
+     "right: pregrasp"
+    ],
+    [
+     177,
+     "right: descend"
+    ],
+    [
+     198,
+     "right: close"
+    ],
+    [
+     216,
+     "right: lift"
+    ],
+    [
+     240,
+     "right: picked red gripper=-0.144 ok=False"
+    ],
+    [
+     299,
+     "right: pregrasp"
+    ],
+    [
+     333,
+     "right: descend"
+    ],
+    [
+     354,
+     "right: close"
+    ],
+    [
+     370,
+     "right: lift"
+    ],
+    [
+     394,
+     "right: picked red gripper=-0.144 ok=False"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 4.52,
+    "green": 4.63
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    -0.14435577392578125,
+    -0.14425964653491974,
+    -0.14425384998321533
+   ],
+   "attempts": {
+    "right": 3
+   },
+   "final": {
+    "red": [
+     0.1855,
+     -0.4169,
+     0.0161
+    ],
+    "green": [
+     0.3101,
+     -0.4266,
+     0.0135
+    ]
+   },
+   "category": "missed_grasp"
+  },
+  {
+   "seed": 100199,
+   "success": false,
+   "steps": 400,
+   "wall": 6.602587938308716,
+   "ever_grasp": {
+    "red": false,
+    "green": false
+   },
+   "max_red_bottom": 3.262420561958232e-05,
+   "events": [
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     66,
+     "right: descend"
+    ],
+    [
+     87,
+     "right: close"
+    ],
+    [
+     103,
+     "right: lift"
+    ],
+    [
+     127,
+     "right: picked red gripper=-0.152 ok=False"
+    ],
+    [
+     179,
+     "right: pregrasp"
+    ],
+    [
+     261,
+     "right: descend"
+    ],
+    [
+     282,
+     "right: close"
+    ],
+    [
+     298,
+     "right: lift"
+    ],
+    [
+     322,
+     "right: picked red gripper=-0.145 ok=False"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 6.3,
+    "green": 5.0
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    -0.15151222050189972,
+    -0.14535802602767944
+   ],
+   "attempts": {
+    "right": 2
+   },
+   "final": {
+    "red": [
+     0.2613,
+     -0.5484,
+     0.0139
+    ],
+    "green": [
+     0.2673,
+     -0.4219,
+     0.0157
+    ]
+   },
+   "category": "missed_grasp"
+  }
+ ]
+}

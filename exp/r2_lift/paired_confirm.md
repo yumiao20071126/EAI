@@ -1,0 +1,72 @@
+| A (r2_lift) | condition | A k/100 | B | B k/100 | A-only / B-only | exact McNemar p |
+|---|---|---|---|---|---|---|
+| bc_dagger_v2 | nominal | 100 | rule_based | 100 | 0 / 0 | 1 |
+| bc_dagger_v2 | nominal | 100 | rule_based_front | 100 | 0 / 0 | 1 |
+| bc_dagger_v2 | nominal | 100 | bc_dagger | 100 | 0 / 0 | 1 |
+| bc_dagger_v2 | nominal | 100 | bc_dagger_seed1 | 100 | 0 / 0 | 1 |
+| bc_dagger_v2 | nominal | 100 | bc_dagger_seed2 | 100 | 0 / 0 | 1 |
+| bc_dagger_v2 | nominal | 100 | bc_dagger_explore | 100 | 0 / 0 | 1 |
+| bc_dagger_v2 | nominal | 100 | bc | 94 | 6 / 0 | 0.0312 |
+| bc_dagger_v2 | nominal | 100 | abl_full_ref | 100 | 0 / 0 | 1 |
+| bc_dagger_v2 | nominal | 100 | abl_bc_equal_data | 100 | 0 / 0 | 1 |
+| bc_dagger_v2 | real_perturb | 100 | rule_based | 100 | 0 / 0 | 1 |
+| bc_dagger_v2 | real_perturb | 100 | rule_based_front | 87 | 13 / 0 | 0.000244 |
+| bc_dagger_v2 | real_perturb | 100 | bc_dagger | 100 | 0 / 0 | 1 |
+| bc_dagger_v2 | real_perturb | 100 | bc_dagger_seed1 | 98 | 2 / 0 | 0.5 |
+| bc_dagger_v2 | real_perturb | 100 | bc_dagger_seed2 | 100 | 0 / 0 | 1 |
+| bc_dagger_v2 | real_perturb | 100 | bc_dagger_explore | 98 | 2 / 0 | 0.5 |
+| bc_dagger_v2 | real_perturb | 100 | bc | 89 | 11 / 0 | 0.000977 |
+| bc_dagger_v2 | real_perturb | 100 | abl_full_ref | 99 | 1 / 0 | 1 |
+| bc_dagger_v2 | real_perturb | 100 | abl_bc_equal_data | 100 | 0 / 0 | 1 |
+| bc_dagger_v2 | hard_perturb | 92 | rule_based | 99 | 1 / 8 | 0.0391 |
+| bc_dagger_v2 | hard_perturb | 92 | rule_based_front | 41 | 52 / 1 | 1.2e-14 |
+| bc_dagger_v2 | hard_perturb | 92 | bc_dagger | 79 | 18 / 5 | 0.0106 |
+| bc_dagger_v2 | hard_perturb | 92 | bc_dagger_seed1 | 76 | 21 / 5 | 0.00249 |
+| bc_dagger_v2 | hard_perturb | 92 | bc_dagger_seed2 | 83 | 15 / 6 | 0.0784 |
+| bc_dagger_v2 | hard_perturb | 92 | bc_dagger_explore | 89 | 9 / 6 | 0.607 |
+| bc_dagger_v2 | hard_perturb | 92 | bc | 74 | 21 / 3 | 0.000277 |
+| bc_dagger_v2 | hard_perturb | 92 | abl_full_ref | 93 | 4 / 5 | 1 |
+| bc_dagger_v2 | hard_perturb | 92 | abl_bc_equal_data | 92 | 2 / 2 | 1 |
+| bc_dagger_v2_seed1 | nominal | 100 | rule_based | 100 | 0 / 0 | 1 |
+| bc_dagger_v2_seed1 | nominal | 100 | rule_based_front | 100 | 0 / 0 | 1 |
+| bc_dagger_v2_seed1 | nominal | 100 | bc_dagger | 100 | 0 / 0 | 1 |
+| bc_dagger_v2_seed1 | nominal | 100 | bc_dagger_seed1 | 100 | 0 / 0 | 1 |
+| bc_dagger_v2_seed1 | nominal | 100 | bc_dagger_seed2 | 100 | 0 / 0 | 1 |
+| bc_dagger_v2_seed1 | nominal | 100 | bc_dagger_explore | 100 | 0 / 0 | 1 |
+| bc_dagger_v2_seed1 | nominal | 100 | bc | 94 | 6 / 0 | 0.0312 |
+| bc_dagger_v2_seed1 | nominal | 100 | abl_full_ref | 100 | 0 / 0 | 1 |
+| bc_dagger_v2_seed1 | nominal | 100 | abl_bc_equal_data | 100 | 0 / 0 | 1 |
+| bc_dagger_v2_seed1 | real_perturb | 100 | rule_based | 100 | 0 / 0 | 1 |
+| bc_dagger_v2_seed1 | real_perturb | 100 | rule_based_front | 87 | 13 / 0 | 0.000244 |
+| bc_dagger_v2_seed1 | real_perturb | 100 | bc_dagger | 100 | 0 / 0 | 1 |
+| bc_dagger_v2_seed1 | real_perturb | 100 | bc_dagger_seed1 | 98 | 2 / 0 | 0.5 |
+| bc_dagger_v2_seed1 | real_perturb | 100 | bc_dagger_seed2 | 100 | 0 / 0 | 1 |
+| bc_dagger_v2_seed1 | real_perturb | 100 | bc_dagger_explore | 98 | 2 / 0 | 0.5 |
+| bc_dagger_v2_seed1 | real_perturb | 100 | bc | 89 | 11 / 0 | 0.000977 |
+| bc_dagger_v2_seed1 | real_perturb | 100 | abl_full_ref | 99 | 1 / 0 | 1 |
+| bc_dagger_v2_seed1 | real_perturb | 100 | abl_bc_equal_data | 100 | 0 / 0 | 1 |
+| bc_dagger_v2_seed1 | hard_perturb | 96 | rule_based | 99 | 1 / 4 | 0.375 |
+| bc_dagger_v2_seed1 | hard_perturb | 96 | rule_based_front | 41 | 58 / 3 | 3.29e-14 |
+| bc_dagger_v2_seed1 | hard_perturb | 96 | bc_dagger | 79 | 18 / 1 | 7.63e-05 |
+| bc_dagger_v2_seed1 | hard_perturb | 96 | bc_dagger_seed1 | 76 | 22 / 2 | 3.59e-05 |
+| bc_dagger_v2_seed1 | hard_perturb | 96 | bc_dagger_seed2 | 83 | 17 / 4 | 0.0072 |
+| bc_dagger_v2_seed1 | hard_perturb | 96 | bc_dagger_explore | 89 | 10 / 3 | 0.0923 |
+| bc_dagger_v2_seed1 | hard_perturb | 96 | bc | 74 | 24 / 2 | 1.05e-05 |
+| bc_dagger_v2_seed1 | hard_perturb | 96 | abl_full_ref | 93 | 6 / 3 | 0.508 |
+| bc_dagger_v2_seed1 | hard_perturb | 96 | abl_bc_equal_data | 92 | 8 / 4 | 0.388 |
+| bc_v2 | nominal | 98 | rule_based | 100 | 0 / 2 | 0.5 |
+| bc_v2 | nominal | 98 | rule_based_front | 100 | 0 / 2 | 0.5 |
+| bc_v2 | nominal | 98 | bc | 94 | 6 / 2 | 0.289 |
+| bc_v2 | nominal | 98 | abl_bc_equal_data | 100 | 0 / 2 | 0.5 |
+| bc_v2 | real_perturb | 94 | rule_based | 100 | 0 / 6 | 0.0312 |
+| bc_v2 | real_perturb | 94 | rule_based_front | 87 | 13 / 6 | 0.167 |
+| bc_v2 | real_perturb | 94 | bc | 89 | 10 / 5 | 0.302 |
+| bc_v2 | real_perturb | 94 | abl_bc_equal_data | 100 | 0 / 6 | 0.0312 |
+| bc_v2 | hard_perturb | 82 | rule_based | 99 | 1 / 18 | 7.63e-05 |
+| bc_v2 | hard_perturb | 82 | rule_based_front | 41 | 46 / 5 | 2.33e-09 |
+| bc_v2 | hard_perturb | 82 | bc | 74 | 17 / 9 | 0.169 |
+| bc_v2 | hard_perturb | 82 | abl_bc_equal_data | 92 | 5 / 15 | 0.0414 |
+
+nominal: round-2 bc_dagger_v2 seeds [100, 100] mean 100.0; round-1 bc_dagger seeds [100, 100, 100] mean 100.0
+real_perturb: round-2 bc_dagger_v2 seeds [100, 100] mean 100.0; round-1 bc_dagger seeds [100, 98, 100] mean 99.3
+hard_perturb: round-2 bc_dagger_v2 seeds [92, 96] mean 94.0; round-1 bc_dagger seeds [79, 76, 83] mean 79.3

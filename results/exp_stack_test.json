@@ -1,0 +1,3524 @@
+[
+  {
+    "method": "bc_dagger",
+    "task": "stack",
+    "condition": "nominal",
+    "seeds": [
+      100000,
+      100099
+    ],
+    "episodes": 100,
+    "successes": 100,
+    "success_rate": 1.0,
+    "avg_steps_success": 80.11,
+    "train_info": {
+      "ckpt": "exp/exp_stack/main/ckpt/iter6/ckpt_last.pt",
+      "meta": {
+        "n_params": 986122,
+        "frames": 125648,
+        "train_frames": 119469,
+        "val_frames": 6179,
+        "episodes": 1265,
+        "device": "cuda:0",
+        "steps_per_epoch": 1866,
+        "aux_keys": [
+          "green_pos",
+          "left_ee_pos",
+          "left_grasp_green",
+          "left_grasp_red",
+          "red_pos",
+          "right_ee_pos",
+          "right_grasp_green",
+          "right_grasp_red"
+        ],
+        "data_dirs": [
+          "exp/exp_stack/main/data/iter0",
+          "exp/exp_stack/main/data/iter1",
+          "exp/exp_stack/main/data/iter2",
+          "exp/exp_stack/main/data/iter3",
+          "exp/exp_stack/main/data/iter4",
+          "exp/exp_stack/main/data/iter5",
+          "exp/exp_stack/main/data/iter6"
+        ]
+      },
+      "epoch": 4,
+      "n_exec": null,
+      "temporal_ensemble": null
+    },
+    "notes": "exp_stack main iter6 (selected on val 50000-50199: nominal 199/200, real 189/200): 300 DART demos (seeds 10000-10299, perturb mix) -> BC 20 ep -> 6 DAgger iterations (beta .5/.25/.125/.0625 x150 rollouts, then beta 0 x200 rollouts twice; rollout seeds 11000-16199 subsets), warm start 8 epochs/iter capped 8000 steps; aux 0.1; n_exec 2",
+    "eval_config": {
+      "policy": "learned",
+      "ckpt": "exp/exp_stack/main/ckpt/iter6/ckpt_last.pt",
+      "policy_kwargs": "{}",
+      "task": "stack",
+      "condition": "nominal",
+      "seed_start": 100000,
+      "num_episodes": 100,
+      "num_workers": 2,
+      "env_image_size": null,
+      "full_res": false,
+      "cameras": null,
+      "max_steps": null,
+      "n_exec": null,
+      "temporal_ensemble": null,
+      "te_m": 0.1,
+      "te_window": null,
+      "device": "cpu",
+      "name": "exp_stack_test",
+      "out_json": null,
+      "method": "bc_dagger",
+      "notes": "exp_stack main iter6 (selected on val 50000-50199: nominal 199/200, real 189/200): 300 DART demos (seeds 10000-10299, perturb mix) -> BC 20 ep -> 6 DAgger iterations (beta .5/.25/.125/.0625 x150 rollouts, then beta 0 x200 rollouts twice; rollout seeds 11000-16199 subsets), warm start 8 epochs/iter capped 8000 steps; aux 0.1; n_exec 2",
+      "append": true,
+      "video_dir": null,
+      "num_videos": 0,
+      "backend": "so101sim"
+    },
+    "env": {
+      "task": "stack",
+      "image_size": [
+        96,
+        128
+      ],
+      "cameras": [
+        "front",
+        "right_wrist"
+      ],
+      "max_steps": null
+    },
+    "wall_time_s": 26.254857540130615,
+    "per_episode": [
+      {
+        "seed": 100000,
+        "success": true,
+        "steps": 83
+      },
+      {
+        "seed": 100001,
+        "success": true,
+        "steps": 88
+      },
+      {
+        "seed": 100002,
+        "success": true,
+        "steps": 73
+      },
+      {
+        "seed": 100003,
+        "success": true,
+        "steps": 79
+      },
+      {
+        "seed": 100004,
+        "success": true,
+        "steps": 69
+      },
+      {
+        "seed": 100005,
+        "success": true,
+        "steps": 72
+      },
+      {
+        "seed": 100006,
+        "success": true,
+        "steps": 77
+      },
+      {
+        "seed": 100007,
+        "success": true,
+        "steps": 73
+      },
+      {
+        "seed": 100008,
+        "success": true,
+        "steps": 180
+      },
+      {
+        "seed": 100009,
+        "success": true,
+        "steps": 71
+      },
+      {
+        "seed": 100010,
+        "success": true,
+        "steps": 82
+      },
+      {
+        "seed": 100011,
+        "success": true,
+        "steps": 69
+      },
+      {
+        "seed": 100012,
+        "success": true,
+        "steps": 83
+      },
+      {
+        "seed": 100013,
+        "success": true,
+        "steps": 73
+      },
+      {
+        "seed": 100014,
+        "success": true,
+        "steps": 84
+      },
+      {
+        "seed": 100015,
+        "success": true,
+        "steps": 85
+      },
+      {
+        "seed": 100016,
+        "success": true,
+        "steps": 69
+      },
+      {
+        "seed": 100017,
+        "success": true,
+        "steps": 85
+      },
+      {
+        "seed": 100018,
+        "success": true,
+        "steps": 80
+      },
+      {
+        "seed": 100019,
+        "success": true,
+        "steps": 82
+      },
+      {
+        "seed": 100020,
+        "success": true,
+        "steps": 83
+      },
+      {
+        "seed": 100021,
+        "success": true,
+        "steps": 81
+      },
+      {
+        "seed": 100022,
+        "success": true,
+        "steps": 77
+      },
+      {
+        "seed": 100023,
+        "success": true,
+        "steps": 69
+      },
+      {
+        "seed": 100024,
+        "success": true,
+        "steps": 75
+      },
+      {
+        "seed": 100025,
+        "success": true,
+        "steps": 82
+      },
+      {
+        "seed": 100026,
+        "success": true,
+        "steps": 71
+      },
+      {
+        "seed": 100027,
+        "success": true,
+        "steps": 76
+      },
+      {
+        "seed": 100028,
+        "success": true,
+        "steps": 79
+      },
+      {
+        "seed": 100029,
+        "success": true,
+        "steps": 81
+      },
+      {
+        "seed": 100030,
+        "success": true,
+        "steps": 72
+      },
+      {
+        "seed": 100031,
+        "success": true,
+        "steps": 75
+      },
+      {
+        "seed": 100032,
+        "success": true,
+        "steps": 70
+      },
+      {
+        "seed": 100033,
+        "success": true,
+        "steps": 89
+      },
+      {
+        "seed": 100034,
+        "success": true,
+        "steps": 78
+      },
+      {
+        "seed": 100035,
+        "success": true,
+        "steps": 75
+      },
+      {
+        "seed": 100036,
+        "success": true,
+        "steps": 80
+      },
+      {
+        "seed": 100037,
+        "success": true,
+        "steps": 79
+      },
+      {
+        "seed": 100038,
+        "success": true,
+        "steps": 78
+      },
+      {
+        "seed": 100039,
+        "success": true,
+        "steps": 124
+      },
+      {
+        "seed": 100040,
+        "success": true,
+        "steps": 72
+      },
+      {
+        "seed": 100041,
+        "success": true,
+        "steps": 70
+      },
+      {
+        "seed": 100042,
+        "success": true,
+        "steps": 80
+      },
+      {
+        "seed": 100043,
+        "success": true,
+        "steps": 77
+      },
+      {
+        "seed": 100044,
+        "success": true,
+        "steps": 68
+      },
+      {
+        "seed": 100045,
+        "success": true,
+        "steps": 65
+      },
+      {
+        "seed": 100046,
+        "success": true,
+        "steps": 86
+      },
+      {
+        "seed": 100047,
+        "success": true,
+        "steps": 88
+      },
+      {
+        "seed": 100048,
+        "success": true,
+        "steps": 77
+      },
+      {
+        "seed": 100049,
+        "success": true,
+        "steps": 81
+      },
+      {
+        "seed": 100050,
+        "success": true,
+        "steps": 79
+      },
+      {
+        "seed": 100051,
+        "success": true,
+        "steps": 79
+      },
+      {
+        "seed": 100052,
+        "success": true,
+        "steps": 74
+      },
+      {
+        "seed": 100053,
+        "success": true,
+        "steps": 77
+      },
+      {
+        "seed": 100054,
+        "success": true,
+        "steps": 83
+      },
+      {
+        "seed": 100055,
+        "success": true,
+        "steps": 77
+      },
+      {
+        "seed": 100056,
+        "success": true,
+        "steps": 136
+      },
+      {
+        "seed": 100057,
+        "success": true,
+        "steps": 73
+      },
+      {
+        "seed": 100058,
+        "success": true,
+        "steps": 71
+      },
+      {
+        "seed": 100059,
+        "success": true,
+        "steps": 77
+      },
+      {
+        "seed": 100060,
+        "success": true,
+        "steps": 77
+      },
+      {
+        "seed": 100061,
+        "success": true,
+        "steps": 77
+      },
+      {
+        "seed": 100062,
+        "success": true,
+        "steps": 70
+      },
+      {
+        "seed": 100063,
+        "success": true,
+        "steps": 75
+      },
+      {
+        "seed": 100064,
+        "success": true,
+        "steps": 65
+      },
+      {
+        "seed": 100065,
+        "success": true,
+        "steps": 72
+      },
+      {
+        "seed": 100066,
+        "success": true,
+        "steps": 71
+      },
+      {
+        "seed": 100067,
+        "success": true,
+        "steps": 86
+      },
+      {
+        "seed": 100068,
+        "success": true,
+        "steps": 89
+      },
+      {
+        "seed": 100069,
+        "success": true,
+        "steps": 69
+      },
+      {
+        "seed": 100070,
+        "success": true,
+        "steps": 81
+      },
+      {
+        "seed": 100071,
+        "success": true,
+        "steps": 73
+      },
+      {
+        "seed": 100072,
+        "success": true,
+        "steps": 67
+      },
+      {
+        "seed": 100073,
+        "success": true,
+        "steps": 97
+      },
+      {
+        "seed": 100074,
+        "success": true,
+        "steps": 71
+      },
+      {
+        "seed": 100075,
+        "success": true,
+        "steps": 151
+      },
+      {
+        "seed": 100076,
+        "success": true,
+        "steps": 80
+      },
+      {
+        "seed": 100077,
+        "success": true,
+        "steps": 85
+      },
+      {
+        "seed": 100078,
+        "success": true,
+        "steps": 91
+      },
+      {
+        "seed": 100079,
+        "success": true,
+        "steps": 77
+      },
+      {
+        "seed": 100080,
+        "success": true,
+        "steps": 71
+      },
+      {
+        "seed": 100081,
+        "success": true,
+        "steps": 75
+      },
+      {
+        "seed": 100082,
+        "success": true,
+        "steps": 79
+      },
+      {
+        "seed": 100083,
+        "success": true,
+        "steps": 84
+      },
+      {
+        "seed": 100084,
+        "success": true,
+        "steps": 69
+      },
+      {
+        "seed": 100085,
+        "success": true,
+        "steps": 78
+      },
+      {
+        "seed": 100086,
+        "success": true,
+        "steps": 82
+      },
+      {
+        "seed": 100087,
+        "success": true,
+        "steps": 68
+      },
+      {
+        "seed": 100088,
+        "success": true,
+        "steps": 67
+      },
+      {
+        "seed": 100089,
+        "success": true,
+        "steps": 74
+      },
+      {
+        "seed": 100090,
+        "success": true,
+        "steps": 88
+      },
+      {
+        "seed": 100091,
+        "success": true,
+        "steps": 79
+      },
+      {
+        "seed": 100092,
+        "success": true,
+        "steps": 75
+      },
+      {
+        "seed": 100093,
+        "success": true,
+        "steps": 68
+      },
+      {
+        "seed": 100094,
+        "success": true,
+        "steps": 85
+      },
+      {
+        "seed": 100095,
+        "success": true,
+        "steps": 95
+      },
+      {
+        "seed": 100096,
+        "success": true,
+        "steps": 80
+      },
+      {
+        "seed": 100097,
+        "success": true,
+        "steps": 76
+      },
+      {
+        "seed": 100098,
+        "success": true,
+        "steps": 72
+      },
+      {
+        "seed": 100099,
+        "success": true,
+        "steps": 81
+      }
+    ]
+  },
+  {
+    "method": "bc_dagger",
+    "task": "stack",
+    "condition": "real_perturb",
+    "seeds": [
+      100000,
+      100099
+    ],
+    "episodes": 100,
+    "successes": 90,
+    "success_rate": 0.9,
+    "avg_steps_success": 87.08888888888889,
+    "train_info": {
+      "ckpt": "exp/exp_stack/main/ckpt/iter6/ckpt_last.pt",
+      "meta": {
+        "n_params": 986122,
+        "frames": 125648,
+        "train_frames": 119469,
+        "val_frames": 6179,
+        "episodes": 1265,
+        "device": "cuda:0",
+        "steps_per_epoch": 1866,
+        "aux_keys": [
+          "green_pos",
+          "left_ee_pos",
+          "left_grasp_green",
+          "left_grasp_red",
+          "red_pos",
+          "right_ee_pos",
+          "right_grasp_green",
+          "right_grasp_red"
+        ],
+        "data_dirs": [
+          "exp/exp_stack/main/data/iter0",
+          "exp/exp_stack/main/data/iter1",
+          "exp/exp_stack/main/data/iter2",
+          "exp/exp_stack/main/data/iter3",
+          "exp/exp_stack/main/data/iter4",
+          "exp/exp_stack/main/data/iter5",
+          "exp/exp_stack/main/data/iter6"
+        ]
+      },
+      "epoch": 4,
+      "n_exec": null,
+      "temporal_ensemble": null
+    },
+    "notes": "exp_stack main iter6 (selected on val 50000-50199: nominal 199/200, real 189/200): 300 DART demos (seeds 10000-10299, perturb mix) -> BC 20 ep -> 6 DAgger iterations (beta .5/.25/.125/.0625 x150 rollouts, then beta 0 x200 rollouts twice; rollout seeds 11000-16199 subsets), warm start 8 epochs/iter capped 8000 steps; aux 0.1; n_exec 2",
+    "eval_config": {
+      "policy": "learned",
+      "ckpt": "exp/exp_stack/main/ckpt/iter6/ckpt_last.pt",
+      "policy_kwargs": "{}",
+      "task": "stack",
+      "condition": "real_perturb",
+      "seed_start": 100000,
+      "num_episodes": 100,
+      "num_workers": 2,
+      "env_image_size": null,
+      "full_res": false,
+      "cameras": null,
+      "max_steps": null,
+      "n_exec": null,
+      "temporal_ensemble": null,
+      "te_m": 0.1,
+      "te_window": null,
+      "device": "cpu",
+      "name": "exp_stack_test",
+      "out_json": null,
+      "method": "bc_dagger",
+      "notes": "exp_stack main iter6 (selected on val 50000-50199: nominal 199/200, real 189/200): 300 DART demos (seeds 10000-10299, perturb mix) -> BC 20 ep -> 6 DAgger iterations (beta .5/.25/.125/.0625 x150 rollouts, then beta 0 x200 rollouts twice; rollout seeds 11000-16199 subsets), warm start 8 epochs/iter capped 8000 steps; aux 0.1; n_exec 2",
+      "append": true,
+      "video_dir": null,
+      "num_videos": 0,
+      "backend": "so101sim"
+    },
+    "env": {
+      "task": "stack",
+      "image_size": [
+        96,
+        128
+      ],
+      "cameras": [
+        "front",
+        "right_wrist"
+      ],
+      "max_steps": null
+    },
+    "wall_time_s": 40.641374588012695,
+    "per_episode": [
+      {
+        "seed": 100000,
+        "success": true,
+        "steps": 87
+      },
+      {
+        "seed": 100001,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100002,
+        "success": true,
+        "steps": 73
+      },
+      {
+        "seed": 100003,
+        "success": true,
+        "steps": 91
+      },
+      {
+        "seed": 100004,
+        "success": true,
+        "steps": 77
+      },
+      {
+        "seed": 100005,
+        "success": true,
+        "steps": 70
+      },
+      {
+        "seed": 100006,
+        "success": true,
+        "steps": 76
+      },
+      {
+        "seed": 100007,
+        "success": true,
+        "steps": 74
+      },
+      {
+        "seed": 100008,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100009,
+        "success": true,
+        "steps": 85
+      },
+      {
+        "seed": 100010,
+        "success": true,
+        "steps": 83
+      },
+      {
+        "seed": 100011,
+        "success": true,
+        "steps": 72
+      },
+      {
+        "seed": 100012,
+        "success": true,
+        "steps": 85
+      },
+      {
+        "seed": 100013,
+        "success": true,
+        "steps": 71
+      },
+      {
+        "seed": 100014,
+        "success": true,
+        "steps": 90
+      },
+      {
+        "seed": 100015,
+        "success": true,
+        "steps": 109
+      },
+      {
+        "seed": 100016,
+        "success": true,
+        "steps": 193
+      },
+      {
+        "seed": 100017,
+        "success": true,
+        "steps": 84
+      },
+      {
+        "seed": 100018,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100019,
+        "success": true,
+        "steps": 93
+      },
+      {
+        "seed": 100020,
+        "success": true,
+        "steps": 210
+      },
+      {
+        "seed": 100021,
+        "success": true,
+        "steps": 75
+      },
+      {
+        "seed": 100022,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100023,
+        "success": true,
+        "steps": 72
+      },
+      {
+        "seed": 100024,
+        "success": true,
+        "steps": 83
+      },
+      {
+        "seed": 100025,
+        "success": true,
+        "steps": 91
+      },
+      {
+        "seed": 100026,
+        "success": true,
+        "steps": 66
+      },
+      {
+        "seed": 100027,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100028,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100029,
+        "success": true,
+        "steps": 87
+      },
+      {
+        "seed": 100030,
+        "success": true,
+        "steps": 76
+      },
+      {
+        "seed": 100031,
+        "success": true,
+        "steps": 78
+      },
+      {
+        "seed": 100032,
+        "success": true,
+        "steps": 69
+      },
+      {
+        "seed": 100033,
+        "success": true,
+        "steps": 96
+      },
+      {
+        "seed": 100034,
+        "success": true,
+        "steps": 78
+      },
+      {
+        "seed": 100035,
+        "success": true,
+        "steps": 71
+      },
+      {
+        "seed": 100036,
+        "success": true,
+        "steps": 79
+      },
+      {
+        "seed": 100037,
+        "success": true,
+        "steps": 77
+      },
+      {
+        "seed": 100038,
+        "success": true,
+        "steps": 87
+      },
+      {
+        "seed": 100039,
+        "success": true,
+        "steps": 82
+      },
+      {
+        "seed": 100040,
+        "success": true,
+        "steps": 69
+      },
+      {
+        "seed": 100041,
+        "success": true,
+        "steps": 75
+      },
+      {
+        "seed": 100042,
+        "success": true,
+        "steps": 85
+      },
+      {
+        "seed": 100043,
+        "success": true,
+        "steps": 76
+      },
+      {
+        "seed": 100044,
+        "success": true,
+        "steps": 69
+      },
+      {
+        "seed": 100045,
+        "success": true,
+        "steps": 80
+      },
+      {
+        "seed": 100046,
+        "success": true,
+        "steps": 171
+      },
+      {
+        "seed": 100047,
+        "success": true,
+        "steps": 84
+      },
+      {
+        "seed": 100048,
+        "success": true,
+        "steps": 82
+      },
+      {
+        "seed": 100049,
+        "success": true,
+        "steps": 87
+      },
+      {
+        "seed": 100050,
+        "success": true,
+        "steps": 89
+      },
+      {
+        "seed": 100051,
+        "success": true,
+        "steps": 82
+      },
+      {
+        "seed": 100052,
+        "success": true,
+        "steps": 76
+      },
+      {
+        "seed": 100053,
+        "success": true,
+        "steps": 88
+      },
+      {
+        "seed": 100054,
+        "success": true,
+        "steps": 77
+      },
+      {
+        "seed": 100055,
+        "success": true,
+        "steps": 73
+      },
+      {
+        "seed": 100056,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100057,
+        "success": true,
+        "steps": 78
+      },
+      {
+        "seed": 100058,
+        "success": true,
+        "steps": 72
+      },
+      {
+        "seed": 100059,
+        "success": true,
+        "steps": 73
+      },
+      {
+        "seed": 100060,
+        "success": true,
+        "steps": 84
+      },
+      {
+        "seed": 100061,
+        "success": true,
+        "steps": 107
+      },
+      {
+        "seed": 100062,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100063,
+        "success": true,
+        "steps": 82
+      },
+      {
+        "seed": 100064,
+        "success": true,
+        "steps": 64
+      },
+      {
+        "seed": 100065,
+        "success": true,
+        "steps": 66
+      },
+      {
+        "seed": 100066,
+        "success": true,
+        "steps": 80
+      },
+      {
+        "seed": 100067,
+        "success": true,
+        "steps": 91
+      },
+      {
+        "seed": 100068,
+        "success": true,
+        "steps": 85
+      },
+      {
+        "seed": 100069,
+        "success": true,
+        "steps": 77
+      },
+      {
+        "seed": 100070,
+        "success": true,
+        "steps": 79
+      },
+      {
+        "seed": 100071,
+        "success": true,
+        "steps": 81
+      },
+      {
+        "seed": 100072,
+        "success": true,
+        "steps": 165
+      },
+      {
+        "seed": 100073,
+        "success": true,
+        "steps": 71
+      },
+      {
+        "seed": 100074,
+        "success": true,
+        "steps": 69
+      },
+      {
+        "seed": 100075,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100076,
+        "success": true,
+        "steps": 79
+      },
+      {
+        "seed": 100077,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100078,
+        "success": true,
+        "steps": 99
+      },
+      {
+        "seed": 100079,
+        "success": true,
+        "steps": 81
+      },
+      {
+        "seed": 100080,
+        "success": true,
+        "steps": 72
+      },
+      {
+        "seed": 100081,
+        "success": true,
+        "steps": 73
+      },
+      {
+        "seed": 100082,
+        "success": true,
+        "steps": 87
+      },
+      {
+        "seed": 100083,
+        "success": true,
+        "steps": 77
+      },
+      {
+        "seed": 100084,
+        "success": true,
+        "steps": 80
+      },
+      {
+        "seed": 100085,
+        "success": true,
+        "steps": 71
+      },
+      {
+        "seed": 100086,
+        "success": true,
+        "steps": 90
+      },
+      {
+        "seed": 100087,
+        "success": true,
+        "steps": 130
+      },
+      {
+        "seed": 100088,
+        "success": true,
+        "steps": 73
+      },
+      {
+        "seed": 100089,
+        "success": true,
+        "steps": 73
+      },
+      {
+        "seed": 100090,
+        "success": true,
+        "steps": 82
+      },
+      {
+        "seed": 100091,
+        "success": true,
+        "steps": 75
+      },
+      {
+        "seed": 100092,
+        "success": true,
+        "steps": 77
+      },
+      {
+        "seed": 100093,
+        "success": true,
+        "steps": 63
+      },
+      {
+        "seed": 100094,
+        "success": true,
+        "steps": 81
+      },
+      {
+        "seed": 100095,
+        "success": true,
+        "steps": 107
+      },
+      {
+        "seed": 100096,
+        "success": true,
+        "steps": 95
+      },
+      {
+        "seed": 100097,
+        "success": true,
+        "steps": 71
+      },
+      {
+        "seed": 100098,
+        "success": true,
+        "steps": 126
+      },
+      {
+        "seed": 100099,
+        "success": true,
+        "steps": 199
+      }
+    ]
+  },
+  {
+    "method": "bc",
+    "task": "stack",
+    "condition": "nominal",
+    "seeds": [
+      100000,
+      100099
+    ],
+    "episodes": 100,
+    "successes": 53,
+    "success_rate": 0.53,
+    "avg_steps_success": 97.71698113207547,
+    "train_info": {
+      "ckpt": "exp/exp_stack/main/ckpt/iter0/ckpt_last.pt",
+      "meta": {
+        "n_params": 986122,
+        "frames": 29122,
+        "train_frames": 27850,
+        "val_frames": 1272,
+        "episodes": 265,
+        "device": "cpu",
+        "steps_per_epoch": 435,
+        "aux_keys": [
+          "green_pos",
+          "left_ee_pos",
+          "left_grasp_green",
+          "left_grasp_red",
+          "red_pos",
+          "right_ee_pos",
+          "right_grasp_green",
+          "right_grasp_red"
+        ],
+        "data_dirs": [
+          "exp/exp_stack/main/data/iter0"
+        ]
+      },
+      "epoch": 19,
+      "n_exec": null,
+      "temporal_ensemble": null
+    },
+    "notes": "exp_stack main iter0 = BC only: 265 successful DART demos (300 collected on seeds 10000-10299, perturb mix, sigma 0.02xU(0.5,1.5)), 20 epochs (8700 steps, CPU), aux 0.1, n_exec 2. Val 50000-50099: nominal 51/100, real 41/100",
+    "eval_config": {
+      "policy": "learned",
+      "ckpt": "exp/exp_stack/main/ckpt/iter0/ckpt_last.pt",
+      "policy_kwargs": "{}",
+      "task": "stack",
+      "condition": "nominal",
+      "seed_start": 100000,
+      "num_episodes": 100,
+      "num_workers": 2,
+      "env_image_size": null,
+      "full_res": false,
+      "cameras": null,
+      "max_steps": null,
+      "n_exec": null,
+      "temporal_ensemble": null,
+      "te_m": 0.1,
+      "te_window": null,
+      "device": "cpu",
+      "name": "exp_stack_test",
+      "out_json": null,
+      "method": "bc",
+      "notes": "exp_stack main iter0 = BC only: 265 successful DART demos (300 collected on seeds 10000-10299, perturb mix, sigma 0.02xU(0.5,1.5)), 20 epochs (8700 steps, CPU), aux 0.1, n_exec 2. Val 50000-50099: nominal 51/100, real 41/100",
+      "append": true,
+      "video_dir": null,
+      "num_videos": 0,
+      "backend": "so101sim"
+    },
+    "env": {
+      "task": "stack",
+      "image_size": [
+        96,
+        128
+      ],
+      "cameras": [
+        "front",
+        "right_wrist"
+      ],
+      "max_steps": null
+    },
+    "wall_time_s": 85.20586800575256,
+    "per_episode": [
+      {
+        "seed": 100000,
+        "success": true,
+        "steps": 79
+      },
+      {
+        "seed": 100001,
+        "success": true,
+        "steps": 94
+      },
+      {
+        "seed": 100002,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100003,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100004,
+        "success": true,
+        "steps": 74
+      },
+      {
+        "seed": 100005,
+        "success": true,
+        "steps": 83
+      },
+      {
+        "seed": 100006,
+        "success": true,
+        "steps": 80
+      },
+      {
+        "seed": 100007,
+        "success": true,
+        "steps": 65
+      },
+      {
+        "seed": 100008,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100009,
+        "success": true,
+        "steps": 87
+      },
+      {
+        "seed": 100010,
+        "success": true,
+        "steps": 83
+      },
+      {
+        "seed": 100011,
+        "success": true,
+        "steps": 70
+      },
+      {
+        "seed": 100012,
+        "success": true,
+        "steps": 83
+      },
+      {
+        "seed": 100013,
+        "success": true,
+        "steps": 65
+      },
+      {
+        "seed": 100014,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100015,
+        "success": true,
+        "steps": 83
+      },
+      {
+        "seed": 100016,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100017,
+        "success": true,
+        "steps": 79
+      },
+      {
+        "seed": 100018,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100019,
+        "success": true,
+        "steps": 100
+      },
+      {
+        "seed": 100020,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100021,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100022,
+        "success": true,
+        "steps": 74
+      },
+      {
+        "seed": 100023,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100024,
+        "success": true,
+        "steps": 79
+      },
+      {
+        "seed": 100025,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100026,
+        "success": true,
+        "steps": 70
+      },
+      {
+        "seed": 100027,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100028,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100029,
+        "success": true,
+        "steps": 90
+      },
+      {
+        "seed": 100030,
+        "success": true,
+        "steps": 69
+      },
+      {
+        "seed": 100031,
+        "success": true,
+        "steps": 78
+      },
+      {
+        "seed": 100032,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100033,
+        "success": true,
+        "steps": 86
+      },
+      {
+        "seed": 100034,
+        "success": true,
+        "steps": 209
+      },
+      {
+        "seed": 100035,
+        "success": true,
+        "steps": 83
+      },
+      {
+        "seed": 100036,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100037,
+        "success": true,
+        "steps": 84
+      },
+      {
+        "seed": 100038,
+        "success": true,
+        "steps": 72
+      },
+      {
+        "seed": 100039,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100040,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100041,
+        "success": true,
+        "steps": 72
+      },
+      {
+        "seed": 100042,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100043,
+        "success": true,
+        "steps": 72
+      },
+      {
+        "seed": 100044,
+        "success": true,
+        "steps": 75
+      },
+      {
+        "seed": 100045,
+        "success": true,
+        "steps": 68
+      },
+      {
+        "seed": 100046,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100047,
+        "success": true,
+        "steps": 83
+      },
+      {
+        "seed": 100048,
+        "success": true,
+        "steps": 74
+      },
+      {
+        "seed": 100049,
+        "success": true,
+        "steps": 100
+      },
+      {
+        "seed": 100050,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100051,
+        "success": true,
+        "steps": 86
+      },
+      {
+        "seed": 100052,
+        "success": true,
+        "steps": 367
+      },
+      {
+        "seed": 100053,
+        "success": true,
+        "steps": 81
+      },
+      {
+        "seed": 100054,
+        "success": true,
+        "steps": 140
+      },
+      {
+        "seed": 100055,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100056,
+        "success": true,
+        "steps": 154
+      },
+      {
+        "seed": 100057,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100058,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100059,
+        "success": true,
+        "steps": 312
+      },
+      {
+        "seed": 100060,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100061,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100062,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100063,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100064,
+        "success": true,
+        "steps": 66
+      },
+      {
+        "seed": 100065,
+        "success": true,
+        "steps": 77
+      },
+      {
+        "seed": 100066,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100067,
+        "success": true,
+        "steps": 177
+      },
+      {
+        "seed": 100068,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100069,
+        "success": true,
+        "steps": 98
+      },
+      {
+        "seed": 100070,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100071,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100072,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100073,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100074,
+        "success": true,
+        "steps": 74
+      },
+      {
+        "seed": 100075,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100076,
+        "success": true,
+        "steps": 79
+      },
+      {
+        "seed": 100077,
+        "success": true,
+        "steps": 98
+      },
+      {
+        "seed": 100078,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100079,
+        "success": true,
+        "steps": 181
+      },
+      {
+        "seed": 100080,
+        "success": true,
+        "steps": 112
+      },
+      {
+        "seed": 100081,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100082,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100083,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100084,
+        "success": true,
+        "steps": 66
+      },
+      {
+        "seed": 100085,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100086,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100087,
+        "success": true,
+        "steps": 81
+      },
+      {
+        "seed": 100088,
+        "success": true,
+        "steps": 66
+      },
+      {
+        "seed": 100089,
+        "success": true,
+        "steps": 65
+      },
+      {
+        "seed": 100090,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100091,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100092,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100093,
+        "success": true,
+        "steps": 63
+      },
+      {
+        "seed": 100094,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100095,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100096,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100097,
+        "success": true,
+        "steps": 73
+      },
+      {
+        "seed": 100098,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100099,
+        "success": false,
+        "steps": 400
+      }
+    ]
+  },
+  {
+    "method": "bc",
+    "task": "stack",
+    "condition": "real_perturb",
+    "seeds": [
+      100000,
+      100099
+    ],
+    "episodes": 100,
+    "successes": 44,
+    "success_rate": 0.44,
+    "avg_steps_success": 108.0,
+    "train_info": {
+      "ckpt": "exp/exp_stack/main/ckpt/iter0/ckpt_last.pt",
+      "meta": {
+        "n_params": 986122,
+        "frames": 29122,
+        "train_frames": 27850,
+        "val_frames": 1272,
+        "episodes": 265,
+        "device": "cpu",
+        "steps_per_epoch": 435,
+        "aux_keys": [
+          "green_pos",
+          "left_ee_pos",
+          "left_grasp_green",
+          "left_grasp_red",
+          "red_pos",
+          "right_ee_pos",
+          "right_grasp_green",
+          "right_grasp_red"
+        ],
+        "data_dirs": [
+          "exp/exp_stack/main/data/iter0"
+        ]
+      },
+      "epoch": 19,
+      "n_exec": null,
+      "temporal_ensemble": null
+    },
+    "notes": "exp_stack main iter0 = BC only: 265 successful DART demos (300 collected on seeds 10000-10299, perturb mix, sigma 0.02xU(0.5,1.5)), 20 epochs (8700 steps, CPU), aux 0.1, n_exec 2. Val 50000-50099: nominal 51/100, real 41/100",
+    "eval_config": {
+      "policy": "learned",
+      "ckpt": "exp/exp_stack/main/ckpt/iter0/ckpt_last.pt",
+      "policy_kwargs": "{}",
+      "task": "stack",
+      "condition": "real_perturb",
+      "seed_start": 100000,
+      "num_episodes": 100,
+      "num_workers": 2,
+      "env_image_size": null,
+      "full_res": false,
+      "cameras": null,
+      "max_steps": null,
+      "n_exec": null,
+      "temporal_ensemble": null,
+      "te_m": 0.1,
+      "te_window": null,
+      "device": "cpu",
+      "name": "exp_stack_test",
+      "out_json": null,
+      "method": "bc",
+      "notes": "exp_stack main iter0 = BC only: 265 successful DART demos (300 collected on seeds 10000-10299, perturb mix, sigma 0.02xU(0.5,1.5)), 20 epochs (8700 steps, CPU), aux 0.1, n_exec 2. Val 50000-50099: nominal 51/100, real 41/100",
+      "append": true,
+      "video_dir": null,
+      "num_videos": 0,
+      "backend": "so101sim"
+    },
+    "env": {
+      "task": "stack",
+      "image_size": [
+        96,
+        128
+      ],
+      "cameras": [
+        "front",
+        "right_wrist"
+      ],
+      "max_steps": null
+    },
+    "wall_time_s": 117.84124279022217,
+    "per_episode": [
+      {
+        "seed": 100000,
+        "success": true,
+        "steps": 83
+      },
+      {
+        "seed": 100001,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100002,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100003,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100004,
+        "success": true,
+        "steps": 67
+      },
+      {
+        "seed": 100005,
+        "success": true,
+        "steps": 83
+      },
+      {
+        "seed": 100006,
+        "success": true,
+        "steps": 78
+      },
+      {
+        "seed": 100007,
+        "success": true,
+        "steps": 293
+      },
+      {
+        "seed": 100008,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100009,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100010,
+        "success": true,
+        "steps": 72
+      },
+      {
+        "seed": 100011,
+        "success": true,
+        "steps": 67
+      },
+      {
+        "seed": 100012,
+        "success": true,
+        "steps": 78
+      },
+      {
+        "seed": 100013,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100014,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100015,
+        "success": true,
+        "steps": 104
+      },
+      {
+        "seed": 100016,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100017,
+        "success": true,
+        "steps": 186
+      },
+      {
+        "seed": 100018,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100019,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100020,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100021,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100022,
+        "success": true,
+        "steps": 288
+      },
+      {
+        "seed": 100023,
+        "success": true,
+        "steps": 89
+      },
+      {
+        "seed": 100024,
+        "success": true,
+        "steps": 78
+      },
+      {
+        "seed": 100025,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100026,
+        "success": true,
+        "steps": 93
+      },
+      {
+        "seed": 100027,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100028,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100029,
+        "success": true,
+        "steps": 72
+      },
+      {
+        "seed": 100030,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100031,
+        "success": true,
+        "steps": 98
+      },
+      {
+        "seed": 100032,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100033,
+        "success": true,
+        "steps": 89
+      },
+      {
+        "seed": 100034,
+        "success": true,
+        "steps": 116
+      },
+      {
+        "seed": 100035,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100036,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100037,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100038,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100039,
+        "success": true,
+        "steps": 82
+      },
+      {
+        "seed": 100040,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100041,
+        "success": true,
+        "steps": 92
+      },
+      {
+        "seed": 100042,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100043,
+        "success": true,
+        "steps": 75
+      },
+      {
+        "seed": 100044,
+        "success": true,
+        "steps": 73
+      },
+      {
+        "seed": 100045,
+        "success": true,
+        "steps": 69
+      },
+      {
+        "seed": 100046,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100047,
+        "success": true,
+        "steps": 91
+      },
+      {
+        "seed": 100048,
+        "success": true,
+        "steps": 86
+      },
+      {
+        "seed": 100049,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100050,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100051,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100052,
+        "success": true,
+        "steps": 75
+      },
+      {
+        "seed": 100053,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100054,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100055,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100056,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100057,
+        "success": true,
+        "steps": 68
+      },
+      {
+        "seed": 100058,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100059,
+        "success": true,
+        "steps": 374
+      },
+      {
+        "seed": 100060,
+        "success": true,
+        "steps": 80
+      },
+      {
+        "seed": 100061,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100062,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100063,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100064,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100065,
+        "success": true,
+        "steps": 70
+      },
+      {
+        "seed": 100066,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100067,
+        "success": true,
+        "steps": 111
+      },
+      {
+        "seed": 100068,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100069,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100070,
+        "success": true,
+        "steps": 130
+      },
+      {
+        "seed": 100071,
+        "success": true,
+        "steps": 90
+      },
+      {
+        "seed": 100072,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100073,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100074,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100075,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100076,
+        "success": true,
+        "steps": 75
+      },
+      {
+        "seed": 100077,
+        "success": true,
+        "steps": 89
+      },
+      {
+        "seed": 100078,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100079,
+        "success": true,
+        "steps": 89
+      },
+      {
+        "seed": 100080,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100081,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100082,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100083,
+        "success": true,
+        "steps": 89
+      },
+      {
+        "seed": 100084,
+        "success": true,
+        "steps": 88
+      },
+      {
+        "seed": 100085,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100086,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100087,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100088,
+        "success": true,
+        "steps": 103
+      },
+      {
+        "seed": 100089,
+        "success": true,
+        "steps": 69
+      },
+      {
+        "seed": 100090,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100091,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100092,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100093,
+        "success": true,
+        "steps": 61
+      },
+      {
+        "seed": 100094,
+        "success": true,
+        "steps": 94
+      },
+      {
+        "seed": 100095,
+        "success": true,
+        "steps": 300
+      },
+      {
+        "seed": 100096,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100097,
+        "success": true,
+        "steps": 95
+      },
+      {
+        "seed": 100098,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100099,
+        "success": false,
+        "steps": 400
+      }
+    ]
+  },
+  {
+    "method": "bc_dagger",
+    "task": "stack",
+    "condition": "hard_perturb",
+    "seeds": [
+      100000,
+      100099
+    ],
+    "episodes": 100,
+    "successes": 74,
+    "success_rate": 0.74,
+    "avg_steps_success": 150.52702702702703,
+    "train_info": {
+      "ckpt": "exp/exp_stack/main/ckpt/iter6/ckpt_last.pt",
+      "meta": {
+        "n_params": 986122,
+        "frames": 125648,
+        "train_frames": 119469,
+        "val_frames": 6179,
+        "episodes": 1265,
+        "device": "cuda:0",
+        "steps_per_epoch": 1866,
+        "aux_keys": [
+          "green_pos",
+          "left_ee_pos",
+          "left_grasp_green",
+          "left_grasp_red",
+          "red_pos",
+          "right_ee_pos",
+          "right_grasp_green",
+          "right_grasp_red"
+        ],
+        "data_dirs": [
+          "exp/exp_stack/main/data/iter0",
+          "exp/exp_stack/main/data/iter1",
+          "exp/exp_stack/main/data/iter2",
+          "exp/exp_stack/main/data/iter3",
+          "exp/exp_stack/main/data/iter4",
+          "exp/exp_stack/main/data/iter5",
+          "exp/exp_stack/main/data/iter6"
+        ]
+      },
+      "epoch": 4,
+      "n_exec": null,
+      "temporal_ensemble": null
+    },
+    "notes": "exp_stack main iter6 (frozen 18:07 before any hard_perturb result; selected on val nominal/real only). Held-out stress test, never used for training/tuning/selection",
+    "eval_config": {
+      "policy": "learned",
+      "ckpt": "exp/exp_stack/main/ckpt/iter6/ckpt_last.pt",
+      "policy_kwargs": "{}",
+      "task": "stack",
+      "condition": "hard_perturb",
+      "seed_start": 100000,
+      "num_episodes": 100,
+      "num_workers": 2,
+      "env_image_size": null,
+      "full_res": false,
+      "cameras": null,
+      "max_steps": null,
+      "n_exec": null,
+      "temporal_ensemble": null,
+      "te_m": 0.1,
+      "te_window": null,
+      "device": "cpu",
+      "name": "exp_stack_test",
+      "out_json": null,
+      "method": "bc_dagger",
+      "notes": "exp_stack main iter6 (frozen 18:07 before any hard_perturb result; selected on val nominal/real only). Held-out stress test, never used for training/tuning/selection",
+      "append": true,
+      "video_dir": null,
+      "num_videos": 0,
+      "backend": "so101sim"
+    },
+    "env": {
+      "task": "stack",
+      "image_size": [
+        96,
+        128
+      ],
+      "cameras": [
+        "front",
+        "right_wrist"
+      ],
+      "max_steps": null
+    },
+    "wall_time_s": 74.632652759552,
+    "per_episode": [
+      {
+        "seed": 100000,
+        "success": true,
+        "steps": 159
+      },
+      {
+        "seed": 100001,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100002,
+        "success": true,
+        "steps": 135
+      },
+      {
+        "seed": 100003,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100004,
+        "success": true,
+        "steps": 109
+      },
+      {
+        "seed": 100005,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100006,
+        "success": true,
+        "steps": 114
+      },
+      {
+        "seed": 100007,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100008,
+        "success": true,
+        "steps": 209
+      },
+      {
+        "seed": 100009,
+        "success": true,
+        "steps": 131
+      },
+      {
+        "seed": 100010,
+        "success": true,
+        "steps": 125
+      },
+      {
+        "seed": 100011,
+        "success": true,
+        "steps": 121
+      },
+      {
+        "seed": 100012,
+        "success": true,
+        "steps": 134
+      },
+      {
+        "seed": 100013,
+        "success": true,
+        "steps": 115
+      },
+      {
+        "seed": 100014,
+        "success": true,
+        "steps": 135
+      },
+      {
+        "seed": 100015,
+        "success": true,
+        "steps": 147
+      },
+      {
+        "seed": 100016,
+        "success": true,
+        "steps": 142
+      },
+      {
+        "seed": 100017,
+        "success": true,
+        "steps": 156
+      },
+      {
+        "seed": 100018,
+        "success": true,
+        "steps": 314
+      },
+      {
+        "seed": 100019,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100020,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100021,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100022,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100023,
+        "success": true,
+        "steps": 123
+      },
+      {
+        "seed": 100024,
+        "success": true,
+        "steps": 132
+      },
+      {
+        "seed": 100025,
+        "success": true,
+        "steps": 158
+      },
+      {
+        "seed": 100026,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100027,
+        "success": true,
+        "steps": 143
+      },
+      {
+        "seed": 100028,
+        "success": true,
+        "steps": 237
+      },
+      {
+        "seed": 100029,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100030,
+        "success": true,
+        "steps": 129
+      },
+      {
+        "seed": 100031,
+        "success": true,
+        "steps": 143
+      },
+      {
+        "seed": 100032,
+        "success": true,
+        "steps": 357
+      },
+      {
+        "seed": 100033,
+        "success": true,
+        "steps": 131
+      },
+      {
+        "seed": 100034,
+        "success": true,
+        "steps": 129
+      },
+      {
+        "seed": 100035,
+        "success": true,
+        "steps": 106
+      },
+      {
+        "seed": 100036,
+        "success": true,
+        "steps": 120
+      },
+      {
+        "seed": 100037,
+        "success": true,
+        "steps": 116
+      },
+      {
+        "seed": 100038,
+        "success": true,
+        "steps": 147
+      },
+      {
+        "seed": 100039,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100040,
+        "success": true,
+        "steps": 124
+      },
+      {
+        "seed": 100041,
+        "success": true,
+        "steps": 126
+      },
+      {
+        "seed": 100042,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100043,
+        "success": true,
+        "steps": 102
+      },
+      {
+        "seed": 100044,
+        "success": true,
+        "steps": 116
+      },
+      {
+        "seed": 100045,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100046,
+        "success": true,
+        "steps": 133
+      },
+      {
+        "seed": 100047,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100048,
+        "success": true,
+        "steps": 129
+      },
+      {
+        "seed": 100049,
+        "success": true,
+        "steps": 170
+      },
+      {
+        "seed": 100050,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100051,
+        "success": true,
+        "steps": 225
+      },
+      {
+        "seed": 100052,
+        "success": true,
+        "steps": 143
+      },
+      {
+        "seed": 100053,
+        "success": true,
+        "steps": 136
+      },
+      {
+        "seed": 100054,
+        "success": true,
+        "steps": 156
+      },
+      {
+        "seed": 100055,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100056,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100057,
+        "success": true,
+        "steps": 93
+      },
+      {
+        "seed": 100058,
+        "success": true,
+        "steps": 121
+      },
+      {
+        "seed": 100059,
+        "success": true,
+        "steps": 139
+      },
+      {
+        "seed": 100060,
+        "success": true,
+        "steps": 135
+      },
+      {
+        "seed": 100061,
+        "success": true,
+        "steps": 398
+      },
+      {
+        "seed": 100062,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100063,
+        "success": true,
+        "steps": 137
+      },
+      {
+        "seed": 100064,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100065,
+        "success": true,
+        "steps": 115
+      },
+      {
+        "seed": 100066,
+        "success": true,
+        "steps": 105
+      },
+      {
+        "seed": 100067,
+        "success": true,
+        "steps": 240
+      },
+      {
+        "seed": 100068,
+        "success": true,
+        "steps": 128
+      },
+      {
+        "seed": 100069,
+        "success": true,
+        "steps": 157
+      },
+      {
+        "seed": 100070,
+        "success": true,
+        "steps": 153
+      },
+      {
+        "seed": 100071,
+        "success": true,
+        "steps": 153
+      },
+      {
+        "seed": 100072,
+        "success": true,
+        "steps": 116
+      },
+      {
+        "seed": 100073,
+        "success": true,
+        "steps": 133
+      },
+      {
+        "seed": 100074,
+        "success": true,
+        "steps": 135
+      },
+      {
+        "seed": 100075,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100076,
+        "success": true,
+        "steps": 124
+      },
+      {
+        "seed": 100077,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100078,
+        "success": true,
+        "steps": 177
+      },
+      {
+        "seed": 100079,
+        "success": true,
+        "steps": 138
+      },
+      {
+        "seed": 100080,
+        "success": true,
+        "steps": 163
+      },
+      {
+        "seed": 100081,
+        "success": true,
+        "steps": 115
+      },
+      {
+        "seed": 100082,
+        "success": true,
+        "steps": 133
+      },
+      {
+        "seed": 100083,
+        "success": true,
+        "steps": 155
+      },
+      {
+        "seed": 100084,
+        "success": true,
+        "steps": 130
+      },
+      {
+        "seed": 100085,
+        "success": true,
+        "steps": 121
+      },
+      {
+        "seed": 100086,
+        "success": true,
+        "steps": 192
+      },
+      {
+        "seed": 100087,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100088,
+        "success": true,
+        "steps": 127
+      },
+      {
+        "seed": 100089,
+        "success": true,
+        "steps": 156
+      },
+      {
+        "seed": 100090,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100091,
+        "success": true,
+        "steps": 130
+      },
+      {
+        "seed": 100092,
+        "success": true,
+        "steps": 256
+      },
+      {
+        "seed": 100093,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100094,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100095,
+        "success": true,
+        "steps": 185
+      },
+      {
+        "seed": 100096,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100097,
+        "success": true,
+        "steps": 116
+      },
+      {
+        "seed": 100098,
+        "success": true,
+        "steps": 125
+      },
+      {
+        "seed": 100099,
+        "success": true,
+        "steps": 161
+      }
+    ]
+  },
+  {
+    "method": "bc",
+    "task": "stack",
+    "condition": "hard_perturb",
+    "seeds": [
+      100000,
+      100099
+    ],
+    "episodes": 100,
+    "successes": 21,
+    "success_rate": 0.21,
+    "avg_steps_success": 157.85714285714286,
+    "train_info": {
+      "ckpt": "exp/exp_stack/main/ckpt/iter0/ckpt_last.pt",
+      "meta": {
+        "n_params": 986122,
+        "frames": 29122,
+        "train_frames": 27850,
+        "val_frames": 1272,
+        "episodes": 265,
+        "device": "cpu",
+        "steps_per_epoch": 435,
+        "aux_keys": [
+          "green_pos",
+          "left_ee_pos",
+          "left_grasp_green",
+          "left_grasp_red",
+          "red_pos",
+          "right_ee_pos",
+          "right_grasp_green",
+          "right_grasp_red"
+        ],
+        "data_dirs": [
+          "exp/exp_stack/main/data/iter0"
+        ]
+      },
+      "epoch": 19,
+      "n_exec": null,
+      "temporal_ensemble": null
+    },
+    "notes": "exp_stack main iter0 = BC only (frozen 18:07). Held-out stress test, never used for training/tuning/selection",
+    "eval_config": {
+      "policy": "learned",
+      "ckpt": "exp/exp_stack/main/ckpt/iter0/ckpt_last.pt",
+      "policy_kwargs": "{}",
+      "task": "stack",
+      "condition": "hard_perturb",
+      "seed_start": 100000,
+      "num_episodes": 100,
+      "num_workers": 2,
+      "env_image_size": null,
+      "full_res": false,
+      "cameras": null,
+      "max_steps": null,
+      "n_exec": null,
+      "temporal_ensemble": null,
+      "te_m": 0.1,
+      "te_window": null,
+      "device": "cpu",
+      "name": "exp_stack_test",
+      "out_json": null,
+      "method": "bc",
+      "notes": "exp_stack main iter0 = BC only (frozen 18:07). Held-out stress test, never used for training/tuning/selection",
+      "append": true,
+      "video_dir": null,
+      "num_videos": 0,
+      "backend": "so101sim"
+    },
+    "env": {
+      "task": "stack",
+      "image_size": [
+        96,
+        128
+      ],
+      "cameras": [
+        "front",
+        "right_wrist"
+      ],
+      "max_steps": null
+    },
+    "wall_time_s": 126.34567713737488,
+    "per_episode": [
+      {
+        "seed": 100000,
+        "success": true,
+        "steps": 145
+      },
+      {
+        "seed": 100001,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100002,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100003,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100004,
+        "success": true,
+        "steps": 102
+      },
+      {
+        "seed": 100005,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100006,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100007,
+        "success": true,
+        "steps": 170
+      },
+      {
+        "seed": 100008,
+        "success": true,
+        "steps": 112
+      },
+      {
+        "seed": 100009,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100010,
+        "success": true,
+        "steps": 122
+      },
+      {
+        "seed": 100011,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100012,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100013,
+        "success": true,
+        "steps": 193
+      },
+      {
+        "seed": 100014,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100015,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100016,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100017,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100018,
+        "success": true,
+        "steps": 106
+      },
+      {
+        "seed": 100019,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100020,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100021,
+        "success": true,
+        "steps": 341
+      },
+      {
+        "seed": 100022,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100023,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100024,
+        "success": true,
+        "steps": 218
+      },
+      {
+        "seed": 100025,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100026,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100027,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100028,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100029,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100030,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100031,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100032,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100033,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100034,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100035,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100036,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100037,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100038,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100039,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100040,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100041,
+        "success": true,
+        "steps": 208
+      },
+      {
+        "seed": 100042,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100043,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100044,
+        "success": true,
+        "steps": 102
+      },
+      {
+        "seed": 100045,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100046,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100047,
+        "success": true,
+        "steps": 154
+      },
+      {
+        "seed": 100048,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100049,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100050,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100051,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100052,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100053,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100054,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100055,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100056,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100057,
+        "success": true,
+        "steps": 95
+      },
+      {
+        "seed": 100058,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100059,
+        "success": true,
+        "steps": 137
+      },
+      {
+        "seed": 100060,
+        "success": true,
+        "steps": 138
+      },
+      {
+        "seed": 100061,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100062,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100063,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100064,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100065,
+        "success": true,
+        "steps": 144
+      },
+      {
+        "seed": 100066,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100067,
+        "success": true,
+        "steps": 173
+      },
+      {
+        "seed": 100068,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100069,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100070,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100071,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100072,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100073,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100074,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100075,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100076,
+        "success": true,
+        "steps": 159
+      },
+      {
+        "seed": 100077,
+        "success": true,
+        "steps": 195
+      },
+      {
+        "seed": 100078,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100079,
+        "success": true,
+        "steps": 159
+      },
+      {
+        "seed": 100080,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100081,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100082,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100083,
+        "success": true,
+        "steps": 142
+      },
+      {
+        "seed": 100084,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100085,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100086,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100087,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100088,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100089,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100090,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100091,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100092,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100093,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100094,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100095,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100096,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100097,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100098,
+        "success": false,
+        "steps": 400
+      },
+      {
+        "seed": 100099,
+        "success": false,
+        "steps": 400
+      }
+    ]
+  }
+]

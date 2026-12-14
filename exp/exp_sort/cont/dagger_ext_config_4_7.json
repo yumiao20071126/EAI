@@ -1,0 +1,32 @@
+{
+  "out_dir": "exp/exp_sort/cont",
+  "init_ckpt": "exp/exp_sort/main/ckpt/iter3/ckpt_last.pt",
+  "base_dirs": [
+    "exp/exp_sort/main/data/iter0",
+    "exp/exp_sort/main/data/iter1",
+    "exp/exp_sort/main/data/iter2",
+    "exp/exp_sort/main/data/iter3",
+    "exp/exp_sort/extra/demo2"
+  ],
+  "start_iter": 4,
+  "iterations": 7,
+  "rollouts": 150,
+  "beta0": 0.5,
+  "beta_decay": 0.5,
+  "beta_min": 0.0,
+  "seed_base": 20000,
+  "max_steps": 4000,
+  "lr": 0.0003,
+  "warmup_steps": 300,
+  "train_threads": 8,
+  "train_threads_gpu": 2,
+  "device": "auto",
+  "jpeg_quality": 80,
+  "num_workers": 6,
+  "val_episodes": 100,
+  "val_seed_start": 50000,
+  "results_name": "exp_sort_val",
+  "tag": "cont",
+  "train_seed": 0,
+  "analyze_episodes": 0
+}

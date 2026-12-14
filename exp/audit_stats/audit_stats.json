@@ -1,0 +1,5413 @@
+{
+ "seed_hygiene": {
+  "tested_ckpts": {
+   "exp/exp_ablation/bc900/ckpt/iter0/ckpt_last.pt": {
+    "chain": [
+     "exp/exp_ablation/bc900/ckpt/iter0/ckpt_last.pt"
+    ],
+    "data_dirs": [
+     "exp/exp_ablation/bc900/data/iter0"
+    ]
+   },
+   "exp/exp_ablation/full_ref/ckpt/iter4/ckpt_last.pt": {
+    "chain": [
+     "exp/exp_ablation/full_ref/ckpt/iter4/ckpt_last.pt",
+     "exp/exp_ablation/full_ref/ckpt/iter3/ckpt_last.pt",
+     "exp/exp_ablation/full_ref/ckpt/iter2/ckpt_last.pt",
+     "exp/exp_ablation/full_ref/ckpt/iter1/ckpt_last.pt",
+     "exp/exp_ablation/full_ref/ckpt/iter0/ckpt_last.pt"
+    ],
+    "data_dirs": [
+     "exp/exp_ablation/full_ref/data/iter0",
+     "exp/exp_ablation/full_ref/data/iter1",
+     "exp/exp_ablation/full_ref/data/iter2",
+     "exp/exp_ablation/full_ref/data/iter3",
+     "exp/exp_ablation/full_ref/data/iter4"
+    ]
+   },
+   "exp/exp_ablation/no_dart/ckpt/iter4/ckpt_last.pt": {
+    "chain": [
+     "exp/exp_ablation/no_dart/ckpt/iter4/ckpt_last.pt",
+     "exp/exp_ablation/no_dart/ckpt/iter3/ckpt_last.pt",
+     "exp/exp_ablation/no_dart/ckpt/iter2/ckpt_last.pt",
+     "exp/exp_ablation/no_dart/ckpt/iter1/ckpt_last.pt",
+     "exp/exp_ablation/no_dart/ckpt/iter0/ckpt_last.pt"
+    ],
+    "data_dirs": [
+     "exp/exp_ablation/no_dart/data/iter0",
+     "exp/exp_ablation/no_dart/data/iter1",
+     "exp/exp_ablation/no_dart/data/iter2",
+     "exp/exp_ablation/no_dart/data/iter3",
+     "exp/exp_ablation/no_dart/data/iter4"
+    ]
+   },
+   "exp/exp_ablation/no_dr/ckpt/iter4/ckpt_last.pt": {
+    "chain": [
+     "exp/exp_ablation/no_dr/ckpt/iter4/ckpt_last.pt",
+     "exp/exp_ablation/no_dr/ckpt/iter3/ckpt_last.pt",
+     "exp/exp_ablation/no_dr/ckpt/iter2/ckpt_last.pt",
+     "exp/exp_ablation/no_dr/ckpt/iter1/ckpt_last.pt",
+     "exp/exp_ablation/no_dr/ckpt/iter0/ckpt_last.pt"
+    ],
+    "data_dirs": [
+     "exp/exp_ablation/no_dr/data/iter0",
+     "exp/exp_ablation/no_dr/data/iter1",
+     "exp/exp_ablation/no_dr/data/iter2",
+     "exp/exp_ablation/no_dr/data/iter3",
+     "exp/exp_ablation/no_dr/data/iter4"
+    ]
+   },
+   "exp/exp_ablation/no_wrist/ckpt/iter4/ckpt_last.pt": {
+    "chain": [
+     "exp/exp_ablation/no_wrist/ckpt/iter4/ckpt_last.pt",
+     "exp/exp_ablation/no_wrist/ckpt/iter3/ckpt_last.pt",
+     "exp/exp_ablation/no_wrist/ckpt/iter2/ckpt_last.pt",
+     "exp/exp_ablation/no_wrist/ckpt/iter1/ckpt_last.pt",
+     "exp/exp_ablation/no_wrist/ckpt/iter0/ckpt_last.pt"
+    ],
+    "data_dirs": [
+     "exp/exp_ablation/no_wrist/data/iter0",
+     "exp/exp_ablation/no_wrist/data/iter1",
+     "exp/exp_ablation/no_wrist/data/iter2",
+     "exp/exp_ablation/no_wrist/data/iter3",
+     "exp/exp_ablation/no_wrist/data/iter4"
+    ]
+   },
+   "exp/exp_ablation/rep2_bc900/ckpt/iter0/ckpt_last.pt": {
+    "chain": [
+     "exp/exp_ablation/rep2_bc900/ckpt/iter0/ckpt_last.pt"
+    ],
+    "data_dirs": [
+     "exp/exp_ablation/rep2_bc900/data/iter0"
+    ]
+   },
+   "exp/exp_ablation/rep2_full_ref/ckpt/iter4/ckpt_last.pt": {
+    "chain": [
+     "exp/exp_ablation/rep2_full_ref/ckpt/iter4/ckpt_last.pt",
+     "exp/exp_ablation/rep2_full_ref/ckpt/iter3/ckpt_last.pt",
+     "exp/exp_ablation/rep2_full_ref/ckpt/iter2/ckpt_last.pt",
+     "exp/exp_ablation/rep2_full_ref/ckpt/iter1/ckpt_last.pt",
+     "exp/exp_ablation/rep2_full_ref/ckpt/iter0/ckpt_last.pt"
+    ],
+    "data_dirs": [
+     "exp/exp_ablation/rep2_full_ref/data/iter0",
+     "exp/exp_ablation/rep2_full_ref/data/iter1",
+     "exp/exp_ablation/rep2_full_ref/data/iter2",
+     "exp/exp_ablation/rep2_full_ref/data/iter3",
+     "exp/exp_ablation/rep2_full_ref/data/iter4"
+    ]
+   },
+   "exp/exp_ablation/rep2_no_dart/ckpt/iter4/ckpt_last.pt": {
+    "chain": [
+     "exp/exp_ablation/rep2_no_dart/ckpt/iter4/ckpt_last.pt",
+     "exp/exp_ablation/rep2_no_dart/ckpt/iter3/ckpt_last.pt",
+     "exp/exp_ablation/rep2_no_dart/ckpt/iter2/ckpt_last.pt",
+     "exp/exp_ablation/rep2_no_dart/ckpt/iter1/ckpt_last.pt",
+     "exp/exp_ablation/rep2_no_dart/ckpt/iter0/ckpt_last.pt"
+    ],
+    "data_dirs": [
+     "exp/exp_ablation/rep2_no_dart/data/iter0",
+     "exp/exp_ablation/rep2_no_dart/data/iter1",
+     "exp/exp_ablation/rep2_no_dart/data/iter2",
+     "exp/exp_ablation/rep2_no_dart/data/iter3",
+     "exp/exp_ablation/rep2_no_dart/data/iter4"
+    ]
+   },
+   "exp/exp_ablation/rep2_no_dr/ckpt/iter4/ckpt_last.pt": {
+    "chain": [
+     "exp/exp_ablation/rep2_no_dr/ckpt/iter4/ckpt_last.pt",
+     "exp/exp_ablation/rep2_no_dr/ckpt/iter3/ckpt_last.pt",
+     "exp/exp_ablation/rep2_no_dr/ckpt/iter2/ckpt_last.pt",
+     "exp/exp_ablation/rep2_no_dr/ckpt/iter1/ckpt_last.pt",
+     "exp/exp_ablation/rep2_no_dr/ckpt/iter0/ckpt_last.pt"
+    ],
+    "data_dirs": [
+     "exp/exp_ablation/rep2_no_dr/data/iter0",
+     "exp/exp_ablation/rep2_no_dr/data/iter1",
+     "exp/exp_ablation/rep2_no_dr/data/iter2",
+     "exp/exp_ablation/rep2_no_dr/data/iter3",
+     "exp/exp_ablation/rep2_no_dr/data/iter4"
+    ]
+   },
+   "exp/exp_ablation/rep2_no_wrist/ckpt/iter4/ckpt_last.pt": {
+    "chain": [
+     "exp/exp_ablation/rep2_no_wrist/ckpt/iter4/ckpt_last.pt",
+     "exp/exp_ablation/rep2_no_wrist/ckpt/iter3/ckpt_last.pt",
+     "exp/exp_ablation/rep2_no_wrist/ckpt/iter2/ckpt_last.pt",
+     "exp/exp_ablation/rep2_no_wrist/ckpt/iter1/ckpt_last.pt",
+     "exp/exp_ablation/rep2_no_wrist/ckpt/iter0/ckpt_last.pt"
+    ],
+    "data_dirs": [
+     "exp/exp_ablation/rep2_no_wrist/data/iter0",
+     "exp/exp_ablation/rep2_no_wrist/data/iter1",
+     "exp/exp_ablation/rep2_no_wrist/data/iter2",
+     "exp/exp_ablation/rep2_no_wrist/data/iter3",
+     "exp/exp_ablation/rep2_no_wrist/data/iter4"
+    ]
+   },
+   "exp/exp_ablation/rep2_stack_bc900/ckpt/iter0/ckpt_last.pt": {
+    "chain": [
+     "exp/exp_ablation/rep2_stack_bc900/ckpt/iter0/ckpt_last.pt"
+    ],
+    "data_dirs": [
+     "exp/exp_ablation/rep2_stack_bc900/data/iter0"
+    ]
+   },
+   "exp/exp_ablation/rep2_stack_full_ref/ckpt/iter4/ckpt_last.pt": {
+    "chain": [
+     "exp/exp_ablation/rep2_stack_full_ref/ckpt/iter4/ckpt_last.pt",
+     "exp/exp_ablation/rep2_stack_full_ref/ckpt/iter3/ckpt_last.pt",
+     "exp/exp_ablation/rep2_stack_full_ref/ckpt/iter2/ckpt_last.pt",
+     "exp/exp_ablation/rep2_stack_full_ref/ckpt/iter1/ckpt_last.pt",
+     "exp/exp_ablation/rep2_stack_full_ref/ckpt/iter0/ckpt_last.pt"
+    ],
+    "data_dirs": [
+     "exp/exp_ablation/rep2_stack_full_ref/data/iter0",
+     "exp/exp_ablation/rep2_stack_full_ref/data/iter1",
+     "exp/exp_ablation/rep2_stack_full_ref/data/iter2",
+     "exp/exp_ablation/rep2_stack_full_ref/data/iter3",
+     "exp/exp_ablation/rep2_stack_full_ref/data/iter4"
+    ]
+   },
+   "exp/exp_ablation/stack_bc900/ckpt/iter0/ckpt_last.pt": {
+    "chain": [
+     "exp/exp_ablation/stack_bc900/ckpt/iter0/ckpt_last.pt"
+    ],
+    "data_dirs": [
+     "exp/exp_ablation/stack_bc900/data/iter0"
+    ]
+   },
+   "exp/exp_ablation/stack_full_ref/ckpt/iter4/ckpt_last.pt": {
+    "chain": [
+     "exp/exp_ablation/stack_full_ref/ckpt/iter4/ckpt_last.pt",
+     "exp/exp_ablation/stack_full_ref/ckpt/iter3/ckpt_last.pt",
+     "exp/exp_ablation/stack_full_ref/ckpt/iter2/ckpt_last.pt",
+     "exp/exp_ablation/stack_full_ref/ckpt/iter1/ckpt_last.pt",
+     "exp/exp_ablation/stack_full_ref/ckpt/iter0/ckpt_last.pt"
+    ],
+    "data_dirs": [
+     "exp/exp_ablation/stack_full_ref/data/iter0",
+     "exp/exp_ablation/stack_full_ref/data/iter1",
+     "exp/exp_ablation/stack_full_ref/data/iter2",
+     "exp/exp_ablation/stack_full_ref/data/iter3",
+     "exp/exp_ablation/stack_full_ref/data/iter4"
+    ]
+   },
+   "exp/exp_ablation/stack_no_dart/ckpt/iter4/ckpt_last.pt": {
+    "chain": [
+     "exp/exp_ablation/stack_no_dart/ckpt/iter4/ckpt_last.pt",
+     "exp/exp_ablation/stack_no_dart/ckpt/iter3/ckpt_last.pt",
+     "exp/exp_ablation/stack_no_dart/ckpt/iter2/ckpt_last.pt",
+     "exp/exp_ablation/stack_no_dart/ckpt/iter1/ckpt_last.pt",
+     "exp/exp_ablation/stack_no_dart/ckpt/iter0/ckpt_last.pt"
+    ],
+    "data_dirs": [
+     "exp/exp_ablation/stack_no_dart/data/iter0",
+     "exp/exp_ablation/stack_no_dart/data/iter1",
+     "exp/exp_ablation/stack_no_dart/data/iter2",
+     "exp/exp_ablation/stack_no_dart/data/iter3",
+     "exp/exp_ablation/stack_no_dart/data/iter4"
+    ]
+   },
+   "exp/exp_ablation/stack_no_dr/ckpt/iter4/ckpt_last.pt": {
+    "chain": [
+     "exp/exp_ablation/stack_no_dr/ckpt/iter4/ckpt_last.pt",
+     "exp/exp_ablation/stack_no_dr/ckpt/iter3/ckpt_last.pt",
+     "exp/exp_ablation/stack_no_dr/ckpt/iter2/ckpt_last.pt",
+     "exp/exp_ablation/stack_no_dr/ckpt/iter1/ckpt_last.pt",
+     "exp/exp_ablation/stack_no_dr/ckpt/iter0/ckpt_last.pt"
+    ],
+    "data_dirs": [
+     "exp/exp_ablation/stack_no_dr/data/iter0",
+     "exp/exp_ablation/stack_no_dr/data/iter1",
+     "exp/exp_ablation/stack_no_dr/data/iter2",
+     "exp/exp_ablation/stack_no_dr/data/iter3",
+     "exp/exp_ablation/stack_no_dr/data/iter4"
+    ]
+   },
+   "exp/exp_ablation/stack_no_wrist/ckpt/iter4/ckpt_last.pt": {
+    "chain": [
+     "exp/exp_ablation/stack_no_wrist/ckpt/iter4/ckpt_last.pt",
+     "exp/exp_ablation/stack_no_wrist/ckpt/iter3/ckpt_last.pt",
+     "exp/exp_ablation/stack_no_wrist/ckpt/iter2/ckpt_last.pt",
+     "exp/exp_ablation/stack_no_wrist/ckpt/iter1/ckpt_last.pt",
+     "exp/exp_ablation/stack_no_wrist/ckpt/iter0/ckpt_last.pt"
+    ],
+    "data_dirs": [
+     "exp/exp_ablation/stack_no_wrist/data/iter0",
+     "exp/exp_ablation/stack_no_wrist/data/iter1",
+     "exp/exp_ablation/stack_no_wrist/data/iter2",
+     "exp/exp_ablation/stack_no_wrist/data/iter3",
+     "exp/exp_ablation/stack_no_wrist/data/iter4"
+    ]
+   },
+   "exp/exp_lift/main/ckpt/iter0/ckpt_last.pt": {
+    "chain": [
+     "exp/exp_lift/main/ckpt/iter0/ckpt_last.pt"
+    ],
+    "data_dirs": [
+     "exp/exp_lift/main/data/iter0"
+    ]
+   },
+   "exp/exp_lift/main/ckpt/iter6/ckpt_last.pt": {
+    "chain": [
+     "exp/exp_lift/main/ckpt/iter6/ckpt_last.pt",
+     "exp/exp_lift/main/ckpt/iter5/ckpt_last.pt",
+     "exp/exp_lift/main/ckpt/iter4/ckpt_last.pt",
+     "exp/exp_lift/main/ckpt/iter3/ckpt_last.pt",
+     "exp/exp_lift/main/ckpt/iter2/ckpt_last.pt",
+     "exp/exp_lift/main/ckpt/iter1/ckpt_last.pt",
+     "exp/exp_lift/main/ckpt/iter0/ckpt_last.pt"
+    ],
+    "data_dirs": [
+     "exp/exp_lift/main/data/iter0",
+     "exp/exp_lift/main/data/iter1",
+     "exp/exp_lift/main/data/iter2",
+     "exp/exp_lift/main/data/iter3",
+     "exp/exp_lift/main/data/iter4",
+     "exp/exp_lift/main/data/iter5",
+     "exp/exp_lift/main/data/iter6"
+    ]
+   },
+   "exp/exp_lift/rep1/ckpt/iter6/ckpt_last.pt": {
+    "chain": [
+     "exp/exp_lift/rep1/ckpt/iter6/ckpt_last.pt",
+     "exp/exp_lift/rep1/ckpt/iter5/ckpt_last.pt",
+     "exp/exp_lift/rep1/ckpt/iter4/ckpt_last.pt",
+     "exp/exp_lift/rep1/ckpt/iter3/ckpt_last.pt",
+     "exp/exp_lift/rep1/ckpt/iter2/ckpt_last.pt",
+     "exp/exp_lift/rep1/ckpt/iter1/ckpt_last.pt",
+     "exp/exp_lift/rep1/ckpt/iter0/ckpt_last.pt"
+    ],
+    "data_dirs": [
+     "exp/exp_lift/rep1/data/iter0",
+     "exp/exp_lift/rep1/data/iter1",
+     "exp/exp_lift/rep1/data/iter2",
+     "exp/exp_lift/rep1/data/iter3",
+     "exp/exp_lift/rep1/data/iter4",
+     "exp/exp_lift/rep1/data/iter5",
+     "exp/exp_lift/rep1/data/iter6"
+    ]
+   },
+   "exp/exp_lift/rep2/ckpt/iter6/ckpt_last.pt": {
+    "chain": [
+     "exp/exp_lift/rep2/ckpt/iter6/ckpt_last.pt",
+     "exp/exp_lift/rep2/ckpt/iter5/ckpt_last.pt",
+     "exp/exp_lift/rep2/ckpt/iter4/ckpt_last.pt",
+     "exp/exp_lift/rep2/ckpt/iter3/ckpt_last.pt",
+     "exp/exp_lift/rep2/ckpt/iter2/ckpt_last.pt",
+     "exp/exp_lift/rep2/ckpt/iter1/ckpt_last.pt",
+     "exp/exp_lift/rep2/ckpt/iter0/ckpt_last.pt"
+    ],
+    "data_dirs": [
+     "exp/exp_lift/rep2/data/iter0",
+     "exp/exp_lift/rep2/data/iter1",
+     "exp/exp_lift/rep2/data/iter2",
+     "exp/exp_lift/rep2/data/iter3",
+     "exp/exp_lift/rep2/data/iter4",
+     "exp/exp_lift/rep2/data/iter5",
+     "exp/exp_lift/rep2/data/iter6"
+    ]
+   },
+   "exp/exp_push/lift_b/ckpt/iter2/ckpt_last.pt": {
+    "chain": [
+     "exp/exp_push/lift_b/ckpt/iter2/ckpt_last.pt",
+     "exp/exp_push/lift_b/ckpt/iter1/ckpt_last.pt",
+     "exp/exp_push/lift_b/ckpt/iter0/ckpt_last.pt"
+    ],
+    "data_dirs": [
+     "exp/exp_push/lift_b/data/iter0",
+     "exp/exp_push/lift_b/data/iter1",
+     "exp/exp_push/lift_b/data/iter2"
+    ]
+   },
+   "exp/exp_push/sort_b/ckpt/iter5/ckpt_last.pt": {
+    "chain": [
+     "exp/exp_push/sort_b/ckpt/iter5/ckpt_last.pt",
+     "exp/exp_push/sort_b/ckpt/iter4/ckpt_last.pt",
+     "exp/exp_push/sort_b/ckpt/iter3/ckpt_last.pt",
+     "exp/exp_push/sort_b/ckpt/iter2/ckpt_last.pt",
+     "exp/exp_push/sort_b/ckpt/iter1/ckpt_last.pt",
+     "exp/exp_push/sort_b/ckpt/iter0/ckpt_last.pt"
+    ],
+    "data_dirs": [
+     "exp/exp_push/sort_b/data/iter0",
+     "exp/exp_push/sort_b/data/iter1",
+     "exp/exp_push/sort_b/data/iter2",
+     "exp/exp_push/sort_b/data/iter3",
+     "exp/exp_push/sort_b/data/iter4",
+     "exp/exp_push/sort_b/data/iter5"
+    ]
+   },
+   "exp/exp_push/stack_a/ckpt/iter6/ckpt_last.pt": {
+    "chain": [
+     "exp/exp_push/stack_a/ckpt/iter6/ckpt_last.pt",
+     "exp/exp_push/stack_a/ckpt/iter5/ckpt_last.pt",
+     "exp/exp_push/stack_a/ckpt/iter4/ckpt_last.pt",
+     "exp/exp_push/stack_a/ckpt/iter3/ckpt_last.pt",
+     "exp/exp_push/stack_a/ckpt/iter2/ckpt_last.pt",
+     "exp/exp_push/stack_a/ckpt/iter1/ckpt_last.pt",
+     "exp/exp_push/stack_a/ckpt/iter0/ckpt_last.pt"
+    ],
+    "data_dirs": [
+     "exp/exp_push/stack_a/data/iter0",
+     "exp/exp_push/stack_a/data/iter1",
+     "exp/exp_push/stack_a/data/iter2",
+     "exp/exp_push/stack_a/data/iter3",
+     "exp/exp_push/stack_a/data/iter4",
+     "exp/exp_push/stack_a/data/iter5",
+     "exp/exp_push/stack_a/data/iter6"
+    ]
+   },
+   "exp/exp_sort/cont/ckpt/iter7/ckpt_last.pt": {
+    "chain": [
+     "exp/exp_sort/cont/ckpt/iter7/ckpt_last.pt",
+     "exp/exp_sort/cont/ckpt/iter6/ckpt_last.pt",
+     "exp/exp_sort/cont/ckpt/iter5/ckpt_last.pt",
+     "exp/exp_sort/cont/ckpt/iter4/ckpt_last.pt",
+     "exp/exp_sort/main/ckpt/iter3/ckpt_last.pt",
+     "exp/exp_sort/main/ckpt/iter2/ckpt_last.pt",
+     "exp/exp_sort/main/ckpt/iter1/ckpt_last.pt",
+     "exp/exp_sort/main/ckpt/iter0/ckpt_last.pt"
+    ],
+    "data_dirs": [
+     "exp/exp_sort/cont/data/iter4",
+     "exp/exp_sort/cont/data/iter5",
+     "exp/exp_sort/cont/data/iter6",
+     "exp/exp_sort/cont/data/iter7",
+     "exp/exp_sort/extra/demo2",
+     "exp/exp_sort/main/data/iter0",
+     "exp/exp_sort/main/data/iter1",
+     "exp/exp_sort/main/data/iter2",
+     "exp/exp_sort/main/data/iter3"
+    ]
+   },
+   "exp/exp_sort/main/ckpt/iter0/ckpt_last.pt": {
+    "chain": [
+     "exp/exp_sort/main/ckpt/iter0/ckpt_last.pt"
+    ],
+    "data_dirs": [
+     "exp/exp_sort/main/data/iter0"
+    ]
+   },
+   "exp/exp_sort/rep1/cont/ckpt/iter7/ckpt_last.pt": {
+    "chain": [
+     "exp/exp_sort/rep1/cont/ckpt/iter7/ckpt_last.pt",
+     "exp/exp_sort/rep1/cont/ckpt/iter6/ckpt_last.pt",
+     "exp/exp_sort/rep1/cont/ckpt/iter5/ckpt_last.pt",
+     "exp/exp_sort/rep1/cont/ckpt/iter4/ckpt_last.pt",
+     "exp/exp_sort/rep1/main/ckpt/iter3/ckpt_last.pt",
+     "exp/exp_sort/rep1/main/ckpt/iter2/ckpt_last.pt",
+     "exp/exp_sort/rep1/main/ckpt/iter1/ckpt_last.pt",
+     "exp/exp_sort/rep1/main/ckpt/iter0/ckpt_last.pt"
+    ],
+    "data_dirs": [
+     "exp/exp_sort/rep1/cont/data/iter4",
+     "exp/exp_sort/rep1/cont/data/iter5",
+     "exp/exp_sort/rep1/cont/data/iter6",
+     "exp/exp_sort/rep1/cont/data/iter7",
+     "exp/exp_sort/rep1/extra",
+     "exp/exp_sort/rep1/main/data/iter0",
+     "exp/exp_sort/rep1/main/data/iter1",
+     "exp/exp_sort/rep1/main/data/iter2",
+     "exp/exp_sort/rep1/main/data/iter3"
+    ]
+   },
+   "exp/exp_sort/rep2/cont/ckpt/iter7/ckpt_last.pt": {
+    "chain": [
+     "exp/exp_sort/rep2/cont/ckpt/iter7/ckpt_last.pt",
+     "exp/exp_sort/rep2/cont/ckpt/iter6/ckpt_last.pt",
+     "exp/exp_sort/rep2/cont/ckpt/iter5/ckpt_last.pt",
+     "exp/exp_sort/rep2/cont/ckpt/iter4/ckpt_last.pt",
+     "exp/exp_sort/rep2/main/ckpt/iter3/ckpt_last.pt",
+     "exp/exp_sort/rep2/main/ckpt/iter2/ckpt_last.pt",
+     "exp/exp_sort/rep2/main/ckpt/iter1/ckpt_last.pt",
+     "exp/exp_sort/rep2/main/ckpt/iter0/ckpt_last.pt"
+    ],
+    "data_dirs": [
+     "exp/exp_sort/rep2/cont/data/iter4",
+     "exp/exp_sort/rep2/cont/data/iter5",
+     "exp/exp_sort/rep2/cont/data/iter6",
+     "exp/exp_sort/rep2/cont/data/iter7",
+     "exp/exp_sort/rep2/extra",
+     "exp/exp_sort/rep2/main/data/iter0",
+     "exp/exp_sort/rep2/main/data/iter1",
+     "exp/exp_sort/rep2/main/data/iter2",
+     "exp/exp_sort/rep2/main/data/iter3"
+    ]
+   },
+   "exp/exp_stack/main/ckpt/iter0/ckpt_last.pt": {
+    "chain": [
+     "exp/exp_stack/main/ckpt/iter0/ckpt_last.pt"
+    ],
+    "data_dirs": [
+     "exp/exp_stack/main/data/iter0"
+    ]
+   },
+   "exp/exp_stack/main/ckpt/iter6/ckpt_last.pt": {
+    "chain": [
+     "exp/exp_stack/main/ckpt/iter6/ckpt_last.pt",
+     "exp/exp_stack/main/ckpt/iter5/ckpt_last.pt",
+     "exp/exp_stack/main/ckpt/iter4/ckpt_last.pt",
+     "exp/exp_stack/main/ckpt/iter3/ckpt_last.pt",
+     "exp/exp_stack/main/ckpt/iter2/ckpt_last.pt",
+     "exp/exp_stack/main/ckpt/iter1/ckpt_last.pt",
+     "exp/exp_stack/main/ckpt/iter0/ckpt_last.pt"
+    ],
+    "data_dirs": [
+     "exp/exp_stack/main/data/iter0",
+     "exp/exp_stack/main/data/iter1",
+     "exp/exp_stack/main/data/iter2",
+     "exp/exp_stack/main/data/iter3",
+     "exp/exp_stack/main/data/iter4",
+     "exp/exp_stack/main/data/iter5",
+     "exp/exp_stack/main/data/iter6"
+    ]
+   },
+   "exp/exp_stack/seed1/ckpt/iter6/ckpt_last.pt": {
+    "chain": [
+     "exp/exp_stack/seed1/ckpt/iter6/ckpt_last.pt",
+     "exp/exp_stack/seed1/ckpt/iter5/ckpt_last.pt",
+     "exp/exp_stack/seed1/ckpt/iter4/ckpt_last.pt",
+     "exp/exp_stack/seed1/ckpt/iter3/ckpt_last.pt",
+     "exp/exp_stack/seed1/ckpt/iter2/ckpt_last.pt",
+     "exp/exp_stack/seed1/ckpt/iter1/ckpt_last.pt",
+     "exp/exp_stack/seed1/ckpt/iter0/ckpt_last.pt"
+    ],
+    "data_dirs": [
+     "exp/exp_stack/seed1/data/iter0",
+     "exp/exp_stack/seed1/data/iter1",
+     "exp/exp_stack/seed1/data/iter2",
+     "exp/exp_stack/seed1/data/iter3",
+     "exp/exp_stack/seed1/data/iter4",
+     "exp/exp_stack/seed1/data/iter5",
+     "exp/exp_stack/seed1/data/iter6"
+    ]
+   },
+   "exp/exp_stack/seed2/ckpt/iter6/ckpt_last.pt": {
+    "chain": [
+     "exp/exp_stack/seed2/ckpt/iter6/ckpt_last.pt",
+     "exp/exp_stack/seed2/ckpt/iter5/ckpt_last.pt",
+     "exp/exp_stack/seed2/ckpt/iter4/ckpt_last.pt",
+     "exp/exp_stack/seed2/ckpt/iter3/ckpt_last.pt",
+     "exp/exp_stack/seed2/ckpt/iter2/ckpt_last.pt",
+     "exp/exp_stack/seed2/ckpt/iter1/ckpt_last.pt",
+     "exp/exp_stack/seed2/ckpt/iter0/ckpt_last.pt"
+    ],
+    "data_dirs": [
+     "exp/exp_stack/seed2/data/iter0",
+     "exp/exp_stack/seed2/data/iter1",
+     "exp/exp_stack/seed2/data/iter2",
+     "exp/exp_stack/seed2/data/iter3",
+     "exp/exp_stack/seed2/data/iter4",
+     "exp/exp_stack/seed2/data/iter5",
+     "exp/exp_stack/seed2/data/iter6"
+    ]
+   }
+  },
+  "dirs": {
+   "exp/exp_ablation/bc900/data/iter0": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_ablation/full_ref/data/iter0": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_ablation/full_ref/data/iter1": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_ablation/full_ref/data/iter2": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_ablation/full_ref/data/iter3": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_ablation/full_ref/data/iter4": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_ablation/no_dart/data/iter0": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_ablation/no_dart/data/iter1": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_ablation/no_dart/data/iter2": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_ablation/no_dart/data/iter3": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_ablation/no_dart/data/iter4": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_ablation/no_dr/data/iter0": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_ablation/no_dr/data/iter1": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_ablation/no_dr/data/iter2": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_ablation/no_dr/data/iter3": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_ablation/no_dr/data/iter4": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_ablation/no_wrist/data/iter0": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_ablation/no_wrist/data/iter1": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_ablation/no_wrist/data/iter2": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_ablation/no_wrist/data/iter3": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_ablation/no_wrist/data/iter4": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_ablation/rep2_bc900/data/iter0": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_ablation/rep2_full_ref/data/iter0": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_ablation/rep2_full_ref/data/iter1": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_ablation/rep2_full_ref/data/iter2": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_ablation/rep2_full_ref/data/iter3": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_ablation/rep2_full_ref/data/iter4": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_ablation/rep2_no_dart/data/iter0": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_ablation/rep2_no_dart/data/iter1": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_ablation/rep2_no_dart/data/iter2": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_ablation/rep2_no_dart/data/iter3": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_ablation/rep2_no_dart/data/iter4": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_ablation/rep2_no_dr/data/iter0": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_ablation/rep2_no_dr/data/iter1": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_ablation/rep2_no_dr/data/iter2": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_ablation/rep2_no_dr/data/iter3": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_ablation/rep2_no_dr/data/iter4": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_ablation/rep2_no_wrist/data/iter0": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_ablation/rep2_no_wrist/data/iter1": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_ablation/rep2_no_wrist/data/iter2": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_ablation/rep2_no_wrist/data/iter3": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_ablation/rep2_no_wrist/data/iter4": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_ablation/rep2_stack_bc900/data/iter0": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_ablation/rep2_stack_full_ref/data/iter0": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_ablation/rep2_stack_full_ref/data/iter1": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_ablation/rep2_stack_full_ref/data/iter2": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_ablation/rep2_stack_full_ref/data/iter3": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_ablation/rep2_stack_full_ref/data/iter4": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_ablation/stack_bc900/data/iter0": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_ablation/stack_full_ref/data/iter0": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_ablation/stack_full_ref/data/iter1": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_ablation/stack_full_ref/data/iter2": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_ablation/stack_full_ref/data/iter3": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_ablation/stack_full_ref/data/iter4": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_ablation/stack_no_dart/data/iter0": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_ablation/stack_no_dart/data/iter1": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_ablation/stack_no_dart/data/iter2": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_ablation/stack_no_dart/data/iter3": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_ablation/stack_no_dart/data/iter4": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_ablation/stack_no_dr/data/iter0": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_ablation/stack_no_dr/data/iter1": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_ablation/stack_no_dr/data/iter2": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_ablation/stack_no_dr/data/iter3": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_ablation/stack_no_dr/data/iter4": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_ablation/stack_no_wrist/data/iter0": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_ablation/stack_no_wrist/data/iter1": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_ablation/stack_no_wrist/data/iter2": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_ablation/stack_no_wrist/data/iter3": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_ablation/stack_no_wrist/data/iter4": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_lift/main/data/iter0": {
+    "exists": true,
+    "source": "npz seed field",
+    "n": 290,
+    "min": 0,
+    "max": 299
+   },
+   "exp/exp_lift/main/data/iter1": {
+    "exists": true,
+    "source": "npz seed field",
+    "n": 150,
+    "min": 2000,
+    "max": 2149
+   },
+   "exp/exp_lift/main/data/iter2": {
+    "exists": true,
+    "source": "npz seed field",
+    "n": 150,
+    "min": 3000,
+    "max": 3149
+   },
+   "exp/exp_lift/main/data/iter3": {
+    "exists": true,
+    "source": "npz seed field",
+    "n": 150,
+    "min": 4000,
+    "max": 4149
+   },
+   "exp/exp_lift/main/data/iter4": {
+    "exists": true,
+    "source": "npz seed field",
+    "n": 150,
+    "min": 5000,
+    "max": 5149
+   },
+   "exp/exp_lift/main/data/iter5": {
+    "exists": true,
+    "source": "npz seed field",
+    "n": 300,
+    "min": 6000,
+    "max": 6299
+   },
+   "exp/exp_lift/main/data/iter6": {
+    "exists": true,
+    "source": "npz seed field",
+    "n": 300,
+    "min": 7000,
+    "max": 7299
+   },
+   "exp/exp_lift/rep1/data/iter0": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_lift/rep1/data/iter1": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_lift/rep1/data/iter2": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_lift/rep1/data/iter3": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_lift/rep1/data/iter4": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_lift/rep1/data/iter5": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_lift/rep1/data/iter6": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_lift/rep2/data/iter0": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_lift/rep2/data/iter1": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_lift/rep2/data/iter2": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_lift/rep2/data/iter3": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_lift/rep2/data/iter4": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_lift/rep2/data/iter5": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_lift/rep2/data/iter6": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_push/lift_b/data/iter0": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_push/lift_b/data/iter1": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_push/lift_b/data/iter2": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_push/sort_b/data/iter0": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_push/sort_b/data/iter1": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_push/sort_b/data/iter2": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_push/sort_b/data/iter3": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_push/sort_b/data/iter4": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_push/sort_b/data/iter5": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_push/stack_a/data/iter0": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_push/stack_a/data/iter1": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_push/stack_a/data/iter2": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_push/stack_a/data/iter3": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_push/stack_a/data/iter4": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_push/stack_a/data/iter5": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_push/stack_a/data/iter6": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_sort/cont/data/iter4": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_sort/cont/data/iter5": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_sort/cont/data/iter6": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_sort/cont/data/iter7": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_sort/extra/demo2": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_sort/main/data/iter0": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_sort/main/data/iter1": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_sort/main/data/iter2": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_sort/main/data/iter3": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_sort/rep1/cont/data/iter4": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_sort/rep1/cont/data/iter5": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_sort/rep1/cont/data/iter6": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_sort/rep1/cont/data/iter7": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_sort/rep1/extra": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_sort/rep1/main/data/iter0": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_sort/rep1/main/data/iter1": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_sort/rep1/main/data/iter2": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_sort/rep1/main/data/iter3": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_sort/rep2/cont/data/iter4": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_sort/rep2/cont/data/iter5": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_sort/rep2/cont/data/iter6": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_sort/rep2/cont/data/iter7": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_sort/rep2/extra": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_sort/rep2/main/data/iter0": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_sort/rep2/main/data/iter1": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_sort/rep2/main/data/iter2": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_sort/rep2/main/data/iter3": {
+    "exists": false,
+    "source": "deleted: see run configs / push dagger_log"
+   },
+   "exp/exp_stack/main/data/iter0": {
+    "exists": true,
+    "source": "collect_summary.json config",
+    "min": 10000,
+    "max": 10299
+   },
+   "exp/exp_stack/main/data/iter1": {
+    "exists": true,
+    "source": "collect_summary.json config",
+    "min": 11000,
+    "max": 11149
+   },
+   "exp/exp_stack/main/data/iter2": {
+    "exists": true,
+    "source": "collect_summary.json config",
+    "min": 12000,
+    "max": 12149
+   },
+   "exp/exp_stack/main/data/iter3": {
+    "exists": true,
+    "source": "collect_summary.json config",
+    "min": 13000,
+    "max": 13149
+   },
+   "exp/exp_stack/main/data/iter4": {
+    "exists": true,
+    "source": "collect_summary.json config",
+    "min": 14000,
+    "max": 14149
+   },
+   "exp/exp_stack/main/data/iter5": {
+    "exists": true,
+    "source": "collect_summary.json config",
+    "min": 15000,
+    "max": 15199
+   },
+   "exp/exp_stack/main/data/iter6": {
+    "exists": true,
+    "source": "collect_summary.json config",
+    "min": 16000,
+    "max": 16199
+   },
+   "exp/exp_stack/seed1/data/iter0": {
+    "exists": true,
+    "source": "collect_summary.json config",
+    "min": 10300,
+    "max": 10599
+   },
+   "exp/exp_stack/seed1/data/iter1": {
+    "exists": true,
+    "source": "collect_summary.json config",
+    "min": 11300,
+    "max": 11449
+   },
+   "exp/exp_stack/seed1/data/iter2": {
+    "exists": true,
+    "source": "collect_summary.json config",
+    "min": 12300,
+    "max": 12449
+   },
+   "exp/exp_stack/seed1/data/iter3": {
+    "exists": true,
+    "source": "collect_summary.json config",
+    "min": 13300,
+    "max": 13449
+   },
+   "exp/exp_stack/seed1/data/iter4": {
+    "exists": true,
+    "source": "collect_summary.json config",
+    "min": 14300,
+    "max": 14449
+   },
+   "exp/exp_stack/seed1/data/iter5": {
+    "exists": true,
+    "source": "collect_summary.json config",
+    "min": 15300,
+    "max": 15499
+   },
+   "exp/exp_stack/seed1/data/iter6": {
+    "exists": true,
+    "source": "collect_summary.json config",
+    "min": 16300,
+    "max": 16499
+   },
+   "exp/exp_stack/seed2/data/iter0": {
+    "exists": true,
+    "source": "collect_summary.json config",
+    "min": 10600,
+    "max": 10899
+   },
+   "exp/exp_stack/seed2/data/iter1": {
+    "exists": true,
+    "source": "collect_summary.json config",
+    "min": 11600,
+    "max": 11749
+   },
+   "exp/exp_stack/seed2/data/iter2": {
+    "exists": true,
+    "source": "collect_summary.json config",
+    "min": 12600,
+    "max": 12749
+   },
+   "exp/exp_stack/seed2/data/iter3": {
+    "exists": true,
+    "source": "collect_summary.json config",
+    "min": 13600,
+    "max": 13749
+   },
+   "exp/exp_stack/seed2/data/iter4": {
+    "exists": true,
+    "source": "collect_summary.json config",
+    "min": 14600,
+    "max": 14749
+   },
+   "exp/exp_stack/seed2/data/iter5": {
+    "exists": true,
+    "source": "collect_summary.json config",
+    "min": 15600,
+    "max": 15799
+   },
+   "exp/exp_stack/seed2/data/iter6": {
+    "exists": true,
+    "source": "collect_summary.json config",
+    "min": 16600,
+    "max": 16799
+   }
+  },
+  "run_configs": {
+   "exp/exp_ablation/bc900/dagger_config.json": {
+    "demo_seed_start": 30000,
+    "n_demos": 900,
+    "dagger_seed_base": 10000,
+    "iterations": 0,
+    "rollouts_per_iter": 50,
+    "perturb": "mix"
+   },
+   "exp/exp_ablation/full_ref/dagger_config.json": {
+    "demo_seed_start": 30000,
+    "n_demos": 300,
+    "dagger_seed_base": 30000,
+    "iterations": 4,
+    "rollouts_per_iter": 150,
+    "perturb": "mix"
+   },
+   "exp/exp_ablation/no_dart/dagger_config.json": {
+    "demo_seed_start": 30000,
+    "n_demos": 300,
+    "dagger_seed_base": 30000,
+    "iterations": 4,
+    "rollouts_per_iter": 150,
+    "perturb": "mix"
+   },
+   "exp/exp_ablation/no_dr/dagger_config.json": {
+    "demo_seed_start": 30000,
+    "n_demos": 300,
+    "dagger_seed_base": 30000,
+    "iterations": 4,
+    "rollouts_per_iter": 150,
+    "perturb": "none"
+   },
+   "exp/exp_ablation/no_wrist/dagger_config.json": {
+    "demo_seed_start": 30000,
+    "n_demos": 300,
+    "dagger_seed_base": 30000,
+    "iterations": 4,
+    "rollouts_per_iter": 150,
+    "perturb": "mix"
+   },
+   "exp/exp_ablation/rep2_bc900/dagger_config.json": {
+    "demo_seed_start": 35000,
+    "n_demos": 900,
+    "dagger_seed_base": 10000,
+    "iterations": 0,
+    "rollouts_per_iter": 50,
+    "perturb": "mix"
+   },
+   "exp/exp_ablation/rep2_full_ref/dagger_config.json": {
+    "demo_seed_start": 35000,
+    "n_demos": 300,
+    "dagger_seed_base": 35000,
+    "iterations": 4,
+    "rollouts_per_iter": 150,
+    "perturb": "mix"
+   },
+   "exp/exp_ablation/rep2_no_dart/dagger_config.json": {
+    "demo_seed_start": 35000,
+    "n_demos": 300,
+    "dagger_seed_base": 35000,
+    "iterations": 4,
+    "rollouts_per_iter": 150,
+    "perturb": "mix"
+   },
+   "exp/exp_ablation/rep2_no_dr/dagger_config.json": {
+    "demo_seed_start": 35000,
+    "n_demos": 300,
+    "dagger_seed_base": 35000,
+    "iterations": 4,
+    "rollouts_per_iter": 150,
+    "perturb": "none"
+   },
+   "exp/exp_ablation/rep2_no_wrist/dagger_config.json": {
+    "demo_seed_start": 35000,
+    "n_demos": 300,
+    "dagger_seed_base": 35000,
+    "iterations": 4,
+    "rollouts_per_iter": 150,
+    "perturb": "mix"
+   },
+   "exp/exp_ablation/rep2_stack_bc900/dagger_config.json": {
+    "demo_seed_start": 35000,
+    "n_demos": 900,
+    "dagger_seed_base": 10000,
+    "iterations": 0,
+    "rollouts_per_iter": 50,
+    "perturb": "mix"
+   },
+   "exp/exp_ablation/rep2_stack_full_ref/dagger_config.json": {
+    "demo_seed_start": 35000,
+    "n_demos": 300,
+    "dagger_seed_base": 35000,
+    "iterations": 4,
+    "rollouts_per_iter": 150,
+    "perturb": "mix"
+   },
+   "exp/exp_ablation/stack_bc900/dagger_config.json": {
+    "demo_seed_start": 30000,
+    "n_demos": 900,
+    "dagger_seed_base": 10000,
+    "iterations": 0,
+    "rollouts_per_iter": 50,
+    "perturb": "mix"
+   },
+   "exp/exp_ablation/stack_full_ref/dagger_config.json": {
+    "demo_seed_start": 30000,
+    "n_demos": 300,
+    "dagger_seed_base": 30000,
+    "iterations": 4,
+    "rollouts_per_iter": 150,
+    "perturb": "mix"
+   },
+   "exp/exp_ablation/stack_no_dart/dagger_config.json": {
+    "demo_seed_start": 30000,
+    "n_demos": 300,
+    "dagger_seed_base": 30000,
+    "iterations": 4,
+    "rollouts_per_iter": 150,
+    "perturb": "mix"
+   },
+   "exp/exp_ablation/stack_no_dr/dagger_config.json": {
+    "demo_seed_start": 30000,
+    "n_demos": 300,
+    "dagger_seed_base": 30000,
+    "iterations": 4,
+    "rollouts_per_iter": 150,
+    "perturb": "none"
+   },
+   "exp/exp_ablation/stack_no_wrist/dagger_config.json": {
+    "demo_seed_start": 30000,
+    "n_demos": 300,
+    "dagger_seed_base": 30000,
+    "iterations": 4,
+    "rollouts_per_iter": 150,
+    "perturb": "mix"
+   },
+   "exp/exp_lift/main/dagger_config.json": {
+    "demo_seed_start": 0,
+    "n_demos": 300,
+    "dagger_seed_base": 1000,
+    "iterations": 6,
+    "rollouts_per_iter": 300,
+    "perturb": "mix"
+   },
+   "exp/exp_lift/rep1/dagger_config.json": {
+    "demo_seed_start": 300,
+    "n_demos": 300,
+    "dagger_seed_base": 1300,
+    "iterations": 6,
+    "rollouts_per_iter": 300,
+    "perturb": "mix"
+   },
+   "exp/exp_lift/rep2/dagger_config.json": {
+    "demo_seed_start": 600,
+    "n_demos": 300,
+    "dagger_seed_base": 1600,
+    "iterations": 6,
+    "rollouts_per_iter": 300,
+    "perturb": "mix"
+   },
+   "exp/exp_push/lift_b/push_config.json": {
+    "demo_seed_start": 48000,
+    "n_demos": 300,
+    "dagger_seed_base": 48150,
+    "iterations": 3,
+    "rollouts_per_iter": 150,
+    "perturb": "mix"
+   },
+   "exp/exp_push/sort_b/push_config.json": {
+    "demo_seed_start": 49000,
+    "n_demos": 200,
+    "dagger_seed_base": 49100,
+    "iterations": 5,
+    "rollouts_per_iter": 100,
+    "perturb": "mix"
+   },
+   "exp/exp_push/stack_a/dagger_config.json": {
+    "demo_seed_start": 40000,
+    "n_demos": 300,
+    "dagger_seed_base": 41000,
+    "iterations": 6,
+    "rollouts_per_iter": 200,
+    "perturb": "mix"
+   },
+   "exp/exp_push/stack_a/push_config.json": {
+    "demo_seed_start": 40000,
+    "n_demos": 300,
+    "dagger_seed_base": 41000,
+    "iterations": 6,
+    "rollouts_per_iter": 200,
+    "perturb": "mix"
+   },
+   "exp/exp_push/stack_b/push_config.json": {
+    "demo_seed_start": 40000,
+    "n_demos": 300,
+    "dagger_seed_base": 41500,
+    "iterations": 6,
+    "rollouts_per_iter": 200,
+    "perturb": "mix"
+   },
+   "exp/exp_sort/cont/dagger_ext_config_4_7.json": {
+    "iterations": 7,
+    "seed_base": 20000,
+    "rollouts": 150
+   },
+   "exp/exp_sort/main/dagger_config.json": {
+    "demo_seed_start": 20000,
+    "n_demos": 200,
+    "dagger_seed_base": 20000,
+    "iterations": 3,
+    "rollouts_per_iter": 100,
+    "perturb": "mix"
+   },
+   "exp/exp_sort/rep1/cont/dagger_ext_config_4_7.json": {
+    "iterations": 7,
+    "seed_base": 20300,
+    "rollouts": 150
+   },
+   "exp/exp_sort/rep1/main/dagger_config.json": {
+    "demo_seed_start": 20400,
+    "n_demos": 200,
+    "dagger_seed_base": 20100,
+    "iterations": 3,
+    "rollouts_per_iter": 100,
+    "perturb": "mix"
+   },
+   "exp/exp_sort/rep2/cont/dagger_ext_config_4_7.json": {
+    "iterations": 7,
+    "seed_base": 20500,
+    "rollouts": 150
+   },
+   "exp/exp_sort/rep2/main/dagger_config.json": {
+    "demo_seed_start": 20600,
+    "n_demos": 200,
+    "dagger_seed_base": 20200,
+    "iterations": 3,
+    "rollouts_per_iter": 100,
+    "perturb": "mix"
+   },
+   "exp/exp_stack/main/dagger_config.json": {
+    "demo_seed_start": 10000,
+    "n_demos": 300,
+    "dagger_seed_base": 10000,
+    "iterations": 7,
+    "rollouts_per_iter": 200,
+    "perturb": "mix"
+   },
+   "exp/exp_stack/seed1/dagger_config.json": {
+    "demo_seed_start": 10300,
+    "n_demos": 300,
+    "dagger_seed_base": 10300,
+    "iterations": 7,
+    "rollouts_per_iter": 200,
+    "perturb": "mix"
+   },
+   "exp/exp_stack/seed2/dagger_config.json": {
+    "demo_seed_start": 10600,
+    "n_demos": 300,
+    "dagger_seed_base": 10600,
+    "iterations": 7,
+    "rollouts_per_iter": 200,
+    "perturb": "mix"
+   },
+   "exp/learn_smoke/lift/dagger_config.json": {
+    "demo_seed_start": 0,
+    "n_demos": 100,
+    "dagger_seed_base": 10000,
+    "iterations": 1,
+    "rollouts_per_iter": 100,
+    "perturb": "mix"
+   },
+   "exp/learn_smoke/lift_recipe/dagger_config.json": {
+    "demo_seed_start": 0,
+    "n_demos": 300,
+    "dagger_seed_base": 10000,
+    "iterations": 4,
+    "rollouts_per_iter": 150,
+    "perturb": "mix"
+   }
+  },
+  "push_logged_seeds": {
+   "exp/exp_push/lift_b/dagger_log.json": [
+    [
+     0,
+     [
+      48000,
+      48299
+     ]
+    ],
+    [
+     1,
+     [
+      48300,
+      48449
+     ]
+    ],
+    [
+     2,
+     [
+      48450,
+      48599
+     ]
+    ]
+   ],
+   "exp/exp_push/sort_b/dagger_log.json": [
+    [
+     0,
+     [
+      49000,
+      49199
+     ]
+    ],
+    [
+     1,
+     [
+      49200,
+      49299
+     ]
+    ],
+    [
+     2,
+     [
+      49300,
+      49399
+     ]
+    ],
+    [
+     3,
+     [
+      49400,
+      49499
+     ]
+    ],
+    [
+     4,
+     [
+      49500,
+      49599
+     ]
+    ],
+    [
+     5,
+     [
+      49600,
+      49699
+     ]
+    ]
+   ],
+   "exp/exp_push/stack_a/dagger_log.json": [
+    [
+     0,
+     null
+    ],
+    [
+     1,
+     [
+      42000,
+      42199
+     ]
+    ],
+    [
+     2,
+     [
+      43000,
+      43199
+     ]
+    ],
+    [
+     3,
+     [
+      44000,
+      44199
+     ]
+    ],
+    [
+     4,
+     [
+      45000,
+      45199
+     ]
+    ],
+    [
+     5,
+     [
+      46000,
+      46399
+     ]
+    ],
+    [
+     6,
+     [
+      47000,
+      47399
+     ]
+    ]
+   ],
+   "exp/exp_push/stack_b/dagger_log.json": [
+    [
+     1,
+     [
+      42500,
+      42699
+     ]
+    ],
+    [
+     2,
+     [
+      43500,
+      43699
+     ]
+    ],
+    [
+     3,
+     [
+      44500,
+      44699
+     ]
+    ],
+    [
+     4,
+     [
+      45500,
+      45699
+     ]
+    ],
+    [
+     5,
+     [
+      46500,
+      46899
+     ]
+    ],
+    [
+     6,
+     [
+      47500,
+      47899
+     ]
+    ]
+   ]
+  },
+  "max_training_seed_with_direct_evidence": 49699
+ },
+ "consistency_problems": [
+  [
+   "exp_sort_val.json#26 resnet_r0:all_data_16k/sort/nominal",
+   "100 errored episodes (steps<0) counted as failures"
+  ],
+  [
+   "expert_privileged.json#0 teacher/lift/nominal",
+   "no per-episode data"
+  ],
+  [
+   "expert_privileged.json#1 teacher/lift/real_perturb",
+   "no per-episode data"
+  ],
+  [
+   "expert_privileged.json#2 teacher/sort/nominal",
+   "no per-episode data"
+  ],
+  [
+   "expert_privileged.json#3 teacher/sort/real_perturb",
+   "no per-episode data"
+  ],
+  [
+   "expert_privileged.json#4 teacher/stack/nominal",
+   "no per-episode data"
+  ],
+  [
+   "expert_privileged.json#5 teacher/stack/real_perturb",
+   "no per-episode data"
+  ],
+  [
+   "expert_privileged.json#6 teacher/lift/hard_perturb",
+   "no per-episode data"
+  ],
+  [
+   "expert_privileged.json#7 teacher/sort/hard_perturb",
+   "no per-episode data"
+  ],
+  [
+   "expert_privileged.json#8 teacher/stack/hard_perturb",
+   "no per-episode data"
+  ]
+ ],
+ "test_cells_evaluated_more_than_once": {},
+ "table": {
+  "lift/nominal": [
+   {
+    "method": "abl_bc_equal_data",
+    "k": 100,
+    "n": 100,
+    "ci95": [
+     0.9630065017930143,
+     1.0
+    ],
+    "avg_steps_success": 42.63,
+    "file": "exp_ablation_test.json"
+   },
+   {
+    "method": "abl_bc_equal_data_rep2",
+    "k": 100,
+    "n": 100,
+    "ci95": [
+     0.9630065017930143,
+     1.0
+    ],
+    "avg_steps_success": 42.64,
+    "file": "exp_ablation_rep2_test.json"
+   },
+   {
+    "method": "abl_full_ref",
+    "k": 99,
+    "n": 100,
+    "ci95": [
+     0.9455138038212947,
+     0.9982325679358593
+    ],
+    "avg_steps_success": 42.60606060606061,
+    "file": "exp_ablation_test.json"
+   },
+   {
+    "method": "abl_full_ref_rep2",
+    "k": 100,
+    "n": 100,
+    "ci95": [
+     0.9630065017930143,
+     1.0
+    ],
+    "avg_steps_success": 42.97,
+    "file": "exp_ablation_rep2_test.json"
+   },
+   {
+    "method": "abl_no_dart",
+    "k": 100,
+    "n": 100,
+    "ci95": [
+     0.9630065017930143,
+     1.0
+    ],
+    "avg_steps_success": 43.29,
+    "file": "exp_ablation_test.json"
+   },
+   {
+    "method": "abl_no_dart_rep2",
+    "k": 99,
+    "n": 100,
+    "ci95": [
+     0.9455138038212947,
+     0.9982325679358593
+    ],
+    "avg_steps_success": 43.39393939393939,
+    "file": "exp_ablation_rep2_test.json"
+   },
+   {
+    "method": "abl_no_dr",
+    "k": 100,
+    "n": 100,
+    "ci95": [
+     0.9630065017930143,
+     1.0
+    ],
+    "avg_steps_success": 43.17,
+    "file": "exp_ablation_test.json"
+   },
+   {
+    "method": "abl_no_dr_rep2",
+    "k": 100,
+    "n": 100,
+    "ci95": [
+     0.9630065017930143,
+     1.0
+    ],
+    "avg_steps_success": 43.18,
+    "file": "exp_ablation_rep2_test.json"
+   },
+   {
+    "method": "abl_no_wrist",
+    "k": 93,
+    "n": 100,
+    "ci95": [
+     0.862504852609265,
+     0.9656807389327274
+    ],
+    "avg_steps_success": 55.053763440860216,
+    "file": "exp_ablation_test.json"
+   },
+   {
+    "method": "abl_no_wrist_rep2",
+    "k": 98,
+    "n": 100,
+    "ci95": [
+     0.9299882092714561,
+     0.9944980324498376
+    ],
+    "avg_steps_success": 48.98979591836735,
+    "file": "exp_ablation_rep2_test.json"
+   },
+   {
+    "method": "bc",
+    "k": 95,
+    "n": 100,
+    "ci95": [
+     0.8882495307680808,
+     0.9784563208456318
+    ],
+    "avg_steps_success": 46.126315789473686,
+    "file": "exp_lift_test.json"
+   },
+   {
+    "method": "bc_dagger",
+    "k": 100,
+    "n": 100,
+    "ci95": [
+     0.9630065017930143,
+     1.0
+    ],
+    "avg_steps_success": 42.39,
+    "file": "exp_lift_test.json"
+   },
+   {
+    "method": "bc_dagger_explore",
+    "k": 100,
+    "n": 100,
+    "ci95": [
+     0.9630065017930143,
+     1.0
+    ],
+    "avg_steps_success": 43.29,
+    "file": "exp_push_test.json"
+   },
+   {
+    "method": "bc_dagger_seed1",
+    "k": 100,
+    "n": 100,
+    "ci95": [
+     0.9630065017930143,
+     1.0
+    ],
+    "avg_steps_success": 42.78,
+    "file": "exp_lift_seeds.json"
+   },
+   {
+    "method": "bc_dagger_seed2",
+    "k": 100,
+    "n": 100,
+    "ci95": [
+     0.9630065017930143,
+     1.0
+    ],
+    "avg_steps_success": 42.88,
+    "file": "exp_lift_seeds.json"
+   },
+   {
+    "method": "rule_based",
+    "k": 100,
+    "n": 100,
+    "ci95": [
+     0.9630065017930143,
+     1.0
+    ],
+    "avg_steps_success": 109.91,
+    "file": "baseline_rule_based_lift_nominal.json"
+   },
+   {
+    "method": "rule_based_front",
+    "k": 100,
+    "n": 100,
+    "ci95": [
+     0.9630065017930143,
+     1.0
+    ],
+    "avg_steps_success": 101.76,
+    "file": "baseline_rule_based_front_lift_nominal.json"
+   },
+   {
+    "method": "teacher",
+    "k": 100,
+    "n": 100,
+    "ci95": [
+     0.9630065017930143,
+     1.0
+    ],
+    "avg_steps_success": 43.07,
+    "file": "expert_privileged.json"
+   }
+  ],
+  "lift/real_perturb": [
+   {
+    "method": "abl_bc_equal_data",
+    "k": 99,
+    "n": 100,
+    "ci95": [
+     0.9455138038212947,
+     0.9982325679358593
+    ],
+    "avg_steps_success": 43.56565656565657,
+    "file": "exp_ablation_test.json"
+   },
+   {
+    "method": "abl_bc_equal_data_rep2",
+    "k": 99,
+    "n": 100,
+    "ci95": [
+     0.9455138038212947,
+     0.9982325679358593
+    ],
+    "avg_steps_success": 43.43434343434343,
+    "file": "exp_ablation_rep2_test.json"
+   },
+   {
+    "method": "abl_full_ref",
+    "k": 100,
+    "n": 100,
+    "ci95": [
+     0.9630065017930143,
+     1.0
+    ],
+    "avg_steps_success": 43.87,
+    "file": "exp_ablation_test.json"
+   },
+   {
+    "method": "abl_full_ref_rep2",
+    "k": 100,
+    "n": 100,
+    "ci95": [
+     0.9630065017930143,
+     1.0
+    ],
+    "avg_steps_success": 43.95,
+    "file": "exp_ablation_rep2_test.json"
+   },
+   {
+    "method": "abl_no_dart",
+    "k": 100,
+    "n": 100,
+    "ci95": [
+     0.9630065017930143,
+     1.0
+    ],
+    "avg_steps_success": 43.61,
+    "file": "exp_ablation_test.json"
+   },
+   {
+    "method": "abl_no_dart_rep2",
+    "k": 98,
+    "n": 100,
+    "ci95": [
+     0.9299882092714561,
+     0.9944980324498376
+    ],
+    "avg_steps_success": 43.673469387755105,
+    "file": "exp_ablation_rep2_test.json"
+   },
+   {
+    "method": "abl_no_dr",
+    "k": 93,
+    "n": 100,
+    "ci95": [
+     0.862504852609265,
+     0.9656807389327274
+    ],
+    "avg_steps_success": 49.333333333333336,
+    "file": "exp_ablation_test.json"
+   },
+   {
+    "method": "abl_no_dr_rep2",
+    "k": 91,
+    "n": 100,
+    "ci95": [
+     0.8377378714728368,
+     0.9519274599974349
+    ],
+    "avg_steps_success": 47.32967032967033,
+    "file": "exp_ablation_rep2_test.json"
+   },
+   {
+    "method": "abl_no_wrist",
+    "k": 56,
+    "n": 100,
+    "ci95": [
+     0.46228104651676977,
+     0.653279733698392
+    ],
+    "avg_steps_success": 67.53571428571429,
+    "file": "exp_ablation_test.json"
+   },
+   {
+    "method": "abl_no_wrist_rep2",
+    "k": 57,
+    "n": 100,
+    "ci95": [
+     0.4721538954921231,
+     0.6626670147588988
+    ],
+    "avg_steps_success": 70.19298245614036,
+    "file": "exp_ablation_rep2_test.json"
+   },
+   {
+    "method": "bc",
+    "k": 89,
+    "n": 100,
+    "ci95": [
+     0.8136870349691968,
+     0.9374580364293543
+    ],
+    "avg_steps_success": 51.674157303370784,
+    "file": "exp_lift_test.json"
+   },
+   {
+    "method": "bc_dagger",
+    "k": 100,
+    "n": 100,
+    "ci95": [
+     0.9630065017930143,
+     1.0
+    ],
+    "avg_steps_success": 44.59,
+    "file": "exp_lift_test.json"
+   },
+   {
+    "method": "bc_dagger_explore",
+    "k": 97,
+    "n": 100,
+    "ci95": [
+     0.9154806357094722,
+     0.9897454759759611
+    ],
+    "avg_steps_success": 45.20618556701031,
+    "file": "exp_push_test.json"
+   },
+   {
+    "method": "bc_dagger_seed1",
+    "k": 99,
+    "n": 100,
+    "ci95": [
+     0.9455138038212947,
+     0.9982325679358593
+    ],
+    "avg_steps_success": 43.09090909090909,
+    "file": "exp_lift_seeds.json"
+   },
+   {
+    "method": "bc_dagger_seed2",
+    "k": 99,
+    "n": 100,
+    "ci95": [
+     0.9455138038212947,
+     0.9982325679358593
+    ],
+    "avg_steps_success": 43.61616161616162,
+    "file": "exp_lift_seeds.json"
+   },
+   {
+    "method": "rule_based",
+    "k": 100,
+    "n": 100,
+    "ci95": [
+     0.9630065017930143,
+     1.0
+    ],
+    "avg_steps_success": 112.73,
+    "file": "baseline_rule_based_lift_real_perturb.json"
+   },
+   {
+    "method": "rule_based_front",
+    "k": 90,
+    "n": 100,
+    "ci95": [
+     0.8256343384950866,
+     0.9447708629393249
+    ],
+    "avg_steps_success": 113.81111111111112,
+    "file": "baseline_rule_based_front_lift_real_perturb.json"
+   },
+   {
+    "method": "teacher",
+    "k": 100,
+    "n": 100,
+    "ci95": [
+     0.9630065017930143,
+     1.0
+    ],
+    "avg_steps_success": 43.37,
+    "file": "expert_privileged.json"
+   }
+  ],
+  "lift/hard_perturb": [
+   {
+    "method": "abl_bc_equal_data",
+    "k": 95,
+    "n": 100,
+    "ci95": [
+     0.8882495307680808,
+     0.9784563208456318
+    ],
+    "avg_steps_success": 73.47368421052632,
+    "file": "exp_ablation_test.json"
+   },
+   {
+    "method": "abl_bc_equal_data_rep2",
+    "k": 98,
+    "n": 100,
+    "ci95": [
+     0.9299882092714561,
+     0.9944980324498376
+    ],
+    "avg_steps_success": 72.79591836734694,
+    "file": "exp_ablation_rep2_test.json"
+   },
+   {
+    "method": "abl_full_ref",
+    "k": 91,
+    "n": 100,
+    "ci95": [
+     0.8377378714728368,
+     0.9519274599974349
+    ],
+    "avg_steps_success": 79.32967032967034,
+    "file": "exp_ablation_test.json"
+   },
+   {
+    "method": "abl_full_ref_rep2",
+    "k": 98,
+    "n": 100,
+    "ci95": [
+     0.9299882092714561,
+     0.9944980324498376
+    ],
+    "avg_steps_success": 74.39795918367346,
+    "file": "exp_ablation_rep2_test.json"
+   },
+   {
+    "method": "abl_no_dart",
+    "k": 82,
+    "n": 100,
+    "ci95": [
+     0.7333264161369927,
+     0.8829977450105364
+    ],
+    "avg_steps_success": 80.15853658536585,
+    "file": "exp_ablation_test.json"
+   },
+   {
+    "method": "abl_no_dart_rep2",
+    "k": 79,
+    "n": 100,
+    "ci95": [
+     0.7002003116591013,
+     0.858343459380847
+    ],
+    "avg_steps_success": 76.87341772151899,
+    "file": "exp_ablation_rep2_test.json"
+   },
+   {
+    "method": "abl_no_dr",
+    "k": 85,
+    "n": 100,
+    "ci95": [
+     0.7671644040916763,
+     0.9069401471634336
+    ],
+    "avg_steps_success": 85.78823529411764,
+    "file": "exp_ablation_test.json"
+   },
+   {
+    "method": "abl_no_dr_rep2",
+    "k": 81,
+    "n": 100,
+    "ci95": [
+     0.7222115462093562,
+     0.8748524849023127
+    ],
+    "avg_steps_success": 87.23456790123457,
+    "file": "exp_ablation_rep2_test.json"
+   },
+   {
+    "method": "abl_no_wrist",
+    "k": 25,
+    "n": 100,
+    "ci95": [
+     0.17545211362287674,
+     0.34304463548061603
+    ],
+    "avg_steps_success": 110.32,
+    "file": "exp_ablation_test.json"
+   },
+   {
+    "method": "abl_no_wrist_rep2",
+    "k": 31,
+    "n": 100,
+    "ci95": [
+     0.2277969721237604,
+     0.40626055719489407
+    ],
+    "avg_steps_success": 105.41935483870968,
+    "file": "exp_ablation_rep2_test.json"
+   },
+   {
+    "method": "bc",
+    "k": 64,
+    "n": 100,
+    "ci95": [
+     0.5423540245160873,
+     0.7272877959859567
+    ],
+    "avg_steps_success": 80.421875,
+    "file": "exp_lift_test.json"
+   },
+   {
+    "method": "bc_dagger",
+    "k": 75,
+    "n": 100,
+    "ci95": [
+     0.656955364519384,
+     0.8245478863771232
+    ],
+    "avg_steps_success": 84.26666666666667,
+    "file": "exp_lift_test.json"
+   },
+   {
+    "method": "bc_dagger_explore",
+    "k": 91,
+    "n": 100,
+    "ci95": [
+     0.8377378714728368,
+     0.9519274599974349
+    ],
+    "avg_steps_success": 80.14285714285714,
+    "file": "exp_push_test.json"
+   },
+   {
+    "method": "bc_dagger_seed1",
+    "k": 75,
+    "n": 100,
+    "ci95": [
+     0.656955364519384,
+     0.8245478863771232
+    ],
+    "avg_steps_success": 81.42666666666666,
+    "file": "exp_lift_seeds.json"
+   },
+   {
+    "method": "bc_dagger_seed2",
+    "k": 89,
+    "n": 100,
+    "ci95": [
+     0.8136870349691968,
+     0.9374580364293543
+    ],
+    "avg_steps_success": 82.04494382022472,
+    "file": "exp_lift_seeds.json"
+   },
+   {
+    "method": "rule_based",
+    "k": 99,
+    "n": 100,
+    "ci95": [
+     0.9455138038212947,
+     0.9982325679358593
+    ],
+    "avg_steps_success": 119.44444444444444,
+    "file": "baseline_rule_based_lift_hard_perturb.json"
+   },
+   {
+    "method": "rule_based_front",
+    "k": 46,
+    "n": 100,
+    "ci95": [
+     0.36560808309024106,
+     0.5573513967663178
+    ],
+    "avg_steps_success": 147.91304347826087,
+    "file": "baseline_rule_based_front_lift_hard_perturb.json"
+   },
+   {
+    "method": "teacher",
+    "k": 100,
+    "n": 100,
+    "ci95": [
+     0.9630065017930143,
+     1.0
+    ],
+    "avg_steps_success": 44.33,
+    "file": "expert_privileged.json"
+   }
+  ],
+  "stack/nominal": [
+   {
+    "method": "abl_bc_equal_data",
+    "k": 92,
+    "n": 100,
+    "ci95": [
+     0.8500189229905127,
+     0.9589065385156194
+    ],
+    "avg_steps_success": 81.68478260869566,
+    "file": "exp_ablation_test.json"
+   },
+   {
+    "method": "abl_bc_equal_data_rep2",
+    "k": 97,
+    "n": 100,
+    "ci95": [
+     0.9154806357094722,
+     0.9897454759759611
+    ],
+    "avg_steps_success": 76.73195876288659,
+    "file": "exp_ablation_rep2_test.json"
+   },
+   {
+    "method": "abl_full_ref",
+    "k": 97,
+    "n": 100,
+    "ci95": [
+     0.9154806357094722,
+     0.9897454759759611
+    ],
+    "avg_steps_success": 78.36082474226804,
+    "file": "exp_ablation_test.json"
+   },
+   {
+    "method": "abl_full_ref_rep2",
+    "k": 99,
+    "n": 100,
+    "ci95": [
+     0.9455138038212947,
+     0.9982325679358593
+    ],
+    "avg_steps_success": 78.05050505050505,
+    "file": "exp_ablation_rep2_test.json"
+   },
+   {
+    "method": "abl_no_dart",
+    "k": 92,
+    "n": 100,
+    "ci95": [
+     0.8500189229905127,
+     0.9589065385156194
+    ],
+    "avg_steps_success": 78.40217391304348,
+    "file": "exp_ablation_test.json"
+   },
+   {
+    "method": "abl_no_dr",
+    "k": 100,
+    "n": 100,
+    "ci95": [
+     0.9630065017930143,
+     1.0
+    ],
+    "avg_steps_success": 82.54,
+    "file": "exp_ablation_test.json"
+   },
+   {
+    "method": "abl_no_wrist",
+    "k": 81,
+    "n": 100,
+    "ci95": [
+     0.7222115462093562,
+     0.8748524849023127
+    ],
+    "avg_steps_success": 95.70370370370371,
+    "file": "exp_ablation_test.json"
+   },
+   {
+    "method": "bc",
+    "k": 53,
+    "n": 100,
+    "ci95": [
+     0.43288856970099365,
+     0.6248918204065873
+    ],
+    "avg_steps_success": 97.71698113207547,
+    "file": "exp_stack_test.json"
+   },
+   {
+    "method": "bc_dagger",
+    "k": 100,
+    "n": 100,
+    "ci95": [
+     0.9630065017930143,
+     1.0
+    ],
+    "avg_steps_success": 80.11,
+    "file": "exp_stack_test.json"
+   },
+   {
+    "method": "bc_dagger_explore",
+    "k": 98,
+    "n": 100,
+    "ci95": [
+     0.9299882092714561,
+     0.9944980324498376
+    ],
+    "avg_steps_success": 80.54081632653062,
+    "file": "exp_push_test.json"
+   },
+   {
+    "method": "bc_dagger_seed1",
+    "k": 99,
+    "n": 100,
+    "ci95": [
+     0.9455138038212947,
+     0.9982325679358593
+    ],
+    "avg_steps_success": 79.15151515151516,
+    "file": "exp_stack_seeds.json"
+   },
+   {
+    "method": "bc_dagger_seed2",
+    "k": 100,
+    "n": 100,
+    "ci95": [
+     0.9630065017930143,
+     1.0
+    ],
+    "avg_steps_success": 80.2,
+    "file": "exp_stack_seeds.json"
+   },
+   {
+    "method": "rule_based",
+    "k": 100,
+    "n": 100,
+    "ci95": [
+     0.9630065017930143,
+     1.0
+    ],
+    "avg_steps_success": 233.37,
+    "file": "baseline_rule_based_stack_nominal.json"
+   },
+   {
+    "method": "rule_based_front",
+    "k": 100,
+    "n": 100,
+    "ci95": [
+     0.9630065017930143,
+     1.0
+    ],
+    "avg_steps_success": 177.87,
+    "file": "baseline_rule_based_front_stack_nominal.json"
+   },
+   {
+    "method": "teacher",
+    "k": 100,
+    "n": 100,
+    "ci95": [
+     0.9630065017930143,
+     1.0
+    ],
+    "avg_steps_success": 74.09,
+    "file": "expert_privileged.json"
+   }
+  ],
+  "stack/real_perturb": [
+   {
+    "method": "abl_bc_equal_data",
+    "k": 89,
+    "n": 100,
+    "ci95": [
+     0.8136870349691968,
+     0.9374580364293543
+    ],
+    "avg_steps_success": 88.95505617977528,
+    "file": "exp_ablation_test.json"
+   },
+   {
+    "method": "abl_bc_equal_data_rep2",
+    "k": 95,
+    "n": 100,
+    "ci95": [
+     0.8882495307680808,
+     0.9784563208456318
+    ],
+    "avg_steps_success": 76.48421052631579,
+    "file": "exp_ablation_rep2_test.json"
+   },
+   {
+    "method": "abl_full_ref",
+    "k": 91,
+    "n": 100,
+    "ci95": [
+     0.8377378714728368,
+     0.9519274599974349
+    ],
+    "avg_steps_success": 85.62637362637362,
+    "file": "exp_ablation_test.json"
+   },
+   {
+    "method": "abl_full_ref_rep2",
+    "k": 90,
+    "n": 100,
+    "ci95": [
+     0.8256343384950866,
+     0.9447708629393249
+    ],
+    "avg_steps_success": 90.07777777777778,
+    "file": "exp_ablation_rep2_test.json"
+   },
+   {
+    "method": "abl_no_dart",
+    "k": 85,
+    "n": 100,
+    "ci95": [
+     0.7671644040916763,
+     0.9069401471634336
+    ],
+    "avg_steps_success": 84.98823529411764,
+    "file": "exp_ablation_test.json"
+   },
+   {
+    "method": "abl_no_dr",
+    "k": 74,
+    "n": 100,
+    "ci95": [
+     0.6462901055081282,
+     0.8159530153525187
+    ],
+    "avg_steps_success": 102.12162162162163,
+    "file": "exp_ablation_test.json"
+   },
+   {
+    "method": "abl_no_wrist",
+    "k": 33,
+    "n": 100,
+    "ci95": [
+     0.24563122734128034,
+     0.42694656204909476
+    ],
+    "avg_steps_success": 138.63636363636363,
+    "file": "exp_ablation_test.json"
+   },
+   {
+    "method": "bc",
+    "k": 44,
+    "n": 100,
+    "ci95": [
+     0.34672026630160796,
+     0.5377189534832303
+    ],
+    "avg_steps_success": 108.0,
+    "file": "exp_stack_test.json"
+   },
+   {
+    "method": "bc_dagger",
+    "k": 90,
+    "n": 100,
+    "ci95": [
+     0.8256343384950866,
+     0.9447708629393249
+    ],
+    "avg_steps_success": 87.08888888888889,
+    "file": "exp_stack_test.json"
+   },
+   {
+    "method": "bc_dagger_explore",
+    "k": 95,
+    "n": 100,
+    "ci95": [
+     0.8882495307680808,
+     0.9784563208456318
+    ],
+    "avg_steps_success": 81.89473684210526,
+    "file": "exp_push_test.json"
+   },
+   {
+    "method": "bc_dagger_seed1",
+    "k": 97,
+    "n": 100,
+    "ci95": [
+     0.9154806357094722,
+     0.9897454759759611
+    ],
+    "avg_steps_success": 91.74226804123711,
+    "file": "exp_stack_seeds.json"
+   },
+   {
+    "method": "bc_dagger_seed2",
+    "k": 93,
+    "n": 100,
+    "ci95": [
+     0.862504852609265,
+     0.9656807389327274
+    ],
+    "avg_steps_success": 85.95698924731182,
+    "file": "exp_stack_seeds.json"
+   },
+   {
+    "method": "rule_based",
+    "k": 100,
+    "n": 100,
+    "ci95": [
+     0.9630065017930143,
+     1.0
+    ],
+    "avg_steps_success": 237.75,
+    "file": "baseline_rule_based_stack_real_perturb.json"
+   },
+   {
+    "method": "rule_based_front",
+    "k": 73,
+    "n": 100,
+    "ci95": [
+     0.63567883232055,
+     0.8073041585042365
+    ],
+    "avg_steps_success": 206.27397260273972,
+    "file": "baseline_rule_based_front_stack_real_perturb.json"
+   },
+   {
+    "method": "teacher",
+    "k": 100,
+    "n": 100,
+    "ci95": [
+     0.9630065017930143,
+     1.0
+    ],
+    "avg_steps_success": 74.58,
+    "file": "expert_privileged.json"
+   }
+  ],
+  "stack/hard_perturb": [
+   {
+    "method": "abl_bc_equal_data",
+    "k": 59,
+    "n": 100,
+    "ci95": [
+     0.4920143005341077,
+     0.6813268697886348
+    ],
+    "avg_steps_success": 132.89830508474577,
+    "file": "exp_ablation_test.json"
+   },
+   {
+    "method": "abl_bc_equal_data_rep2",
+    "k": 84,
+    "n": 100,
+    "ci95": [
+     0.7557973061072975,
+     0.8990471151119521
+    ],
+    "avg_steps_success": 132.95238095238096,
+    "file": "exp_ablation_rep2_test.json"
+   },
+   {
+    "method": "abl_full_ref",
+    "k": 62,
+    "n": 100,
+    "ci95": [
+     0.5220975529551107,
+     0.7090240074752127
+    ],
+    "avg_steps_success": 143.75806451612902,
+    "file": "exp_ablation_test.json"
+   },
+   {
+    "method": "abl_full_ref_rep2",
+    "k": 56,
+    "n": 100,
+    "ci95": [
+     0.46228104651676977,
+     0.653279733698392
+    ],
+    "avg_steps_success": 142.16071428571428,
+    "file": "exp_ablation_rep2_test.json"
+   },
+   {
+    "method": "abl_no_dart",
+    "k": 27,
+    "n": 100,
+    "ci95": [
+     0.1926958414957634,
+     0.36432116767945
+    ],
+    "avg_steps_success": 153.66666666666666,
+    "file": "exp_ablation_test.json"
+   },
+   {
+    "method": "abl_no_dr",
+    "k": 37,
+    "n": 100,
+    "ci95": [
+     0.2818236053432453,
+     0.4677947041905709
+    ],
+    "avg_steps_success": 168.13513513513513,
+    "file": "exp_ablation_test.json"
+   },
+   {
+    "method": "abl_no_wrist",
+    "k": 13,
+    "n": 100,
+    "ci95": [
+     0.07757167427240512,
+     0.20980351440076428
+    ],
+    "avg_steps_success": 205.30769230769232,
+    "file": "exp_ablation_test.json"
+   },
+   {
+    "method": "bc",
+    "k": 21,
+    "n": 100,
+    "ci95": [
+     0.14165654061915303,
+     0.2997996883408986
+    ],
+    "avg_steps_success": 157.85714285714286,
+    "file": "exp_stack_test.json"
+   },
+   {
+    "method": "bc_dagger",
+    "k": 74,
+    "n": 100,
+    "ci95": [
+     0.6462901055081282,
+     0.8159530153525187
+    ],
+    "avg_steps_success": 150.52702702702703,
+    "file": "exp_stack_test.json"
+   },
+   {
+    "method": "bc_dagger_explore",
+    "k": 81,
+    "n": 100,
+    "ci95": [
+     0.7222115462093562,
+     0.8748524849023127
+    ],
+    "avg_steps_success": 142.4320987654321,
+    "file": "exp_push_test.json"
+   },
+   {
+    "method": "bc_dagger_seed1",
+    "k": 67,
+    "n": 100,
+    "ci95": [
+     0.5730534379509052,
+     0.7543687726587197
+    ],
+    "avg_steps_success": 160.83582089552237,
+    "file": "exp_stack_seeds.json"
+   },
+   {
+    "method": "bc_dagger_seed2",
+    "k": 58,
+    "n": 100,
+    "ci95": [
+     0.4820648670304296,
+     0.6720161732564526
+    ],
+    "avg_steps_success": 147.72413793103448,
+    "file": "exp_stack_seeds.json"
+   },
+   {
+    "method": "rule_based",
+    "k": 90,
+    "n": 100,
+    "ci95": [
+     0.8256343384950866,
+     0.9447708629393249
+    ],
+    "avg_steps_success": 255.13333333333333,
+    "file": "baseline_rule_based_stack_hard_perturb.json"
+   },
+   {
+    "method": "rule_based_front",
+    "k": 19,
+    "n": 100,
+    "ci95": [
+     0.12514751509768735,
+     0.27778845379064376
+    ],
+    "avg_steps_success": 215.89473684210526,
+    "file": "baseline_rule_based_front_stack_hard_perturb.json"
+   },
+   {
+    "method": "teacher",
+    "k": 100,
+    "n": 100,
+    "ci95": [
+     0.9630065017930143,
+     1.0
+    ],
+    "avg_steps_success": 75.87,
+    "file": "expert_privileged.json"
+   }
+  ],
+  "sort/nominal": [
+   {
+    "method": "bc",
+    "k": 82,
+    "n": 100,
+    "ci95": [
+     0.7333264161369927,
+     0.8829977450105364
+    ],
+    "avg_steps_success": 171.1341463414634,
+    "file": "exp_sort_test.json"
+   },
+   {
+    "method": "bc_dagger",
+    "k": 86,
+    "n": 100,
+    "ci95": [
+     0.7786281178903616,
+     0.9147365634006087
+    ],
+    "avg_steps_success": 195.09302325581396,
+    "file": "exp_sort_test.json"
+   },
+   {
+    "method": "bc_dagger_explore",
+    "k": 91,
+    "n": 100,
+    "ci95": [
+     0.8377378714728368,
+     0.9519274599974349
+    ],
+    "avg_steps_success": 188.53846153846155,
+    "file": "exp_push_test.json"
+   },
+   {
+    "method": "bc_dagger_seed1",
+    "k": 92,
+    "n": 100,
+    "ci95": [
+     0.8500189229905127,
+     0.9589065385156194
+    ],
+    "avg_steps_success": 181.80434782608697,
+    "file": "exp_sort_seeds.json"
+   },
+   {
+    "method": "bc_dagger_seed2",
+    "k": 90,
+    "n": 100,
+    "ci95": [
+     0.8256343384950866,
+     0.9447708629393249
+    ],
+    "avg_steps_success": 198.4777777777778,
+    "file": "exp_sort_seeds.json"
+   },
+   {
+    "method": "rule_based",
+    "k": 100,
+    "n": 100,
+    "ci95": [
+     0.9630065017930143,
+     1.0
+    ],
+    "avg_steps_success": 352.07,
+    "file": "baseline_rule_based_sort_nominal.json"
+   },
+   {
+    "method": "rule_based_front",
+    "k": 100,
+    "n": 100,
+    "ci95": [
+     0.9630065017930143,
+     1.0
+    ],
+    "avg_steps_success": 353.33,
+    "file": "baseline_rule_based_front_sort_nominal.json"
+   },
+   {
+    "method": "teacher",
+    "k": 100,
+    "n": 100,
+    "ci95": [
+     0.9630065017930143,
+     1.0
+    ],
+    "avg_steps_success": 150.15,
+    "file": "expert_privileged.json"
+   }
+  ],
+  "sort/real_perturb": [
+   {
+    "method": "bc",
+    "k": 65,
+    "n": 100,
+    "ci95": [
+     0.5525444329688797,
+     0.7363575175690247
+    ],
+    "avg_steps_success": 173.44615384615383,
+    "file": "exp_sort_test.json"
+   },
+   {
+    "method": "bc_dagger",
+    "k": 77,
+    "n": 100,
+    "ci95": [
+     0.6784561697712623,
+     0.8415673411969654
+    ],
+    "avg_steps_success": 203.03896103896105,
+    "file": "exp_sort_test.json"
+   },
+   {
+    "method": "bc_dagger_explore",
+    "k": 88,
+    "n": 100,
+    "ci95": [
+     0.8018790057328857,
+     0.930005935629805
+    ],
+    "avg_steps_success": 186.875,
+    "file": "exp_push_test.json"
+   },
+   {
+    "method": "bc_dagger_seed1",
+    "k": 91,
+    "n": 100,
+    "ci95": [
+     0.8377378714728368,
+     0.9519274599974349
+    ],
+    "avg_steps_success": 189.12087912087912,
+    "file": "exp_sort_seeds.json"
+   },
+   {
+    "method": "bc_dagger_seed2",
+    "k": 81,
+    "n": 100,
+    "ci95": [
+     0.7222115462093562,
+     0.8748524849023127
+    ],
+    "avg_steps_success": 207.46913580246914,
+    "file": "exp_sort_seeds.json"
+   },
+   {
+    "method": "rule_based",
+    "k": 98,
+    "n": 100,
+    "ci95": [
+     0.9299882092714561,
+     0.9944980324498376
+    ],
+    "avg_steps_success": 361.18367346938777,
+    "file": "baseline_rule_based_sort_real_perturb.json"
+   },
+   {
+    "method": "rule_based_front",
+    "k": 79,
+    "n": 100,
+    "ci95": [
+     0.7002003116591013,
+     0.858343459380847
+    ],
+    "avg_steps_success": 378.2025316455696,
+    "file": "baseline_rule_based_front_sort_real_perturb.json"
+   },
+   {
+    "method": "teacher",
+    "k": 100,
+    "n": 100,
+    "ci95": [
+     0.9630065017930143,
+     1.0
+    ],
+    "avg_steps_success": 150.74,
+    "file": "expert_privileged.json"
+   }
+  ],
+  "sort/hard_perturb": [
+   {
+    "method": "bc",
+    "k": 31,
+    "n": 100,
+    "ci95": [
+     0.2277969721237604,
+     0.40626055719489407
+    ],
+    "avg_steps_success": 305.3225806451613,
+    "file": "exp_sort_test.json"
+   },
+   {
+    "method": "bc_dagger",
+    "k": 25,
+    "n": 100,
+    "ci95": [
+     0.17545211362287674,
+     0.34304463548061603
+    ],
+    "avg_steps_success": 348.68,
+    "file": "exp_sort_test.json"
+   },
+   {
+    "method": "bc_dagger_explore",
+    "k": 49,
+    "n": 100,
+    "ci95": [
+     0.3942199893044114,
+     0.5865198806597284
+    ],
+    "avg_steps_success": 361.1020408163265,
+    "file": "exp_push_test.json"
+   },
+   {
+    "method": "bc_dagger_seed1",
+    "k": 40,
+    "n": 100,
+    "ci95": [
+     0.3094012864324589,
+     0.4979974132089382
+    ],
+    "avg_steps_success": 362.65,
+    "file": "exp_sort_seeds.json"
+   },
+   {
+    "method": "bc_dagger_seed2",
+    "k": 31,
+    "n": 100,
+    "ci95": [
+     0.2277969721237604,
+     0.40626055719489407
+    ],
+    "avg_steps_success": 384.0967741935484,
+    "file": "exp_sort_seeds.json"
+   },
+   {
+    "method": "rule_based",
+    "k": 75,
+    "n": 100,
+    "ci95": [
+     0.656955364519384,
+     0.8245478863771232
+    ],
+    "avg_steps_success": 384.6,
+    "file": "baseline_rule_based_sort_hard_perturb.json"
+   },
+   {
+    "method": "rule_based_front",
+    "k": 27,
+    "n": 100,
+    "ci95": [
+     0.1926958414957634,
+     0.36432116767945
+    ],
+    "avg_steps_success": 409.8888888888889,
+    "file": "baseline_rule_based_front_sort_hard_perturb.json"
+   },
+   {
+    "method": "teacher",
+    "k": 100,
+    "n": 100,
+    "ci95": [
+     0.9630065017930143,
+     1.0
+    ],
+    "avg_steps_success": 154.93,
+    "file": "expert_privileged.json"
+   }
+  ]
+ },
+ "tests": [
+  {
+   "task": "lift",
+   "cond": "nominal",
+   "a": "bc_dagger",
+   "b": "rule_based_front",
+   "ka": 100,
+   "kb": 100,
+   "p_fisher": 1.0,
+   "a_only": 0,
+   "b_only": 0,
+   "p_mcnemar": 1.0,
+   "p_holm": {
+    "bc_dagger_vs_baselines": 1.0
+   }
+  },
+  {
+   "task": "lift",
+   "cond": "nominal",
+   "a": "bc_dagger",
+   "b": "rule_based",
+   "ka": 100,
+   "kb": 100,
+   "p_fisher": 1.0,
+   "a_only": 0,
+   "b_only": 0,
+   "p_mcnemar": 1.0,
+   "p_holm": {
+    "bc_dagger_vs_baselines": 1.0
+   }
+  },
+  {
+   "task": "lift",
+   "cond": "nominal",
+   "a": "bc_dagger_explore",
+   "b": "rule_based_front",
+   "ka": 100,
+   "kb": 100,
+   "p_fisher": 1.0,
+   "a_only": 0,
+   "b_only": 0,
+   "p_mcnemar": 1.0,
+   "p_holm": {
+    "explore_vs_baselines": 1.0
+   }
+  },
+  {
+   "task": "lift",
+   "cond": "nominal",
+   "a": "bc_dagger_explore",
+   "b": "rule_based",
+   "ka": 100,
+   "kb": 100,
+   "p_fisher": 1.0,
+   "a_only": 0,
+   "b_only": 0,
+   "p_mcnemar": 1.0,
+   "p_holm": {
+    "explore_vs_baselines": 1.0
+   }
+  },
+  {
+   "task": "lift",
+   "cond": "nominal",
+   "a": "bc_dagger",
+   "b": "bc",
+   "ka": 100,
+   "kb": 95,
+   "p_fisher": 0.059383210468586585,
+   "a_only": 5,
+   "b_only": 0,
+   "p_mcnemar": 0.0625,
+   "p_holm": {
+    "bc_dagger_vs_bc": 0.29691605234293295
+   }
+  },
+  {
+   "task": "lift",
+   "cond": "nominal",
+   "a": "bc_dagger_explore",
+   "b": "bc_dagger",
+   "ka": 100,
+   "kb": 100,
+   "p_fisher": 1.0,
+   "a_only": 0,
+   "b_only": 0,
+   "p_mcnemar": 1.0
+  },
+  {
+   "task": "lift",
+   "cond": "nominal",
+   "a": "bc_dagger_seed1",
+   "b": "rule_based_front",
+   "ka": 100,
+   "kb": 100,
+   "p_fisher": 1.0,
+   "a_only": 0,
+   "b_only": 0,
+   "p_mcnemar": 1.0
+  },
+  {
+   "task": "lift",
+   "cond": "nominal",
+   "a": "bc_dagger_seed1",
+   "b": "rule_based",
+   "ka": 100,
+   "kb": 100,
+   "p_fisher": 1.0,
+   "a_only": 0,
+   "b_only": 0,
+   "p_mcnemar": 1.0
+  },
+  {
+   "task": "lift",
+   "cond": "nominal",
+   "a": "bc_dagger_seed2",
+   "b": "rule_based_front",
+   "ka": 100,
+   "kb": 100,
+   "p_fisher": 1.0,
+   "a_only": 0,
+   "b_only": 0,
+   "p_mcnemar": 1.0
+  },
+  {
+   "task": "lift",
+   "cond": "nominal",
+   "a": "bc_dagger_seed2",
+   "b": "rule_based",
+   "ka": 100,
+   "kb": 100,
+   "p_fisher": 1.0,
+   "a_only": 0,
+   "b_only": 0,
+   "p_mcnemar": 1.0
+  },
+  {
+   "task": "lift",
+   "cond": "nominal",
+   "a": "abl_full_ref",
+   "b": "abl_bc_equal_data",
+   "ka": 99,
+   "kb": 100,
+   "p_fisher": 1.0,
+   "a_only": 0,
+   "b_only": 1,
+   "p_mcnemar": 1.0
+  },
+  {
+   "task": "lift",
+   "cond": "nominal",
+   "a": "abl_full_ref_rep2",
+   "b": "abl_bc_equal_data_rep2",
+   "ka": 100,
+   "kb": 100,
+   "p_fisher": 1.0,
+   "a_only": 0,
+   "b_only": 0,
+   "p_mcnemar": 1.0
+  },
+  {
+   "task": "lift",
+   "cond": "nominal",
+   "a": "abl_no_dart",
+   "b": "abl_full_ref",
+   "ka": 100,
+   "kb": 99,
+   "p_fisher": 1.0,
+   "a_only": 1,
+   "b_only": 0,
+   "p_mcnemar": 1.0
+  },
+  {
+   "task": "lift",
+   "cond": "nominal",
+   "a": "abl_no_dart_rep2",
+   "b": "abl_full_ref_rep2",
+   "ka": 99,
+   "kb": 100,
+   "p_fisher": 1.0,
+   "a_only": 0,
+   "b_only": 1,
+   "p_mcnemar": 1.0
+  },
+  {
+   "task": "lift",
+   "cond": "nominal",
+   "a": "abl_no_dr",
+   "b": "abl_full_ref",
+   "ka": 100,
+   "kb": 99,
+   "p_fisher": 1.0,
+   "a_only": 1,
+   "b_only": 0,
+   "p_mcnemar": 1.0
+  },
+  {
+   "task": "lift",
+   "cond": "nominal",
+   "a": "abl_no_dr_rep2",
+   "b": "abl_full_ref_rep2",
+   "ka": 100,
+   "kb": 100,
+   "p_fisher": 1.0,
+   "a_only": 0,
+   "b_only": 0,
+   "p_mcnemar": 1.0
+  },
+  {
+   "task": "lift",
+   "cond": "nominal",
+   "a": "abl_no_wrist",
+   "b": "abl_full_ref",
+   "ka": 93,
+   "kb": 99,
+   "p_fisher": 0.06485940210426507,
+   "a_only": 1,
+   "b_only": 7,
+   "p_mcnemar": 0.0703125
+  },
+  {
+   "task": "lift",
+   "cond": "nominal",
+   "a": "abl_no_wrist_rep2",
+   "b": "abl_full_ref_rep2",
+   "ka": 98,
+   "kb": 100,
+   "p_fisher": 0.49748743718592964,
+   "a_only": 0,
+   "b_only": 2,
+   "p_mcnemar": 0.5
+  },
+  {
+   "task": "lift",
+   "cond": "nominal",
+   "a": "bc_dagger",
+   "b": "abl_full_ref",
+   "ka": 100,
+   "kb": 99,
+   "p_fisher": 1.0,
+   "a_only": 1,
+   "b_only": 0,
+   "p_mcnemar": 1.0
+  },
+  {
+   "task": "lift",
+   "cond": "nominal",
+   "a": "bc_dagger",
+   "b": "abl_full_ref_rep2",
+   "ka": 100,
+   "kb": 100,
+   "p_fisher": 1.0,
+   "a_only": 0,
+   "b_only": 0,
+   "p_mcnemar": 1.0
+  },
+  {
+   "task": "lift",
+   "cond": "real_perturb",
+   "a": "bc_dagger",
+   "b": "rule_based_front",
+   "ka": 100,
+   "kb": 90,
+   "p_fisher": 0.0015420521254357008,
+   "a_only": 10,
+   "b_only": 0,
+   "p_mcnemar": 0.001953125,
+   "p_holm": {
+    "bc_dagger_vs_baselines": 0.01696257337979271
+   }
+  },
+  {
+   "task": "lift",
+   "cond": "real_perturb",
+   "a": "bc_dagger",
+   "b": "rule_based",
+   "ka": 100,
+   "kb": 100,
+   "p_fisher": 1.0,
+   "a_only": 0,
+   "b_only": 0,
+   "p_mcnemar": 1.0,
+   "p_holm": {
+    "bc_dagger_vs_baselines": 1.0
+   }
+  },
+  {
+   "task": "lift",
+   "cond": "real_perturb",
+   "a": "bc_dagger_explore",
+   "b": "rule_based_front",
+   "ka": 97,
+   "kb": 90,
+   "p_fisher": 0.08179405296897922,
+   "a_only": 9,
+   "b_only": 2,
+   "p_mcnemar": 0.0654296875,
+   "p_holm": {
+    "explore_vs_baselines": 0.6543524237518338
+   }
+  },
+  {
+   "task": "lift",
+   "cond": "real_perturb",
+   "a": "bc_dagger_explore",
+   "b": "rule_based",
+   "ka": 97,
+   "kb": 100,
+   "p_fisher": 0.24623115577889448,
+   "a_only": 0,
+   "b_only": 3,
+   "p_mcnemar": 0.25,
+   "p_holm": {
+    "explore_vs_baselines": 1.0
+   }
+  },
+  {
+   "task": "lift",
+   "cond": "real_perturb",
+   "a": "bc_dagger",
+   "b": "bc",
+   "ka": 100,
+   "kb": 89,
+   "p_fisher": 0.0007304457436274371,
+   "a_only": 11,
+   "b_only": 0,
+   "p_mcnemar": 0.0009765625,
+   "p_holm": {
+    "bc_dagger_vs_bc": 0.004382674461764623
+   }
+  },
+  {
+   "task": "lift",
+   "cond": "real_perturb",
+   "a": "bc_dagger_explore",
+   "b": "bc_dagger",
+   "ka": 97,
+   "kb": 100,
+   "p_fisher": 0.24623115577889448,
+   "a_only": 0,
+   "b_only": 3,
+   "p_mcnemar": 0.25
+  },
+  {
+   "task": "lift",
+   "cond": "real_perturb",
+   "a": "bc_dagger_seed1",
+   "b": "rule_based_front",
+   "ka": 99,
+   "kb": 90,
+   "p_fisher": 0.009658115943518335,
+   "a_only": 10,
+   "b_only": 1,
+   "p_mcnemar": 0.01171875
+  },
+  {
+   "task": "lift",
+   "cond": "real_perturb",
+   "a": "bc_dagger_seed1",
+   "b": "rule_based",
+   "ka": 99,
+   "kb": 100,
+   "p_fisher": 1.0,
+   "a_only": 0,
+   "b_only": 1,
+   "p_mcnemar": 1.0
+  },
+  {
+   "task": "lift",
+   "cond": "real_perturb",
+   "a": "bc_dagger_seed2",
+   "b": "rule_based_front",
+   "ka": 99,
+   "kb": 90,
+   "p_fisher": 0.009658115943518335,
+   "a_only": 10,
+   "b_only": 1,
+   "p_mcnemar": 0.01171875
+  },
+  {
+   "task": "lift",
+   "cond": "real_perturb",
+   "a": "bc_dagger_seed2",
+   "b": "rule_based",
+   "ka": 99,
+   "kb": 100,
+   "p_fisher": 1.0,
+   "a_only": 0,
+   "b_only": 1,
+   "p_mcnemar": 1.0
+  },
+  {
+   "task": "lift",
+   "cond": "real_perturb",
+   "a": "abl_full_ref",
+   "b": "abl_bc_equal_data",
+   "ka": 100,
+   "kb": 99,
+   "p_fisher": 1.0,
+   "a_only": 1,
+   "b_only": 0,
+   "p_mcnemar": 1.0
+  },
+  {
+   "task": "lift",
+   "cond": "real_perturb",
+   "a": "abl_full_ref_rep2",
+   "b": "abl_bc_equal_data_rep2",
+   "ka": 100,
+   "kb": 99,
+   "p_fisher": 1.0,
+   "a_only": 1,
+   "b_only": 0,
+   "p_mcnemar": 1.0
+  },
+  {
+   "task": "lift",
+   "cond": "real_perturb",
+   "a": "abl_no_dart",
+   "b": "abl_full_ref",
+   "ka": 100,
+   "kb": 100,
+   "p_fisher": 1.0,
+   "a_only": 0,
+   "b_only": 0,
+   "p_mcnemar": 1.0
+  },
+  {
+   "task": "lift",
+   "cond": "real_perturb",
+   "a": "abl_no_dart_rep2",
+   "b": "abl_full_ref_rep2",
+   "ka": 98,
+   "kb": 100,
+   "p_fisher": 0.49748743718592964,
+   "a_only": 0,
+   "b_only": 2,
+   "p_mcnemar": 0.5
+  },
+  {
+   "task": "lift",
+   "cond": "real_perturb",
+   "a": "abl_no_dr",
+   "b": "abl_full_ref",
+   "ka": 93,
+   "kb": 100,
+   "p_fisher": 0.014017765516375317,
+   "a_only": 0,
+   "b_only": 7,
+   "p_mcnemar": 0.015625
+  },
+  {
+   "task": "lift",
+   "cond": "real_perturb",
+   "a": "abl_no_dr_rep2",
+   "b": "abl_full_ref_rep2",
+   "ka": 91,
+   "kb": 100,
+   "p_fisher": 0.0032366149006397677,
+   "a_only": 0,
+   "b_only": 9,
+   "p_mcnemar": 0.00390625
+  },
+  {
+   "task": "lift",
+   "cond": "real_perturb",
+   "a": "abl_no_wrist",
+   "b": "abl_full_ref",
+   "ka": 56,
+   "kb": 100,
+   "p_fisher": 2.486901971102843e-16,
+   "a_only": 0,
+   "b_only": 44,
+   "p_mcnemar": 1.1368683772161603e-13
+  },
+  {
+   "task": "lift",
+   "cond": "real_perturb",
+   "a": "abl_no_wrist_rep2",
+   "b": "abl_full_ref_rep2",
+   "ka": 57,
+   "kb": 100,
+   "p_fisher": 6.849887885318357e-16,
+   "a_only": 0,
+   "b_only": 43,
+   "p_mcnemar": 2.2737367544323206e-13
+  },
+  {
+   "task": "lift",
+   "cond": "real_perturb",
+   "a": "bc_dagger",
+   "b": "abl_full_ref",
+   "ka": 100,
+   "kb": 100,
+   "p_fisher": 1.0,
+   "a_only": 0,
+   "b_only": 0,
+   "p_mcnemar": 1.0
+  },
+  {
+   "task": "lift",
+   "cond": "real_perturb",
+   "a": "bc_dagger",
+   "b": "abl_full_ref_rep2",
+   "ka": 100,
+   "kb": 100,
+   "p_fisher": 1.0,
+   "a_only": 0,
+   "b_only": 0,
+   "p_mcnemar": 1.0
+  },
+  {
+   "task": "lift",
+   "cond": "hard_perturb",
+   "a": "bc_dagger",
+   "b": "rule_based_front",
+   "ka": 75,
+   "kb": 46,
+   "p_fisher": 4.46201957454359e-05,
+   "a_only": 41,
+   "b_only": 12,
+   "p_mcnemar": 8.171334999262925e-05,
+   "p_holm": {
+    "bc_dagger_vs_baselines": 0.0006246827404361026
+   }
+  },
+  {
+   "task": "lift",
+   "cond": "hard_perturb",
+   "a": "bc_dagger",
+   "b": "rule_based",
+   "ka": 75,
+   "kb": 99,
+   "p_fisher": 1.6396795347455216e-07,
+   "a_only": 1,
+   "b_only": 25,
+   "p_mcnemar": 8.046627044677734e-07,
+   "p_holm": {
+    "bc_dagger_vs_baselines": 2.6234872555928345e-06
+   }
+  },
+  {
+   "task": "lift",
+   "cond": "hard_perturb",
+   "a": "bc_dagger_explore",
+   "b": "rule_based_front",
+   "ka": 91,
+   "kb": 46,
+   "p_fisher": 3.831780827904869e-12,
+   "a_only": 49,
+   "b_only": 4,
+   "p_mcnemar": 7.053979622639872e-11,
+   "p_holm": {
+    "explore_vs_baselines": 6.514027407438277e-11
+   }
+  },
+  {
+   "task": "lift",
+   "cond": "hard_perturb",
+   "a": "bc_dagger_explore",
+   "b": "rule_based",
+   "ka": 91,
+   "kb": 99,
+   "p_fisher": 0.018487679877476362,
+   "a_only": 1,
+   "b_only": 9,
+   "p_mcnemar": 0.021484375,
+   "p_holm": {
+    "explore_vs_baselines": 0.18487679877476362
+   }
+  },
+  {
+   "task": "lift",
+   "cond": "hard_perturb",
+   "a": "bc_dagger",
+   "b": "bc",
+   "ka": 75,
+   "kb": 64,
+   "p_fisher": 0.12422131626616004,
+   "a_only": 21,
+   "b_only": 10,
+   "p_mcnemar": 0.07075554598122835,
+   "p_holm": {
+    "bc_dagger_vs_bc": 0.3726639487984801
+   }
+  },
+  {
+   "task": "lift",
+   "cond": "hard_perturb",
+   "a": "bc_dagger_explore",
+   "b": "bc_dagger",
+   "ka": 91,
+   "kb": 75,
+   "p_fisher": 0.004241609413230259,
+   "a_only": 22,
+   "b_only": 6,
+   "p_mcnemar": 0.0037191659212112427
+  },
+  {
+   "task": "lift",
+   "cond": "hard_perturb",
+   "a": "bc_dagger_seed1",
+   "b": "rule_based_front",
+   "ka": 75,
+   "kb": 46,
+   "p_fisher": 4.46201957454359e-05,
+   "a_only": 41,
+   "b_only": 12,
+   "p_mcnemar": 8.171334999262925e-05
+  },
+  {
+   "task": "lift",
+   "cond": "hard_perturb",
+   "a": "bc_dagger_seed1",
+   "b": "rule_based",
+   "ka": 75,
+   "kb": 99,
+   "p_fisher": 1.6396795347455216e-07,
+   "a_only": 1,
+   "b_only": 25,
+   "p_mcnemar": 8.046627044677734e-07
+  },
+  {
+   "task": "lift",
+   "cond": "hard_perturb",
+   "a": "bc_dagger_seed2",
+   "b": "rule_based_front",
+   "ka": 89,
+   "kb": 46,
+   "p_fisher": 6.511280157474492e-11,
+   "a_only": 48,
+   "b_only": 5,
+   "p_mcnemar": 7.077378683106872e-10
+  },
+  {
+   "task": "lift",
+   "cond": "hard_perturb",
+   "a": "bc_dagger_seed2",
+   "b": "rule_based",
+   "ka": 89,
+   "kb": 99,
+   "p_fisher": 0.0049817172673850075,
+   "a_only": 1,
+   "b_only": 11,
+   "p_mcnemar": 0.00634765625
+  },
+  {
+   "task": "lift",
+   "cond": "hard_perturb",
+   "a": "abl_full_ref",
+   "b": "abl_bc_equal_data",
+   "ka": 91,
+   "kb": 95,
+   "p_fisher": 0.4067638554077696,
+   "a_only": 5,
+   "b_only": 9,
+   "p_mcnemar": 0.4239501953125
+  },
+  {
+   "task": "lift",
+   "cond": "hard_perturb",
+   "a": "abl_full_ref_rep2",
+   "b": "abl_bc_equal_data_rep2",
+   "ka": 98,
+   "kb": 98,
+   "p_fisher": 1.0,
+   "a_only": 1,
+   "b_only": 1,
+   "p_mcnemar": 1.0
+  },
+  {
+   "task": "lift",
+   "cond": "hard_perturb",
+   "a": "abl_no_dart",
+   "b": "abl_full_ref",
+   "ka": 82,
+   "kb": 91,
+   "p_fisher": 0.0965009240902057,
+   "a_only": 7,
+   "b_only": 16,
+   "p_mcnemar": 0.0931396484375
+  },
+  {
+   "task": "lift",
+   "cond": "hard_perturb",
+   "a": "abl_no_dart_rep2",
+   "b": "abl_full_ref_rep2",
+   "ka": 79,
+   "kb": 98,
+   "p_fisher": 2.4951627229445868e-05,
+   "a_only": 1,
+   "b_only": 20,
+   "p_mcnemar": 2.09808349609375e-05
+  },
+  {
+   "task": "lift",
+   "cond": "hard_perturb",
+   "a": "abl_no_dr",
+   "b": "abl_full_ref",
+   "ka": 85,
+   "kb": 91,
+   "p_fisher": 0.2764480449567801,
+   "a_only": 6,
+   "b_only": 12,
+   "p_mcnemar": 0.237884521484375
+  },
+  {
+   "task": "lift",
+   "cond": "hard_perturb",
+   "a": "abl_no_dr_rep2",
+   "b": "abl_full_ref_rep2",
+   "ka": 81,
+   "kb": 98,
+   "p_fisher": 0.00010277545869322266,
+   "a_only": 2,
+   "b_only": 19,
+   "p_mcnemar": 0.00022125244140625
+  },
+  {
+   "task": "lift",
+   "cond": "hard_perturb",
+   "a": "abl_no_wrist",
+   "b": "abl_full_ref",
+   "ka": 25,
+   "kb": 91,
+   "p_fisher": 1.359123922265675e-22,
+   "a_only": 2,
+   "b_only": 68,
+   "p_mcnemar": 4.211447813748381e-18
+  },
+  {
+   "task": "lift",
+   "cond": "hard_perturb",
+   "a": "abl_no_wrist_rep2",
+   "b": "abl_full_ref_rep2",
+   "ka": 31,
+   "kb": 98,
+   "p_fisher": 3.554013635177288e-26,
+   "a_only": 0,
+   "b_only": 67,
+   "p_mcnemar": 1.3552527156068805e-20
+  },
+  {
+   "task": "lift",
+   "cond": "hard_perturb",
+   "a": "bc_dagger",
+   "b": "abl_full_ref",
+   "ka": 75,
+   "kb": 91,
+   "p_fisher": 0.004241609413230259,
+   "a_only": 2,
+   "b_only": 18,
+   "p_mcnemar": 0.0004024505615234375
+  },
+  {
+   "task": "lift",
+   "cond": "hard_perturb",
+   "a": "bc_dagger",
+   "b": "abl_full_ref_rep2",
+   "ka": 75,
+   "kb": 98,
+   "p_fisher": 1.2974235132648017e-06,
+   "a_only": 1,
+   "b_only": 24,
+   "p_mcnemar": 1.5497207641601562e-06
+  },
+  {
+   "task": "stack",
+   "cond": "nominal",
+   "a": "bc_dagger",
+   "b": "rule_based_front",
+   "ka": 100,
+   "kb": 100,
+   "p_fisher": 1.0,
+   "a_only": 0,
+   "b_only": 0,
+   "p_mcnemar": 1.0,
+   "p_holm": {
+    "bc_dagger_vs_baselines": 1.0
+   }
+  },
+  {
+   "task": "stack",
+   "cond": "nominal",
+   "a": "bc_dagger",
+   "b": "rule_based",
+   "ka": 100,
+   "kb": 100,
+   "p_fisher": 1.0,
+   "a_only": 0,
+   "b_only": 0,
+   "p_mcnemar": 1.0,
+   "p_holm": {
+    "bc_dagger_vs_baselines": 1.0
+   }
+  },
+  {
+   "task": "stack",
+   "cond": "nominal",
+   "a": "bc_dagger_explore",
+   "b": "rule_based_front",
+   "ka": 98,
+   "kb": 100,
+   "p_fisher": 0.49748743718592964,
+   "a_only": 0,
+   "b_only": 2,
+   "p_mcnemar": 0.5,
+   "p_holm": {
+    "explore_vs_baselines": 1.0
+   }
+  },
+  {
+   "task": "stack",
+   "cond": "nominal",
+   "a": "bc_dagger_explore",
+   "b": "rule_based",
+   "ka": 98,
+   "kb": 100,
+   "p_fisher": 0.49748743718592964,
+   "a_only": 0,
+   "b_only": 2,
+   "p_mcnemar": 0.5,
+   "p_holm": {
+    "explore_vs_baselines": 1.0
+   }
+  },
+  {
+   "task": "stack",
+   "cond": "nominal",
+   "a": "bc_dagger",
+   "b": "bc",
+   "ka": 100,
+   "kb": 53,
+   "p_fisher": 1.1107750739417165e-17,
+   "a_only": 47,
+   "b_only": 0,
+   "p_mcnemar": 1.4210854715202004e-14,
+   "p_holm": {
+    "bc_dagger_vs_bc": 9.996975665475449e-17
+   }
+  },
+  {
+   "task": "stack",
+   "cond": "nominal",
+   "a": "bc_dagger_explore",
+   "b": "bc_dagger",
+   "ka": 98,
+   "kb": 100,
+   "p_fisher": 0.49748743718592964,
+   "a_only": 0,
+   "b_only": 2,
+   "p_mcnemar": 0.5
+  },
+  {
+   "task": "stack",
+   "cond": "nominal",
+   "a": "bc_dagger_seed1",
+   "b": "rule_based_front",
+   "ka": 99,
+   "kb": 100,
+   "p_fisher": 1.0,
+   "a_only": 0,
+   "b_only": 1,
+   "p_mcnemar": 1.0
+  },
+  {
+   "task": "stack",
+   "cond": "nominal",
+   "a": "bc_dagger_seed1",
+   "b": "rule_based",
+   "ka": 99,
+   "kb": 100,
+   "p_fisher": 1.0,
+   "a_only": 0,
+   "b_only": 1,
+   "p_mcnemar": 1.0
+  },
+  {
+   "task": "stack",
+   "cond": "nominal",
+   "a": "bc_dagger_seed2",
+   "b": "rule_based_front",
+   "ka": 100,
+   "kb": 100,
+   "p_fisher": 1.0,
+   "a_only": 0,
+   "b_only": 0,
+   "p_mcnemar": 1.0
+  },
+  {
+   "task": "stack",
+   "cond": "nominal",
+   "a": "bc_dagger_seed2",
+   "b": "rule_based",
+   "ka": 100,
+   "kb": 100,
+   "p_fisher": 1.0,
+   "a_only": 0,
+   "b_only": 0,
+   "p_mcnemar": 1.0
+  },
+  {
+   "task": "stack",
+   "cond": "nominal",
+   "a": "abl_full_ref",
+   "b": "abl_bc_equal_data",
+   "ka": 97,
+   "kb": 92,
+   "p_fisher": 0.21340990107170205,
+   "a_only": 6,
+   "b_only": 1,
+   "p_mcnemar": 0.125
+  },
+  {
+   "task": "stack",
+   "cond": "nominal",
+   "a": "abl_full_ref_rep2",
+   "b": "abl_bc_equal_data_rep2",
+   "ka": 99,
+   "kb": 97,
+   "p_fisher": 0.621202458995485,
+   "a_only": 3,
+   "b_only": 1,
+   "p_mcnemar": 0.625
+  },
+  {
+   "task": "stack",
+   "cond": "nominal",
+   "a": "abl_no_dart",
+   "b": "abl_full_ref",
+   "ka": 92,
+   "kb": 97,
+   "p_fisher": 0.21340990107170205,
+   "a_only": 3,
+   "b_only": 8,
+   "p_mcnemar": 0.2265625
+  },
+  {
+   "task": "stack",
+   "cond": "nominal",
+   "a": "abl_no_dr",
+   "b": "abl_full_ref",
+   "ka": 100,
+   "kb": 97,
+   "p_fisher": 0.24623115577889448,
+   "a_only": 3,
+   "b_only": 0,
+   "p_mcnemar": 0.25
+  },
+  {
+   "task": "stack",
+   "cond": "nominal",
+   "a": "abl_no_wrist",
+   "b": "abl_full_ref",
+   "ka": 81,
+   "kb": 97,
+   "p_fisher": 0.00043124194816095417,
+   "a_only": 3,
+   "b_only": 19,
+   "p_mcnemar": 0.0008554458618164062
+  },
+  {
+   "task": "stack",
+   "cond": "nominal",
+   "a": "bc_dagger",
+   "b": "abl_full_ref",
+   "ka": 100,
+   "kb": 97,
+   "p_fisher": 0.24623115577889448,
+   "a_only": 3,
+   "b_only": 0,
+   "p_mcnemar": 0.25
+  },
+  {
+   "task": "stack",
+   "cond": "nominal",
+   "a": "bc_dagger",
+   "b": "abl_full_ref_rep2",
+   "ka": 100,
+   "kb": 99,
+   "p_fisher": 1.0,
+   "a_only": 1,
+   "b_only": 0,
+   "p_mcnemar": 1.0
+  },
+  {
+   "task": "stack",
+   "cond": "real_perturb",
+   "a": "bc_dagger",
+   "b": "rule_based_front",
+   "ka": 90,
+   "kb": 73,
+   "p_fisher": 0.0031881495078629474,
+   "a_only": 24,
+   "b_only": 7,
+   "p_mcnemar": 0.003326892852783203,
+   "p_holm": {
+    "bc_dagger_vs_baselines": 0.028693345570766526
+   }
+  },
+  {
+   "task": "stack",
+   "cond": "real_perturb",
+   "a": "bc_dagger",
+   "b": "rule_based",
+   "ka": 90,
+   "kb": 100,
+   "p_fisher": 0.0015420521254357008,
+   "a_only": 0,
+   "b_only": 10,
+   "p_mcnemar": 0.001953125,
+   "p_holm": {
+    "bc_dagger_vs_baselines": 0.01696257337979271
+   }
+  },
+  {
+   "task": "stack",
+   "cond": "real_perturb",
+   "a": "bc_dagger_explore",
+   "b": "rule_based_front",
+   "ka": 95,
+   "kb": 73,
+   "p_fisher": 2.8000367372949457e-05,
+   "a_only": 26,
+   "b_only": 4,
+   "p_mcnemar": 5.9476122260093696e-05,
+   "p_holm": {
+    "explore_vs_baselines": 0.0004480058779671913
+   }
+  },
+  {
+   "task": "stack",
+   "cond": "real_perturb",
+   "a": "bc_dagger_explore",
+   "b": "rule_based",
+   "ka": 95,
+   "kb": 100,
+   "p_fisher": 0.059383210468586585,
+   "a_only": 0,
+   "b_only": 5,
+   "p_mcnemar": 0.0625,
+   "p_holm": {
+    "explore_vs_baselines": 0.5344488942172793
+   }
+  },
+  {
+   "task": "stack",
+   "cond": "real_perturb",
+   "a": "bc_dagger",
+   "b": "bc",
+   "ka": 90,
+   "kb": 44,
+   "p_fisher": 2.5664057823339806e-12,
+   "a_only": 48,
+   "b_only": 2,
+   "p_mcnemar": 2.2666313270747196e-12,
+   "p_holm": {
+    "bc_dagger_vs_bc": 1.7964840476337863e-11
+   }
+  },
+  {
+   "task": "stack",
+   "cond": "real_perturb",
+   "a": "bc_dagger_explore",
+   "b": "bc_dagger",
+   "ka": 95,
+   "kb": 90,
+   "p_fisher": 0.2827638303777807,
+   "a_only": 9,
+   "b_only": 4,
+   "p_mcnemar": 0.266845703125
+  },
+  {
+   "task": "stack",
+   "cond": "real_perturb",
+   "a": "bc_dagger_seed1",
+   "b": "rule_based_front",
+   "ka": 97,
+   "kb": 73,
+   "p_fisher": 1.6405448102405998e-06,
+   "a_only": 27,
+   "b_only": 3,
+   "p_mcnemar": 8.430331945419312e-06
+  },
+  {
+   "task": "stack",
+   "cond": "real_perturb",
+   "a": "bc_dagger_seed1",
+   "b": "rule_based",
+   "ka": 97,
+   "kb": 100,
+   "p_fisher": 0.24623115577889448,
+   "a_only": 0,
+   "b_only": 3,
+   "p_mcnemar": 0.25
+  },
+  {
+   "task": "stack",
+   "cond": "real_perturb",
+   "a": "bc_dagger_seed2",
+   "b": "rule_based_front",
+   "ka": 93,
+   "kb": 73,
+   "p_fisher": 0.00025421801579306885,
+   "a_only": 27,
+   "b_only": 7,
+   "p_mcnemar": 0.0008213953115046024
+  },
+  {
+   "task": "stack",
+   "cond": "real_perturb",
+   "a": "bc_dagger_seed2",
+   "b": "rule_based",
+   "ka": 93,
+   "kb": 100,
+   "p_fisher": 0.014017765516375317,
+   "a_only": 0,
+   "b_only": 7,
+   "p_mcnemar": 0.015625
+  },
+  {
+   "task": "stack",
+   "cond": "real_perturb",
+   "a": "abl_full_ref",
+   "b": "abl_bc_equal_data",
+   "ka": 91,
+   "kb": 89,
+   "p_fisher": 0.8142977929603796,
+   "a_only": 8,
+   "b_only": 6,
+   "p_mcnemar": 0.79052734375
+  },
+  {
+   "task": "stack",
+   "cond": "real_perturb",
+   "a": "abl_full_ref_rep2",
+   "b": "abl_bc_equal_data_rep2",
+   "ka": 90,
+   "kb": 95,
+   "p_fisher": 0.2827638303777807,
+   "a_only": 3,
+   "b_only": 8,
+   "p_mcnemar": 0.2265625
+  },
+  {
+   "task": "stack",
+   "cond": "real_perturb",
+   "a": "abl_no_dart",
+   "b": "abl_full_ref",
+   "ka": 85,
+   "kb": 91,
+   "p_fisher": 0.2764480449567801,
+   "a_only": 6,
+   "b_only": 12,
+   "p_mcnemar": 0.237884521484375
+  },
+  {
+   "task": "stack",
+   "cond": "real_perturb",
+   "a": "abl_no_dr",
+   "b": "abl_full_ref",
+   "ka": 74,
+   "kb": 91,
+   "p_fisher": 0.002536824587072779,
+   "a_only": 5,
+   "b_only": 22,
+   "p_mcnemar": 0.0015137195587158203
+  },
+  {
+   "task": "stack",
+   "cond": "real_perturb",
+   "a": "abl_no_wrist",
+   "b": "abl_full_ref",
+   "ka": 33,
+   "kb": 91,
+   "p_fisher": 4.236619446028073e-18,
+   "a_only": 2,
+   "b_only": 60,
+   "p_mcnemar": 8.474124180146703e-16
+  },
+  {
+   "task": "stack",
+   "cond": "real_perturb",
+   "a": "bc_dagger",
+   "b": "abl_full_ref",
+   "ka": 90,
+   "kb": 91,
+   "p_fisher": 1.0,
+   "a_only": 7,
+   "b_only": 8,
+   "p_mcnemar": 1.0
+  },
+  {
+   "task": "stack",
+   "cond": "real_perturb",
+   "a": "bc_dagger",
+   "b": "abl_full_ref_rep2",
+   "ka": 90,
+   "kb": 90,
+   "p_fisher": 1.0,
+   "a_only": 10,
+   "b_only": 10,
+   "p_mcnemar": 1.0
+  },
+  {
+   "task": "stack",
+   "cond": "hard_perturb",
+   "a": "bc_dagger",
+   "b": "rule_based_front",
+   "ka": 74,
+   "kb": 19,
+   "p_fisher": 3.6190903085237045e-15,
+   "a_only": 58,
+   "b_only": 3,
+   "p_mcnemar": 3.2857397358476703e-14,
+   "p_holm": {
+    "bc_dagger_vs_baselines": 6.514362555342668e-14
+   }
+  },
+  {
+   "task": "stack",
+   "cond": "hard_perturb",
+   "a": "bc_dagger",
+   "b": "rule_based",
+   "ka": 74,
+   "kb": 90,
+   "p_fisher": 0.0052489822650505875,
+   "a_only": 5,
+   "b_only": 21,
+   "p_mcnemar": 0.002493917942047119,
+   "p_holm": {
+    "bc_dagger_vs_baselines": 0.0419918581204047
+   }
+  },
+  {
+   "task": "stack",
+   "cond": "hard_perturb",
+   "a": "bc_dagger_explore",
+   "b": "rule_based_front",
+   "ka": 81,
+   "kb": 19,
+   "p_fisher": 4.0863632143028214e-19,
+   "a_only": 64,
+   "b_only": 2,
+   "p_mcnemar": 5.99563801384484e-17,
+   "p_holm": {
+    "explore_vs_baselines": 7.355453785745078e-18
+   }
+  },
+  {
+   "task": "stack",
+   "cond": "hard_perturb",
+   "a": "bc_dagger_explore",
+   "b": "rule_based",
+   "ka": 81,
+   "kb": 90,
+   "p_fisher": 0.10697861560483957,
+   "a_only": 7,
+   "b_only": 16,
+   "p_mcnemar": 0.0931396484375,
+   "p_holm": {
+    "explore_vs_baselines": 0.748850309233877
+   }
+  },
+  {
+   "task": "stack",
+   "cond": "hard_perturb",
+   "a": "bc_dagger",
+   "b": "bc",
+   "ka": 74,
+   "kb": 21,
+   "p_fisher": 4.446971402253442e-14,
+   "a_only": 57,
+   "b_only": 4,
+   "p_mcnemar": 4.85494457136415e-13,
+   "p_holm": {
+    "bc_dagger_vs_bc": 3.5575771218027534e-13
+   }
+  },
+  {
+   "task": "stack",
+   "cond": "hard_perturb",
+   "a": "bc_dagger_explore",
+   "b": "bc_dagger",
+   "ka": 81,
+   "kb": 74,
+   "p_fisher": 0.30963541858093185,
+   "a_only": 22,
+   "b_only": 15,
+   "p_mcnemar": 0.3240086000878364
+  },
+  {
+   "task": "stack",
+   "cond": "hard_perturb",
+   "a": "bc_dagger_seed1",
+   "b": "rule_based_front",
+   "ka": 67,
+   "kb": 19,
+   "p_fisher": 6.855620931382896e-12,
+   "a_only": 53,
+   "b_only": 5,
+   "p_mcnemar": 3.496476719266895e-11
+  },
+  {
+   "task": "stack",
+   "cond": "hard_perturb",
+   "a": "bc_dagger_seed1",
+   "b": "rule_based",
+   "ka": 67,
+   "kb": 90,
+   "p_fisher": 0.00011583773100679603,
+   "a_only": 3,
+   "b_only": 26,
+   "p_mcnemar": 1.5236437320709229e-05
+  },
+  {
+   "task": "stack",
+   "cond": "hard_perturb",
+   "a": "bc_dagger_seed2",
+   "b": "rule_based_front",
+   "ka": 58,
+   "kb": 19,
+   "p_fisher": 1.995326898272377e-08,
+   "a_only": 49,
+   "b_only": 10,
+   "p_mcnemar": 2.706279703008907e-07
+  },
+  {
+   "task": "stack",
+   "cond": "hard_perturb",
+   "a": "bc_dagger_seed2",
+   "b": "rule_based",
+   "ka": 58,
+   "kb": 90,
+   "p_fisher": 2.9905943840583313e-07,
+   "a_only": 6,
+   "b_only": 38,
+   "p_mcnemar": 9.430375484953402e-07
+  },
+  {
+   "task": "stack",
+   "cond": "hard_perturb",
+   "a": "abl_full_ref",
+   "b": "abl_bc_equal_data",
+   "ka": 62,
+   "kb": 59,
+   "p_fisher": 0.7724609506306871,
+   "a_only": 19,
+   "b_only": 16,
+   "p_mcnemar": 0.735878800856881
+  },
+  {
+   "task": "stack",
+   "cond": "hard_perturb",
+   "a": "abl_full_ref_rep2",
+   "b": "abl_bc_equal_data_rep2",
+   "ka": 56,
+   "kb": 84,
+   "p_fisher": 2.442553201706847e-05,
+   "a_only": 6,
+   "b_only": 34,
+   "p_mcnemar": 8.364584573428147e-06
+  },
+  {
+   "task": "stack",
+   "cond": "hard_perturb",
+   "a": "abl_no_dart",
+   "b": "abl_full_ref",
+   "ka": 27,
+   "kb": 62,
+   "p_fisher": 1.0220162256859167e-06,
+   "a_only": 8,
+   "b_only": 43,
+   "p_mcnemar": 6.867117736675254e-07
+  },
+  {
+   "task": "stack",
+   "cond": "hard_perturb",
+   "a": "abl_no_dr",
+   "b": "abl_full_ref",
+   "ka": 37,
+   "kb": 62,
+   "p_fisher": 0.0006509632812305221,
+   "a_only": 12,
+   "b_only": 37,
+   "p_mcnemar": 0.0004697573180081349
+  },
+  {
+   "task": "stack",
+   "cond": "hard_perturb",
+   "a": "abl_no_wrist",
+   "b": "abl_full_ref",
+   "ka": 13,
+   "kb": 62,
+   "p_fisher": 5.236570321677479e-13,
+   "a_only": 2,
+   "b_only": 51,
+   "p_mcnemar": 3.1796787425264483e-13
+  },
+  {
+   "task": "stack",
+   "cond": "hard_perturb",
+   "a": "bc_dagger",
+   "b": "abl_full_ref",
+   "ka": 74,
+   "kb": 62,
+   "p_fisher": 0.09504112500885006,
+   "a_only": 26,
+   "b_only": 14,
+   "p_mcnemar": 0.0806904677519924
+  },
+  {
+   "task": "stack",
+   "cond": "hard_perturb",
+   "a": "bc_dagger",
+   "b": "abl_full_ref_rep2",
+   "ka": 74,
+   "kb": 56,
+   "p_fisher": 0.011464976647560604,
+   "a_only": 28,
+   "b_only": 10,
+   "p_mcnemar": 0.0050976432976312935
+  },
+  {
+   "task": "sort",
+   "cond": "nominal",
+   "a": "bc_dagger",
+   "b": "rule_based_front",
+   "ka": 86,
+   "kb": 100,
+   "p_fisher": 7.49063497746157e-05,
+   "a_only": 0,
+   "b_only": 14,
+   "p_mcnemar": 0.0001220703125,
+   "p_holm": {
+    "bc_dagger_vs_baselines": 0.0009737825470700042
+   }
+  },
+  {
+   "task": "sort",
+   "cond": "nominal",
+   "a": "bc_dagger",
+   "b": "rule_based",
+   "ka": 86,
+   "kb": 100,
+   "p_fisher": 7.49063497746157e-05,
+   "a_only": 0,
+   "b_only": 14,
+   "p_mcnemar": 0.0001220703125,
+   "p_holm": {
+    "bc_dagger_vs_baselines": 0.0009737825470700042
+   }
+  },
+  {
+   "task": "sort",
+   "cond": "nominal",
+   "a": "bc_dagger_explore",
+   "b": "rule_based_front",
+   "ka": 91,
+   "kb": 100,
+   "p_fisher": 0.0032366149006397677,
+   "a_only": 0,
+   "b_only": 9,
+   "p_mcnemar": 0.00390625,
+   "p_holm": {
+    "explore_vs_baselines": 0.04207599370831698
+   }
+  },
+  {
+   "task": "sort",
+   "cond": "nominal",
+   "a": "bc_dagger_explore",
+   "b": "rule_based",
+   "ka": 91,
+   "kb": 100,
+   "p_fisher": 0.0032366149006397677,
+   "a_only": 0,
+   "b_only": 9,
+   "p_mcnemar": 0.00390625,
+   "p_holm": {
+    "explore_vs_baselines": 0.04207599370831698
+   }
+  },
+  {
+   "task": "sort",
+   "cond": "nominal",
+   "a": "bc_dagger",
+   "b": "bc",
+   "ka": 86,
+   "kb": 82,
+   "p_fisher": 0.5633562868256389,
+   "a_only": 15,
+   "b_only": 11,
+   "p_mcnemar": 0.557197093963623,
+   "p_holm": {
+    "bc_dagger_vs_bc": 0.862382250557667
+   }
+  },
+  {
+   "task": "sort",
+   "cond": "nominal",
+   "a": "bc_dagger_explore",
+   "b": "bc_dagger",
+   "ka": 91,
+   "kb": 86,
+   "p_fisher": 0.37568814409145534,
+   "a_only": 13,
+   "b_only": 8,
+   "p_mcnemar": 0.38331031799316406
+  },
+  {
+   "task": "sort",
+   "cond": "nominal",
+   "a": "bc_dagger_seed1",
+   "b": "rule_based_front",
+   "ka": 92,
+   "kb": 100,
+   "p_fisher": 0.006754674575248211,
+   "a_only": 0,
+   "b_only": 8,
+   "p_mcnemar": 0.0078125
+  },
+  {
+   "task": "sort",
+   "cond": "nominal",
+   "a": "bc_dagger_seed1",
+   "b": "rule_based",
+   "ka": 92,
+   "kb": 100,
+   "p_fisher": 0.006754674575248211,
+   "a_only": 0,
+   "b_only": 8,
+   "p_mcnemar": 0.0078125
+  },
+  {
+   "task": "sort",
+   "cond": "nominal",
+   "a": "bc_dagger_seed2",
+   "b": "rule_based_front",
+   "ka": 90,
+   "kb": 100,
+   "p_fisher": 0.0015420521254357008,
+   "a_only": 0,
+   "b_only": 10,
+   "p_mcnemar": 0.001953125
+  },
+  {
+   "task": "sort",
+   "cond": "nominal",
+   "a": "bc_dagger_seed2",
+   "b": "rule_based",
+   "ka": 90,
+   "kb": 100,
+   "p_fisher": 0.0015420521254357008,
+   "a_only": 0,
+   "b_only": 10,
+   "p_mcnemar": 0.001953125
+  },
+  {
+   "task": "sort",
+   "cond": "real_perturb",
+   "a": "bc_dagger",
+   "b": "rule_based_front",
+   "ka": 77,
+   "kb": 79,
+   "p_fisher": 0.8646226720683615,
+   "a_only": 17,
+   "b_only": 19,
+   "p_mcnemar": 0.8679394004284404,
+   "p_holm": {
+    "bc_dagger_vs_baselines": 1.0
+   }
+  },
+  {
+   "task": "sort",
+   "cond": "real_perturb",
+   "a": "bc_dagger",
+   "b": "rule_based",
+   "ka": 77,
+   "kb": 98,
+   "p_fisher": 5.8076755503175365e-06,
+   "a_only": 2,
+   "b_only": 23,
+   "p_mcnemar": 1.9431114196777344e-05,
+   "p_holm": {
+    "bc_dagger_vs_baselines": 8.711513325476304e-05
+   }
+  },
+  {
+   "task": "sort",
+   "cond": "real_perturb",
+   "a": "bc_dagger_explore",
+   "b": "rule_based_front",
+   "ka": 88,
+   "kb": 79,
+   "p_fisher": 0.12662913453475114,
+   "a_only": 21,
+   "b_only": 12,
+   "p_mcnemar": 0.16275565745308995,
+   "p_holm": {
+    "explore_vs_baselines": 0.7597748072085069
+   }
+  },
+  {
+   "task": "sort",
+   "cond": "real_perturb",
+   "a": "bc_dagger_explore",
+   "b": "rule_based",
+   "ka": 88,
+   "kb": 98,
+   "p_fisher": 0.010094706872787147,
+   "a_only": 2,
+   "b_only": 12,
+   "p_mcnemar": 0.012939453125,
+   "p_holm": {
+    "explore_vs_baselines": 0.11104177560065862
+   }
+  },
+  {
+   "task": "sort",
+   "cond": "real_perturb",
+   "a": "bc_dagger",
+   "b": "bc",
+   "ka": 77,
+   "kb": 65,
+   "p_fisher": 0.08603302956089462,
+   "a_only": 24,
+   "b_only": 12,
+   "p_mcnemar": 0.06524533522315325,
+   "p_holm": {
+    "bc_dagger_vs_bc": 0.3441321182435785
+   }
+  },
+  {
+   "task": "sort",
+   "cond": "real_perturb",
+   "a": "bc_dagger_explore",
+   "b": "bc_dagger",
+   "ka": 88,
+   "kb": 77,
+   "p_fisher": 0.061685405646080126,
+   "a_only": 20,
+   "b_only": 9,
+   "p_mcnemar": 0.06142834573984146
+  },
+  {
+   "task": "sort",
+   "cond": "real_perturb",
+   "a": "bc_dagger_seed1",
+   "b": "rule_based_front",
+   "ka": 91,
+   "kb": 79,
+   "p_fisher": 0.028133704778701057,
+   "a_only": 17,
+   "b_only": 5,
+   "p_mcnemar": 0.01690053939819336
+  },
+  {
+   "task": "sort",
+   "cond": "real_perturb",
+   "a": "bc_dagger_seed1",
+   "b": "rule_based",
+   "ka": 91,
+   "kb": 98,
+   "p_fisher": 0.058220717580287525,
+   "a_only": 2,
+   "b_only": 9,
+   "p_mcnemar": 0.0654296875
+  },
+  {
+   "task": "sort",
+   "cond": "real_perturb",
+   "a": "bc_dagger_seed2",
+   "b": "rule_based_front",
+   "ka": 81,
+   "kb": 79,
+   "p_fisher": 0.8598751052249517,
+   "a_only": 15,
+   "b_only": 13,
+   "p_mcnemar": 0.8505540192127228
+  },
+  {
+   "task": "sort",
+   "cond": "real_perturb",
+   "a": "bc_dagger_seed2",
+   "b": "rule_based",
+   "ka": 81,
+   "kb": 98,
+   "p_fisher": 0.00010277545869322266,
+   "a_only": 2,
+   "b_only": 19,
+   "p_mcnemar": 0.00022125244140625
+  },
+  {
+   "task": "sort",
+   "cond": "hard_perturb",
+   "a": "bc_dagger",
+   "b": "rule_based_front",
+   "ka": 25,
+   "kb": 27,
+   "p_fisher": 0.8720489158519196,
+   "a_only": 19,
+   "b_only": 21,
+   "p_mcnemar": 0.8746293123804207,
+   "p_holm": {
+    "bc_dagger_vs_baselines": 1.0
+   }
+  },
+  {
+   "task": "sort",
+   "cond": "hard_perturb",
+   "a": "bc_dagger",
+   "b": "rule_based",
+   "ka": 25,
+   "kb": 75,
+   "p_fisher": 1.454608823478521e-12,
+   "a_only": 5,
+   "b_only": 55,
+   "p_mcnemar": 1.0382663478969434e-11,
+   "p_holm": {
+    "bc_dagger_vs_baselines": 2.4728349999134855e-11
+   }
+  },
+  {
+   "task": "sort",
+   "cond": "hard_perturb",
+   "a": "bc_dagger_explore",
+   "b": "rule_based_front",
+   "ka": 49,
+   "kb": 27,
+   "p_fisher": 0.0021205427177183557,
+   "a_only": 35,
+   "b_only": 13,
+   "p_mcnemar": 0.0020881073339964478,
+   "p_holm": {
+    "explore_vs_baselines": 0.029687598048056978
+   }
+  },
+  {
+   "task": "sort",
+   "cond": "hard_perturb",
+   "a": "bc_dagger_explore",
+   "b": "rule_based",
+   "ka": 49,
+   "kb": 75,
+   "p_fisher": 0.00024643815960730407,
+   "a_only": 10,
+   "b_only": 36,
+   "p_mcnemar": 0.00015641720852954677,
+   "p_holm": {
+    "explore_vs_baselines": 0.003696572394109561
+   }
+  },
+  {
+   "task": "sort",
+   "cond": "hard_perturb",
+   "a": "bc_dagger",
+   "b": "bc",
+   "ka": 25,
+   "kb": 31,
+   "p_fisher": 0.4311911252788335,
+   "a_only": 16,
+   "b_only": 22,
+   "p_mcnemar": 0.417692190836533,
+   "p_holm": {
+    "bc_dagger_vs_bc": 0.862382250557667
+   }
+  },
+  {
+   "task": "sort",
+   "cond": "hard_perturb",
+   "a": "bc_dagger_explore",
+   "b": "bc_dagger",
+   "ka": 49,
+   "kb": 25,
+   "p_fisher": 0.0007044682023153595,
+   "a_only": 35,
+   "b_only": 11,
+   "p_mcnemar": 0.0005355850721002753
+  },
+  {
+   "task": "sort",
+   "cond": "hard_perturb",
+   "a": "bc_dagger_seed1",
+   "b": "rule_based_front",
+   "ka": 40,
+   "kb": 27,
+   "p_fisher": 0.07182258521567252,
+   "a_only": 29,
+   "b_only": 16,
+   "p_mcnemar": 0.07245426016254441
+  },
+  {
+   "task": "sort",
+   "cond": "hard_perturb",
+   "a": "bc_dagger_seed1",
+   "b": "rule_based",
+   "ka": 40,
+   "kb": 75,
+   "p_fisher": 8.826051171103891e-07,
+   "a_only": 8,
+   "b_only": 43,
+   "p_mcnemar": 6.867117736675254e-07
+  },
+  {
+   "task": "sort",
+   "cond": "hard_perturb",
+   "a": "bc_dagger_seed2",
+   "b": "rule_based_front",
+   "ka": 31,
+   "kb": 27,
+   "p_fisher": 0.6403576278943901,
+   "a_only": 23,
+   "b_only": 19,
+   "p_mcnemar": 0.6439689563703723
+  },
+  {
+   "task": "sort",
+   "cond": "hard_perturb",
+   "a": "bc_dagger_seed2",
+   "b": "rule_based",
+   "ka": 31,
+   "kb": 75,
+   "p_fisher": 5.935434705801438e-10,
+   "a_only": 7,
+   "b_only": 51,
+   "p_mcnemar": 2.4021645783633976e-09
+  }
+ ],
+ "training_seed_spread": {
+  "lift/nominal": {
+   "ks": [
+    100,
+    100,
+    100
+   ],
+   "mean": 100,
+   "sd": 0.0,
+   "min": 100,
+   "max": 100
+  },
+  "lift/real_perturb": {
+   "ks": [
+    100,
+    99,
+    99
+   ],
+   "mean": 99.33333333333333,
+   "sd": 0.5773502691896257,
+   "min": 99,
+   "max": 100
+  },
+  "lift/hard_perturb": {
+   "ks": [
+    75,
+    75,
+    89
+   ],
+   "mean": 79.66666666666667,
+   "sd": 8.082903768654761,
+   "min": 75,
+   "max": 89
+  },
+  "stack/nominal": {
+   "ks": [
+    100,
+    99,
+    100
+   ],
+   "mean": 99.66666666666667,
+   "sd": 0.5773502691896257,
+   "min": 99,
+   "max": 100
+  },
+  "stack/real_perturb": {
+   "ks": [
+    90,
+    97,
+    93
+   ],
+   "mean": 93.33333333333333,
+   "sd": 3.511884584284246,
+   "min": 90,
+   "max": 97
+  },
+  "stack/hard_perturb": {
+   "ks": [
+    74,
+    67,
+    58
+   ],
+   "mean": 66.33333333333333,
+   "sd": 8.020806277010642,
+   "min": 58,
+   "max": 74
+  },
+  "sort/nominal": {
+   "ks": [
+    86,
+    92,
+    90
+   ],
+   "mean": 89.33333333333333,
+   "sd": 3.0550504633038935,
+   "min": 86,
+   "max": 92
+  },
+  "sort/real_perturb": {
+   "ks": [
+    77,
+    91,
+    81
+   ],
+   "mean": 83,
+   "sd": 7.211102550927978,
+   "min": 77,
+   "max": 91
+  },
+  "sort/hard_perturb": {
+   "ks": [
+    25,
+    40,
+    31
+   ],
+   "mean": 32,
+   "sd": 7.54983443527075,
+   "min": 25,
+   "max": 40
+  }
+ },
+ "steps_paired_common_successes": [
+  {
+   "task": "lift",
+   "cond": "nominal",
+   "a": "bc_dagger",
+   "b": "rule_based",
+   "n_common": 100,
+   "mean_a": 42.39,
+   "mean_b": 109.91,
+   "p_wilcoxon": 3.768469759893806e-18,
+   "mean_all_eps_fail_as_max_a": 42.39,
+   "mean_all_eps_fail_as_max_b": 109.91
+  },
+  {
+   "task": "lift",
+   "cond": "nominal",
+   "a": "bc_dagger",
+   "b": "rule_based_front",
+   "n_common": 100,
+   "mean_a": 42.39,
+   "mean_b": 101.76,
+   "p_wilcoxon": 3.811936023053555e-18,
+   "mean_all_eps_fail_as_max_a": 42.39,
+   "mean_all_eps_fail_as_max_b": 101.76
+  },
+  {
+   "task": "lift",
+   "cond": "nominal",
+   "a": "bc_dagger_explore",
+   "b": "rule_based",
+   "n_common": 100,
+   "mean_a": 43.29,
+   "mean_b": 109.91,
+   "p_wilcoxon": 3.785970691749064e-18,
+   "mean_all_eps_fail_as_max_a": 43.29,
+   "mean_all_eps_fail_as_max_b": 109.91
+  },
+  {
+   "task": "lift",
+   "cond": "nominal",
+   "a": "bc_dagger_explore",
+   "b": "rule_based_front",
+   "n_common": 100,
+   "mean_a": 43.29,
+   "mean_b": 101.76,
+   "p_wilcoxon": 3.825305894703019e-18,
+   "mean_all_eps_fail_as_max_a": 43.29,
+   "mean_all_eps_fail_as_max_b": 101.76
+  },
+  {
+   "task": "lift",
+   "cond": "real_perturb",
+   "a": "bc_dagger",
+   "b": "rule_based",
+   "n_common": 100,
+   "mean_a": 44.59,
+   "mean_b": 112.73,
+   "p_wilcoxon": 3.918594089572697e-18,
+   "mean_all_eps_fail_as_max_a": 44.59,
+   "mean_all_eps_fail_as_max_b": 112.73
+  },
+  {
+   "task": "lift",
+   "cond": "real_perturb",
+   "a": "bc_dagger",
+   "b": "rule_based_front",
+   "n_common": 90,
+   "mean_a": 43.31111111111111,
+   "mean_b": 113.81111111111112,
+   "p_wilcoxon": 1.7226530152636447e-16,
+   "mean_all_eps_fail_as_max_a": 44.59,
+   "mean_all_eps_fail_as_max_b": 132.43
+  },
+  {
+   "task": "lift",
+   "cond": "real_perturb",
+   "a": "bc_dagger_explore",
+   "b": "rule_based",
+   "n_common": 97,
+   "mean_a": 45.20618556701031,
+   "mean_b": 112.80412371134021,
+   "p_wilcoxon": 1.186878980088317e-17,
+   "mean_all_eps_fail_as_max_a": 52.85,
+   "mean_all_eps_fail_as_max_b": 112.73
+  },
+  {
+   "task": "lift",
+   "cond": "real_perturb",
+   "a": "bc_dagger_explore",
+   "b": "rule_based_front",
+   "n_common": 88,
+   "mean_a": 44.89772727272727,
+   "mean_b": 113.82954545454545,
+   "p_wilcoxon": 3.6761178895222133e-16,
+   "mean_all_eps_fail_as_max_a": 52.85,
+   "mean_all_eps_fail_as_max_b": 132.43
+  },
+  {
+   "task": "lift",
+   "cond": "hard_perturb",
+   "a": "bc_dagger",
+   "b": "rule_based",
+   "n_common": 74,
+   "mean_a": 84.24324324324324,
+   "mean_b": 119.32432432432432,
+   "p_wilcoxon": 1.189446378280045e-13,
+   "mean_all_eps_fail_as_max_a": 138.2,
+   "mean_all_eps_fail_as_max_b": 121.25
+  },
+  {
+   "task": "lift",
+   "cond": "hard_perturb",
+   "a": "bc_dagger",
+   "b": "rule_based_front",
+   "n_common": 34,
+   "mean_a": 81.5,
+   "mean_b": 147.38235294117646,
+   "p_wilcoxon": 5.363629078661679e-07,
+   "mean_all_eps_fail_as_max_a": 138.2,
+   "mean_all_eps_fail_as_max_b": 230.04
+  },
+  {
+   "task": "lift",
+   "cond": "hard_perturb",
+   "a": "bc_dagger_explore",
+   "b": "rule_based",
+   "n_common": 90,
+   "mean_a": 80.11111111111111,
+   "mean_b": 119.2,
+   "p_wilcoxon": 3.548787064341657e-15,
+   "mean_all_eps_fail_as_max_a": 99.93,
+   "mean_all_eps_fail_as_max_b": 121.25
+  },
+  {
+   "task": "lift",
+   "cond": "hard_perturb",
+   "a": "bc_dagger_explore",
+   "b": "rule_based_front",
+   "n_common": 42,
+   "mean_a": 77.4047619047619,
+   "mean_b": 141.14285714285714,
+   "p_wilcoxon": 1.9591321839112666e-08,
+   "mean_all_eps_fail_as_max_a": 99.93,
+   "mean_all_eps_fail_as_max_b": 230.04
+  },
+  {
+   "task": "stack",
+   "cond": "nominal",
+   "a": "bc_dagger",
+   "b": "rule_based",
+   "n_common": 100,
+   "mean_a": 80.11,
+   "mean_b": 233.37,
+   "p_wilcoxon": 3.8776993045768045e-18,
+   "mean_all_eps_fail_as_max_a": 80.11,
+   "mean_all_eps_fail_as_max_b": 233.37
+  },
+  {
+   "task": "stack",
+   "cond": "nominal",
+   "a": "bc_dagger",
+   "b": "rule_based_front",
+   "n_common": 100,
+   "mean_a": 80.11,
+   "mean_b": 177.87,
+   "p_wilcoxon": 3.860014471346448e-18,
+   "mean_all_eps_fail_as_max_a": 80.11,
+   "mean_all_eps_fail_as_max_b": 177.87
+  },
+  {
+   "task": "stack",
+   "cond": "nominal",
+   "a": "bc_dagger_explore",
+   "b": "rule_based",
+   "n_common": 98,
+   "mean_a": 80.54081632653062,
+   "mean_b": 233.76530612244898,
+   "p_wilcoxon": 8.2918246801744e-18,
+   "mean_all_eps_fail_as_max_a": 86.93,
+   "mean_all_eps_fail_as_max_b": 233.37
+  },
+  {
+   "task": "stack",
+   "cond": "nominal",
+   "a": "bc_dagger_explore",
+   "b": "rule_based_front",
+   "n_common": 98,
+   "mean_a": 80.54081632653062,
+   "mean_b": 177.9591836734694,
+   "p_wilcoxon": 9.060576738097717e-18,
+   "mean_all_eps_fail_as_max_a": 86.93,
+   "mean_all_eps_fail_as_max_b": 177.87
+  },
+  {
+   "task": "stack",
+   "cond": "real_perturb",
+   "a": "bc_dagger",
+   "b": "rule_based",
+   "n_common": 90,
+   "mean_a": 87.08888888888889,
+   "mean_b": 236.06666666666666,
+   "p_wilcoxon": 1.7396643666743284e-16,
+   "mean_all_eps_fail_as_max_a": 118.38,
+   "mean_all_eps_fail_as_max_b": 237.75
+  },
+  {
+   "task": "stack",
+   "cond": "real_perturb",
+   "a": "bc_dagger",
+   "b": "rule_based_front",
+   "n_common": 66,
+   "mean_a": 85.87878787878788,
+   "mean_b": 203.12121212121212,
+   "p_wilcoxon": 1.7145791643927856e-12,
+   "mean_all_eps_fail_as_max_a": 118.38,
+   "mean_all_eps_fail_as_max_b": 258.58
+  },
+  {
+   "task": "stack",
+   "cond": "real_perturb",
+   "a": "bc_dagger_explore",
+   "b": "rule_based",
+   "n_common": 95,
+   "mean_a": 81.89473684210526,
+   "mean_b": 238.2,
+   "p_wilcoxon": 1.9996806899483176e-16,
+   "mean_all_eps_fail_as_max_a": 97.8,
+   "mean_all_eps_fail_as_max_b": 237.75
+  },
+  {
+   "task": "stack",
+   "cond": "real_perturb",
+   "a": "bc_dagger_explore",
+   "b": "rule_based_front",
+   "n_common": 69,
+   "mean_a": 82.68115942028986,
+   "mean_b": 204.02898550724638,
+   "p_wilcoxon": 6.815576497180582e-12,
+   "mean_all_eps_fail_as_max_a": 97.8,
+   "mean_all_eps_fail_as_max_b": 258.58
+  },
+  {
+   "task": "stack",
+   "cond": "hard_perturb",
+   "a": "bc_dagger",
+   "b": "rule_based",
+   "n_common": 69,
+   "mean_a": 144.47826086956522,
+   "mean_b": 251.59420289855072,
+   "p_wilcoxon": 5.2014932011244815e-12,
+   "mean_all_eps_fail_as_max_a": 215.39,
+   "mean_all_eps_fail_as_max_b": 269.62
+  },
+  {
+   "task": "stack",
+   "cond": "hard_perturb",
+   "a": "bc_dagger",
+   "b": "rule_based_front",
+   "n_common": 16,
+   "mean_a": 151.625,
+   "mean_b": 211.375,
+   "p_wilcoxon": 0.00335693359375,
+   "mean_all_eps_fail_as_max_a": 215.39,
+   "mean_all_eps_fail_as_max_b": 365.02
+  },
+  {
+   "task": "stack",
+   "cond": "hard_perturb",
+   "a": "bc_dagger_explore",
+   "b": "rule_based",
+   "n_common": 74,
+   "mean_a": 139.21621621621622,
+   "mean_b": 256.5810810810811,
+   "p_wilcoxon": 8.729343207029321e-14,
+   "mean_all_eps_fail_as_max_a": 191.37,
+   "mean_all_eps_fail_as_max_b": 269.62
+  },
+  {
+   "task": "stack",
+   "cond": "hard_perturb",
+   "a": "bc_dagger_explore",
+   "b": "rule_based_front",
+   "n_common": 17,
+   "mean_a": 139.88235294117646,
+   "mean_b": 207.94117647058823,
+   "p_wilcoxon": 0.0007739485407408814,
+   "mean_all_eps_fail_as_max_a": 191.37,
+   "mean_all_eps_fail_as_max_b": 365.02
+  },
+  {
+   "task": "sort",
+   "cond": "nominal",
+   "a": "bc_dagger",
+   "b": "rule_based",
+   "n_common": 86,
+   "mean_a": 195.09302325581396,
+   "mean_b": 351.01162790697674,
+   "p_wilcoxon": 1.3662164271514593e-14,
+   "mean_all_eps_fail_as_max_a": 251.78,
+   "mean_all_eps_fail_as_max_b": 352.07
+  },
+  {
+   "task": "sort",
+   "cond": "nominal",
+   "a": "bc_dagger",
+   "b": "rule_based_front",
+   "n_common": 86,
+   "mean_a": 195.09302325581396,
+   "mean_b": 353.9651162790698,
+   "p_wilcoxon": 1.5325793402803864e-14,
+   "mean_all_eps_fail_as_max_a": 251.78,
+   "mean_all_eps_fail_as_max_b": 353.33
+  },
+  {
+   "task": "sort",
+   "cond": "nominal",
+   "a": "bc_dagger_explore",
+   "b": "rule_based",
+   "n_common": 91,
+   "mean_a": 188.53846153846155,
+   "mean_b": 353.3626373626374,
+   "p_wilcoxon": 1.934780375102191e-14,
+   "mean_all_eps_fail_as_max_a": 225.57,
+   "mean_all_eps_fail_as_max_b": 352.07
+  },
+  {
+   "task": "sort",
+   "cond": "nominal",
+   "a": "bc_dagger_explore",
+   "b": "rule_based_front",
+   "n_common": 91,
+   "mean_a": 188.53846153846155,
+   "mean_b": 354.0879120879121,
+   "p_wilcoxon": 2.254235594651028e-14,
+   "mean_all_eps_fail_as_max_a": 225.57,
+   "mean_all_eps_fail_as_max_b": 353.33
+  },
+  {
+   "task": "sort",
+   "cond": "real_perturb",
+   "a": "bc_dagger",
+   "b": "rule_based",
+   "n_common": 75,
+   "mean_a": 200.24,
+   "mean_b": 357.2133333333333,
+   "p_wilcoxon": 9.363748423355375e-13,
+   "mean_all_eps_fail_as_max_a": 294.34,
+   "mean_all_eps_fail_as_max_b": 365.96
+  },
+  {
+   "task": "sort",
+   "cond": "real_perturb",
+   "a": "bc_dagger",
+   "b": "rule_based_front",
+   "n_common": 60,
+   "mean_a": 198.75,
+   "mean_b": 378.81666666666666,
+   "p_wilcoxon": 1.912100885088917e-10,
+   "mean_all_eps_fail_as_max_a": 294.34,
+   "mean_all_eps_fail_as_max_b": 424.78
+  },
+  {
+   "task": "sort",
+   "cond": "real_perturb",
+   "a": "bc_dagger_explore",
+   "b": "rule_based",
+   "n_common": 86,
+   "mean_a": 186.77906976744185,
+   "mean_b": 362.40697674418607,
+   "p_wilcoxon": 7.976306824022934e-16,
+   "mean_all_eps_fail_as_max_a": 236.45,
+   "mean_all_eps_fail_as_max_b": 365.96
+  },
+  {
+   "task": "sort",
+   "cond": "real_perturb",
+   "a": "bc_dagger_explore",
+   "b": "rule_based_front",
+   "n_common": 67,
+   "mean_a": 184.1044776119403,
+   "mean_b": 380.86567164179104,
+   "p_wilcoxon": 1.1168862442963136e-12,
+   "mean_all_eps_fail_as_max_a": 236.45,
+   "mean_all_eps_fail_as_max_b": 424.78
+  },
+  {
+   "task": "sort",
+   "cond": "hard_perturb",
+   "a": "bc_dagger",
+   "b": "rule_based",
+   "n_common": 20,
+   "mean_a": 348.9,
+   "mean_b": 372.15,
+   "p_wilcoxon": 0.2249298509540869,
+   "mean_all_eps_fail_as_max_a": 537.17,
+   "mean_all_eps_fail_as_max_b": 438.45
+  },
+  {
+   "task": "sort",
+   "cond": "hard_perturb",
+   "a": "bc_dagger",
+   "b": "rule_based_front",
+   "n_common": 6,
+   "mean_a": 301.6666666666667,
+   "mean_b": 368,
+   "p_wilcoxon": 0.5625,
+   "mean_all_eps_fail_as_max_a": 537.17,
+   "mean_all_eps_fail_as_max_b": 548.67
+  },
+  {
+   "task": "sort",
+   "cond": "hard_perturb",
+   "a": "bc_dagger_explore",
+   "b": "rule_based",
+   "n_common": 39,
+   "mean_a": 354.64102564102564,
+   "mean_b": 375.9230769230769,
+   "p_wilcoxon": 0.18721602975979645,
+   "mean_all_eps_fail_as_max_a": 482.94,
+   "mean_all_eps_fail_as_max_b": 438.45
+  },
+  {
+   "task": "sort",
+   "cond": "hard_perturb",
+   "a": "bc_dagger_explore",
+   "b": "rule_based_front",
+   "n_common": 14,
+   "mean_a": 329.07142857142856,
+   "mean_b": 393.5,
+   "p_wilcoxon": 0.10400390625,
+   "mean_all_eps_fail_as_max_a": 482.94,
+   "mean_all_eps_fail_as_max_b": 548.67
+  }
+ ]
+}

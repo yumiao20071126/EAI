@@ -1,0 +1,331 @@
+[
+  {
+    "iter": 0,
+    "task": "lift",
+    "beta": 1.0,
+    "collect": {
+      "episodes": 290,
+      "successes": 287,
+      "success_rate": 0.9896551724137931,
+      "frames": 20988,
+      "mean_steps": 72.37241379310345,
+      "disk_mb": 153.44244766235352
+    },
+    "collect_time_s": 306.4017405509949,
+    "train": {
+      "steps": 6000,
+      "final_val": {
+        "loss": 0.3348104000693978,
+        "act": 0.3310213928486306,
+        "aux": 0.03789002936018917,
+        "err0_rad": 0.03106573418083996,
+        "epoch": 19,
+        "step": 6000,
+        "time": 2556.8236994743347,
+        "epoch_time": 104.887934923172
+      },
+      "frames": 20088,
+      "episodes": 287
+    },
+    "train_time_s": 2560.184543132782,
+    "val": {
+      "nominal": {
+        "success_rate": 0.96,
+        "successes": 96,
+        "episodes": 100,
+        "avg_steps_success": 47.03125
+      },
+      "real_perturb": {
+        "success_rate": 0.9,
+        "successes": 90,
+        "episodes": 100,
+        "avg_steps_success": 53.48888888888889
+      }
+    },
+    "eval_time_s": 29.213141202926636,
+    "iter_time_s": 2895.7994277477264,
+    "disk_mb": 168.65401077270508
+  },
+  {
+    "iter": 1,
+    "task": "lift",
+    "beta": 0.5,
+    "collect": {
+      "episodes": 150,
+      "successes": 150,
+      "success_rate": 1.0,
+      "frames": 6661,
+      "mean_steps": 44.406666666666666,
+      "disk_mb": 47.87044811248779
+    },
+    "collect_time_s": 19.8010675907135,
+    "train": {
+      "steps": 2500,
+      "final_val": {
+        "loss": 0.27626209377859184,
+        "act": 0.27294705108622647,
+        "aux": 0.03315041021375027,
+        "err0_rad": 0.03138095324924904,
+        "epoch": 6,
+        "step": 2500,
+        "time": 514.9734048843384,
+        "epoch_time": 20.107848405838013
+      },
+      "frames": 26749,
+      "episodes": 437
+    },
+    "train_time_s": 518.220009803772,
+    "val": {
+      "nominal": {
+        "success_rate": 1.0,
+        "successes": 100,
+        "episodes": 100,
+        "avg_steps_success": 46.0
+      },
+      "real_perturb": {
+        "success_rate": 0.95,
+        "successes": 95,
+        "episodes": 100,
+        "avg_steps_success": 51.136842105263156
+      }
+    },
+    "eval_time_s": 20.97891855239868,
+    "iter_time_s": 559.0,
+    "disk_mb": 231.71469402313232
+  },
+  {
+    "iter": 2,
+    "task": "lift",
+    "beta": 0.25,
+    "collect": {
+      "episodes": 150,
+      "successes": 150,
+      "success_rate": 1.0,
+      "frames": 6687,
+      "mean_steps": 44.58,
+      "disk_mb": 48.45931625366211
+    },
+    "collect_time_s": 14.879324436187744,
+    "train": {
+      "steps": 2500,
+      "final_val": {
+        "loss": 0.31293715438128566,
+        "act": 0.3094648216142453,
+        "aux": 0.03472333939985153,
+        "err0_rad": 0.031193519219793638,
+        "epoch": 5,
+        "step": 2500,
+        "time": 473.1073069572449,
+        "epoch_time": 4.692238092422485
+      },
+      "frames": 33436,
+      "episodes": 587
+    },
+    "train_time_s": 476.03556418418884,
+    "val": {
+      "nominal": {
+        "success_rate": 1.0,
+        "successes": 100,
+        "episodes": 100,
+        "avg_steps_success": 44.42
+      },
+      "real_perturb": {
+        "success_rate": 0.94,
+        "successes": 94,
+        "episodes": 100,
+        "avg_steps_success": 47.138297872340424
+      }
+    },
+    "eval_time_s": 19.27235507965088,
+    "iter_time_s": 510.1872456073761,
+    "disk_mb": 295.3646306991577
+  },
+  {
+    "iter": 3,
+    "task": "lift",
+    "beta": 0.125,
+    "collect": {
+      "episodes": 150,
+      "successes": 150,
+      "success_rate": 1.0,
+      "frames": 6919,
+      "mean_steps": 46.126666666666665,
+      "disk_mb": 50.32921314239502
+    },
+    "collect_time_s": 15.385006427764893,
+    "train": {
+      "steps": 2500,
+      "final_val": {
+        "loss": 0.25327043888553663,
+        "act": 0.25044809003115054,
+        "aux": 0.028223488734971967,
+        "err0_rad": 0.03031431281162818,
+        "epoch": 4,
+        "step": 2500,
+        "time": 500.0627179145813,
+        "epoch_time": 24.575193166732788
+      },
+      "frames": 40355,
+      "episodes": 737
+    },
+    "train_time_s": 502.8120126724243,
+    "val": {
+      "nominal": {
+        "success_rate": 1.0,
+        "successes": 100,
+        "episodes": 100,
+        "avg_steps_success": 43.9
+      },
+      "real_perturb": {
+        "success_rate": 0.98,
+        "successes": 98,
+        "episodes": 100,
+        "avg_steps_success": 45.91836734693877
+      }
+    },
+    "eval_time_s": 33.221222162246704,
+    "iter_time_s": 551.4182436466217,
+    "disk_mb": 360.8808603286743
+  },
+  {
+    "iter": 4,
+    "task": "lift",
+    "beta": 0.0625,
+    "collect": {
+      "episodes": 150,
+      "successes": 150,
+      "success_rate": 1.0,
+      "frames": 6664,
+      "mean_steps": 44.42666666666667,
+      "disk_mb": 48.025047302246094
+    },
+    "collect_time_s": 16.549029111862183,
+    "train": {
+      "steps": 2500,
+      "final_val": {
+        "loss": 0.3189994775129287,
+        "act": 0.31446667649469323,
+        "aux": 0.045327997188432,
+        "err0_rad": 0.032647004004561,
+        "epoch": 3,
+        "step": 2500,
+        "time": 336.7531473636627,
+        "epoch_time": 46.962244272232056
+      },
+      "frames": 47019,
+      "episodes": 887
+    },
+    "train_time_s": 339.1048016548157,
+    "val": {
+      "nominal": {
+        "success_rate": 1.0,
+        "successes": 100,
+        "episodes": 100,
+        "avg_steps_success": 43.56
+      },
+      "real_perturb": {
+        "success_rate": 0.99,
+        "successes": 99,
+        "episodes": 100,
+        "avg_steps_success": 45.7979797979798
+      }
+    },
+    "eval_time_s": 18.178444385528564,
+    "iter_time_s": 373.83227729797363,
+    "disk_mb": 424.09575939178467
+  },
+  {
+    "iter": 5,
+    "task": "lift",
+    "beta": 0.0,
+    "collect": {
+      "episodes": 300,
+      "successes": 300,
+      "success_rate": 1.0,
+      "frames": 13323,
+      "mean_steps": 44.41,
+      "disk_mb": 96.29110431671143
+    },
+    "collect_time_s": 30.304749488830566,
+    "train": {
+      "steps": 2500,
+      "final_val": {
+        "loss": 0.28017587128265126,
+        "act": 0.276796067123255,
+        "aux": 0.03379802119748369,
+        "err0_rad": 0.03283461780179271,
+        "epoch": 2,
+        "step": 2500,
+        "time": 99.26012396812439,
+        "epoch_time": 26.158629179000854
+      },
+      "frames": 60342,
+      "episodes": 1187
+    },
+    "train_time_s": 101.64182090759277,
+    "val": {
+      "nominal": {
+        "success_rate": 1.0,
+        "successes": 100,
+        "episodes": 100,
+        "avg_steps_success": 43.37
+      },
+      "real_perturb": {
+        "success_rate": 0.99,
+        "successes": 99,
+        "episodes": 100,
+        "avg_steps_success": 44.81818181818182
+      }
+    },
+    "eval_time_s": 23.639116764068604,
+    "iter_time_s": 155.58568906784058,
+    "disk_mb": 535.5852184295654
+  },
+  {
+    "iter": 6,
+    "task": "lift",
+    "beta": 0.0,
+    "collect": {
+      "episodes": 300,
+      "successes": 300,
+      "success_rate": 1.0,
+      "frames": 13157,
+      "mean_steps": 43.85666666666667,
+      "disk_mb": 95.29488372802734
+    },
+    "collect_time_s": 32.391409397125244,
+    "train": {
+      "steps": 2500,
+      "final_val": {
+        "loss": 0.27681030289394926,
+        "act": 0.27312192742892294,
+        "aux": 0.03688376256132168,
+        "err0_rad": 0.03305940122049526,
+        "epoch": 2,
+        "step": 2500,
+        "time": 103.08179998397827,
+        "epoch_time": 11.174521207809448
+      },
+      "frames": 73499,
+      "episodes": 1487
+    },
+    "train_time_s": 105.44530630111694,
+    "val": {
+      "nominal": {
+        "success_rate": 1.0,
+        "successes": 100,
+        "episodes": 100,
+        "avg_steps_success": 43.24
+      },
+      "real_perturb": {
+        "success_rate": 0.99,
+        "successes": 99,
+        "episodes": 100,
+        "avg_steps_success": 44.72727272727273
+      }
+    },
+    "eval_time_s": 20.94045376777649,
+    "iter_time_s": 158.7771713733673,
+    "disk_mb": 646.0774574279785
+  }
+]

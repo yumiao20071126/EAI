@@ -1,0 +1,146 @@
+[
+ {
+  "method": "privileged_expert",
+  "task": "lift",
+  "condition": "nominal",
+  "seeds": [
+   100000,
+   100099
+  ],
+  "episodes": 100,
+  "successes": 100,
+  "success_rate": 1.0,
+  "avg_steps_success": 43.07,
+  "train_info": {},
+  "failed_seeds": [],
+  "notes": "so101sim scripted reactive expert using privileged state (true cube poses, contacts, true joint angles + calibration offset); no images."
+ },
+ {
+  "method": "privileged_expert",
+  "task": "lift",
+  "condition": "real_perturb",
+  "seeds": [
+   100000,
+   100099
+  ],
+  "episodes": 100,
+  "successes": 100,
+  "success_rate": 1.0,
+  "avg_steps_success": 43.37,
+  "train_info": {},
+  "failed_seeds": [],
+  "notes": "so101sim scripted reactive expert using privileged state (true cube poses, contacts, true joint angles + calibration offset); no images."
+ },
+ {
+  "method": "privileged_expert",
+  "task": "sort",
+  "condition": "nominal",
+  "seeds": [
+   100000,
+   100099
+  ],
+  "episodes": 100,
+  "successes": 100,
+  "success_rate": 1.0,
+  "avg_steps_success": 150.15,
+  "train_info": {},
+  "failed_seeds": [],
+  "notes": "so101sim scripted reactive expert using privileged state (true cube poses, contacts, true joint angles + calibration offset); no images."
+ },
+ {
+  "method": "privileged_expert",
+  "task": "sort",
+  "condition": "real_perturb",
+  "seeds": [
+   100000,
+   100099
+  ],
+  "episodes": 100,
+  "successes": 100,
+  "success_rate": 1.0,
+  "avg_steps_success": 150.74,
+  "train_info": {},
+  "failed_seeds": [],
+  "notes": "so101sim scripted reactive expert using privileged state (true cube poses, contacts, true joint angles + calibration offset); no images."
+ },
+ {
+  "method": "privileged_expert",
+  "task": "stack",
+  "condition": "nominal",
+  "seeds": [
+   100000,
+   100099
+  ],
+  "episodes": 100,
+  "successes": 100,
+  "success_rate": 1.0,
+  "avg_steps_success": 74.09,
+  "train_info": {},
+  "failed_seeds": [],
+  "notes": "so101sim scripted reactive expert using privileged state (true cube poses, contacts, true joint angles + calibration offset); no images."
+ },
+ {
+  "method": "privileged_expert",
+  "task": "stack",
+  "condition": "real_perturb",
+  "seeds": [
+   100000,
+   100099
+  ],
+  "episodes": 100,
+  "successes": 100,
+  "success_rate": 1.0,
+  "avg_steps_success": 74.58,
+  "train_info": {},
+  "failed_seeds": [],
+  "notes": "so101sim scripted reactive expert using privileged state (true cube poses, contacts, true joint angles + calibration offset); no images."
+ },
+ {
+  "method": "privileged_expert",
+  "task": "lift",
+  "condition": "hard_perturb",
+  "seeds": [
+   100000,
+   100099
+  ],
+  "episodes": 100,
+  "successes": 100,
+  "success_rate": 1.0,
+  "avg_steps_success": 44.33,
+  "train_info": {},
+  "failed_seeds": [],
+  "notes": "so101sim scripted reactive expert using privileged state (true cube poses, contacts, true joint angles + calibration offset); no images."
+ },
+ {
+  "method": "privileged_expert",
+  "task": "sort",
+  "condition": "hard_perturb",
+  "seeds": [
+   100000,
+   100099
+  ],
+  "episodes": 100,
+  "successes": 100,
+  "success_rate": 1.0,
+  "avg_steps_success": 154.93,
+  "train_info": {},
+  "failed_seeds": [],
+  "notes": "so101sim scripted reactive expert using privileged state (true cube poses, contacts, true joint angles + calibration offset); no images."
+ },
+ {
+  "method": "privileged_expert",
+  "task": "stack",
+  "condition": "hard_perturb",
+  "seeds": [
+   100000,
+   100099
+  ],
+  "episodes": 100,
+  "successes": 100,
+  "success_rate": 1.0,
+  "avg_steps_success": 75.87,
+  "train_info": {},
+  "failed_seeds": [],
+  "notes": "so101sim scripted reactive expert using privileged state (true cube poses, contacts, true joint angles + calibration offset); no images."
+ }
+]

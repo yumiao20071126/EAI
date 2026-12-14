@@ -1,0 +1,236 @@
+[
+  {
+    "iter": 4,
+    "task": "sort",
+    "student_ckpt": "exp/exp_sort/rep1/main/ckpt/iter3/ckpt_last.pt",
+    "beta": 0.0625,
+    "collect": {
+      "episodes": 150,
+      "successes": 146,
+      "success_rate": 0.9733333333333334,
+      "frames": 31240,
+      "mean_steps": 208.26666666666668,
+      "disk_mb": 225.37558841705322
+    },
+    "collect_time_s": 55.21845555305481,
+    "train": {
+      "steps": 4000,
+      "final_val": {
+        "loss": 0.2219492894411087,
+        "act": 0.22000103425979614,
+        "aux": 0.019482558652758598,
+        "err0_rad": 0.04297633647918701,
+        "epoch": 1,
+        "step": 4000,
+        "time": 104.59078359603882,
+        "epoch_time": 37.89195442199707
+      },
+      "frames": 163091,
+      "episodes": 802,
+      "device": "cuda:0",
+      "data_dirs": [
+        "exp/exp_sort/rep1/main/data/iter0",
+        "exp/exp_sort/rep1/main/data/iter1",
+        "exp/exp_sort/rep1/main/data/iter2",
+        "exp/exp_sort/rep1/main/data/iter3",
+        "exp/exp_sort/rep1/extra",
+        "exp/exp_sort/rep1/cont/data/iter4"
+      ]
+    },
+    "train_time_s": 106.76857948303223,
+    "val": {
+      "nominal": {
+        "success_rate": 1.0,
+        "successes": 1,
+        "episodes": 1,
+        "avg_steps_success": 213.0
+      },
+      "real_perturb": {
+        "success_rate": 1.0,
+        "successes": 1,
+        "episodes": 1,
+        "avg_steps_success": 291.0
+      }
+    },
+    "eval_time_s": 7.178290843963623,
+    "iter_time_s": 169.1653983592987,
+    "disk_mb": 242.91766452789307
+  },
+  {
+    "iter": 5,
+    "task": "sort",
+    "student_ckpt": "exp/exp_sort/rep1/cont/ckpt/iter4/ckpt_last.pt",
+    "beta": 0.03125,
+    "collect": {
+      "episodes": 150,
+      "successes": 140,
+      "success_rate": 0.9333333333333333,
+      "frames": 33325,
+      "mean_steps": 222.16666666666666,
+      "disk_mb": 240.0780954360962
+    },
+    "collect_time_s": 69.41919589042664,
+    "train": {
+      "steps": 4000,
+      "final_val": {
+        "loss": 0.24530982828140258,
+        "act": 0.2433357082605362,
+        "aux": 0.019741211354732512,
+        "err0_rad": 0.04332223764061928,
+        "epoch": 1,
+        "step": 4000,
+        "time": 106.02057957649231,
+        "epoch_time": 26.765446424484253
+      },
+      "frames": 196416,
+      "episodes": 952,
+      "device": "cuda:0",
+      "data_dirs": [
+        "exp/exp_sort/rep1/main/data/iter0",
+        "exp/exp_sort/rep1/main/data/iter1",
+        "exp/exp_sort/rep1/main/data/iter2",
+        "exp/exp_sort/rep1/main/data/iter3",
+        "exp/exp_sort/rep1/extra",
+        "exp/exp_sort/rep1/cont/data/iter4",
+        "exp/exp_sort/rep1/cont/data/iter5"
+      ]
+    },
+    "train_time_s": 108.25780510902405,
+    "val": {
+      "nominal": {
+        "success_rate": 1.0,
+        "successes": 1,
+        "episodes": 1,
+        "avg_steps_success": 228.0
+      },
+      "real_perturb": {
+        "success_rate": 0.0,
+        "successes": 0,
+        "episodes": 1,
+        "avg_steps_success": null
+      }
+    },
+    "eval_time_s": 5.410147190093994,
+    "iter_time_s": 183.08722829818726,
+    "disk_mb": 500.54015254974365
+  },
+  {
+    "iter": 6,
+    "task": "sort",
+    "student_ckpt": "exp/exp_sort/rep1/cont/ckpt/iter5/ckpt_last.pt",
+    "beta": 0.015625,
+    "collect": {
+      "episodes": 150,
+      "successes": 135,
+      "success_rate": 0.9,
+      "frames": 35582,
+      "mean_steps": 237.21333333333334,
+      "disk_mb": 257.32646083831787
+    },
+    "collect_time_s": 78.28610301017761,
+    "train": {
+      "steps": 4000,
+      "final_val": {
+        "loss": 0.24242211723327636,
+        "act": 0.24048711276054383,
+        "aux": 0.019350054055452346,
+        "err0_rad": 0.04116166400909424,
+        "epoch": 1,
+        "step": 4000,
+        "time": 106.4160008430481,
+        "epoch_time": 14.421361923217773
+      },
+      "frames": 231998,
+      "episodes": 1102,
+      "device": "cuda:0",
+      "data_dirs": [
+        "exp/exp_sort/rep1/main/data/iter0",
+        "exp/exp_sort/rep1/main/data/iter1",
+        "exp/exp_sort/rep1/main/data/iter2",
+        "exp/exp_sort/rep1/main/data/iter3",
+        "exp/exp_sort/rep1/extra",
+        "exp/exp_sort/rep1/cont/data/iter4",
+        "exp/exp_sort/rep1/cont/data/iter5",
+        "exp/exp_sort/rep1/cont/data/iter6"
+      ]
+    },
+    "train_time_s": 108.89516758918762,
+    "val": {
+      "nominal": {
+        "success_rate": 1.0,
+        "successes": 1,
+        "episodes": 1,
+        "avg_steps_success": 537.0
+      },
+      "real_perturb": {
+        "success_rate": 0.0,
+        "successes": 0,
+        "episodes": 1,
+        "avg_steps_success": null
+      }
+    },
+    "eval_time_s": 5.95591926574707,
+    "iter_time_s": 193.1372787952423,
+    "disk_mb": 775.4152746200562
+  },
+  {
+    "iter": 7,
+    "task": "sort",
+    "student_ckpt": "exp/exp_sort/rep1/cont/ckpt/iter6/ckpt_last.pt",
+    "beta": 0.0078125,
+    "collect": {
+      "episodes": 150,
+      "successes": 143,
+      "success_rate": 0.9533333333333334,
+      "frames": 31226,
+      "mean_steps": 208.17333333333335,
+      "disk_mb": 226.23101615905762
+    },
+    "collect_time_s": 59.61684489250183,
+    "train": {
+      "steps": 4000,
+      "final_val": {
+        "loss": 0.26006704819202425,
+        "act": 0.2583480939865112,
+        "aux": 0.01718953949213028,
+        "err0_rad": 0.04032071954011917,
+        "epoch": 1,
+        "step": 4000,
+        "time": 107.94459962844849,
+        "epoch_time": 3.781294822692871
+      },
+      "frames": 263224,
+      "episodes": 1252,
+      "device": "cuda:0",
+      "data_dirs": [
+        "exp/exp_sort/rep1/main/data/iter0",
+        "exp/exp_sort/rep1/main/data/iter1",
+        "exp/exp_sort/rep1/main/data/iter2",
+        "exp/exp_sort/rep1/main/data/iter3",
+        "exp/exp_sort/rep1/extra",
+        "exp/exp_sort/rep1/cont/data/iter4",
+        "exp/exp_sort/rep1/cont/data/iter5",
+        "exp/exp_sort/rep1/cont/data/iter6",
+        "exp/exp_sort/rep1/cont/data/iter7"
+      ]
+    },
+    "train_time_s": 110.430335521698,
+    "val": {
+      "nominal": {
+        "success_rate": 0.0,
+        "successes": 0,
+        "episodes": 1,
+        "avg_steps_success": null
+      },
+      "real_perturb": {
+        "success_rate": 1.0,
+        "successes": 1,
+        "episodes": 1,
+        "avg_steps_success": 401.0
+      }
+    },
+    "eval_time_s": 5.6761579513549805,
+    "iter_time_s": 175.7234251499176,
+    "disk_mb": 1019.1916990280151
+  }
+]

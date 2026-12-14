@@ -1,0 +1,40 @@
+{
+  "ckpt": "exp/exp_push/bcab/stack_os10x3/ckpt_last.pt",
+  "best_ckpt": "exp/exp_push/bcab/stack_os10x3/ckpt_best.pt",
+  "train_time_s": 414.03791785240173,
+  "steps": 9040,
+  "final_val": {
+    "loss": 0.304640823171821,
+    "act": 0.2989114005371133,
+    "aux": 0.05729416076900649,
+    "err0_rad": 0.024562721534553373,
+    "epoch": 12,
+    "step": 9040,
+    "time": 413.37784361839294,
+    "epoch_time": 26.412562608718872
+  },
+  "meta": {
+    "n_params": 986122,
+    "frames": 30644,
+    "train_frames": 45107,
+    "val_frames": 1667,
+    "episodes": 272,
+    "device": "cuda:0",
+    "steps_per_epoch": 704,
+    "aux_keys": [
+      "green_pos",
+      "left_ee_pos",
+      "left_grasp_green",
+      "left_grasp_red",
+      "red_pos",
+      "right_ee_pos",
+      "right_grasp_green",
+      "right_grasp_red"
+    ],
+    "data_dirs": [
+      "exp/exp_push/stack_a/data/iter0"
+    ],
+    "train_time_s": 413.61241149902344,
+    "total_steps": 9040
+  }
+}

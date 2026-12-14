@@ -1,0 +1,43 @@
+{
+ "args": {
+  "method": "student",
+  "ckpt": "exp/exp_push/sort_b/ckpt/iter5/ckpt_last.pt",
+  "n_exec": null,
+  "task": "sort",
+  "condition": "hard_perturb",
+  "max_steps": null,
+  "sheets": [],
+  "sheet_every": 20,
+  "tag": "refine_sort_bc_dagger_explore_hard_perturb"
+ },
+ "episodes": [
+  {
+   "seed": 100025,
+   "success": false,
+   "steps": 600,
+   "min_hull": -0.05427167557331849,
+   "min_surface": 5.508964596341661e-06,
+   "n_hull_lt1cm": 164,
+   "n_surf_lt1cm": 164,
+   "n_surf_lt3mm": 161,
+   "n_surf_lt1p5mm": 160,
+   "surf_pairs": {
+    "left/gripper_link|right/wrist_link": 31,
+    "left/gripper_link|right/lower_arm_link": 9,
+    "left/moving_jaw_so101_v1_link|right/moving_jaw_so101_v1_link": 8,
+    "left/moving_jaw_so101_v1_link|right/wrist_link": 4,
+    "left/moving_jaw_so101_v1_link|right/gripper_link": 25,
+    "left/lower_arm_link|right/wrist_link": 4,
+    "left/gripper_link|right/gripper_link": 28,
+    "left/wrist_link|right/wrist_link": 35,
+    "left/gripper_link|right/moving_jaw_so101_v1_link": 7,
+    "left/lower_arm_link|right/lower_arm_link": 2,
+    "left/wrist_link|right/lower_arm_link": 9,
+    "left/wrist_link|right/gripper_link": 1,
+    "left/wrist_link|right/moving_jaw_so101_v1_link": 1
+   },
+   "time": 27.781917810440063
+  }
+ ],
+ "wall_s": 28.877403259277344
+}

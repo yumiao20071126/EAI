@@ -1,0 +1,313 @@
+{
+  "_help": [
+    "Edit this file, then rebuild: /home/qhhu/yushi/proj/.venv/bin/python /home/qhhu/yushi/proj/report/build_report.py --preview",
+    "Markup in text: **bold**, *italic*, `code`, ~ = non-breaking space. Relative paths are relative to this file.",
+    "Templates (test records only, never invented): {{cell:M:T:C}} -> k/n or '-', {{count:M:T:C}} -> k/n or TBD, {{rate:..}}, {{ci:..}},",
+    "{{steps:M:T:C}} -> mean steps to success, {{avg:M:C}} -> mean success over tasks, {{ratio:A:B:C}} -> mean steps(A)/steps(B),",
+    "{{source_note:M}} -> footnote for per-task result sources. Rows match results by 'key'/'aliases'; a row's 'source' maps task -> result key."
+  ],
+  "meta": {
+    "title": "Teacher–Student Visuomotor Learning for SO-101",
+    "authors": ["[Member 1]", "[Member 2]", "[Member 3]", "[Member 4]"],
+    "subtitle": "Track 1 — Mid-term Written Report — December 2, 2026",
+    "notice": "Preprint.",
+    "page_numbers": true,
+    "pdf_subject": "Embodied AI 2026, Track 1 mid-term written report"
+  },
+  "paths": {
+    "results_dir": "../results",
+    "build_dir": "build",
+    "output": "midterm.pdf",
+    "preview_dir": "preview"
+  },
+  "max_pages": 2,
+  "test_seeds": [100000, 100099],
+  "tasks": [
+    ["lift", "Lift"],
+    ["stack", "Stack"],
+    ["sort", "Sort"]
+  ],
+  "conditions": [
+    {
+      "key": "nominal",
+      "short": "Nom.",
+      "long": "Nominal"
+    },
+    {
+      "key": "real_perturb",
+      "short": "Real",
+      "long": "Real"
+    },
+    {
+      "key": "hard_perturb",
+      "short": "Hard",
+      "long": "Hard (held-out)"
+    }
+  ],
+  "methods": [
+    {
+      "key": "rule_based_front",
+      "label": "Rule-based visual IK, front camera only (conventional)",
+      "group": "Rule-based visual IK",
+      "sublabel": "front camera only (conventional)",
+      "legend": "Front-only IK",
+      "aliases": ["rule_based_front_only", "visual_ik_front", "baseline_front"],
+      "color": "#257de0"
+    },
+    {
+      "key": "rule_based",
+      "label": "Rule-based visual IK + wrist-camera re-localization",
+      "group": "Rule-based visual IK",
+      "sublabel": "+ wrist-camera re-localization",
+      "legend": "Wrist IK",
+      "aliases": ["rule_based_wrist", "rule_based_full", "baseline", "visual_ik"],
+      "color": "#f47230"
+    },
+    {
+      "key": "bc",
+      "label": "BC (DART demos)",
+      "legend": "BC",
+      "aliases": ["bc_dart", "bc_expert", "bc_demos"],
+      "color": "#00b894"
+    },
+    {
+      "key": "bc_dagger_mean",
+      "label": "BC+DAgger (ours), 3-run mean",
+      "legend": "BC+DAgger (ours)",
+      "runs": ["bc_dagger", "bc_dagger_seed1", "bc_dagger_seed2"],
+      "range_label": "min–max over the 3 runs",
+      "ours": true,
+      "color": "#f2a600"
+    },
+    {
+      "key": "teacher",
+      "label": "Privileged teacher (upper bound)",
+      "legend": "Teacher",
+      "aliases": ["privileged_expert", "expert", "privileged_teacher"],
+      "upper_bound": true,
+      "color": "#c2c2c2"
+    }
+  ],
+  "ablations": [
+    {
+      "key": "abl_full_ref",
+      "label": "Reference: same-budget BC+DAgger",
+      "rep": "abl_full_ref_rep2"
+    },
+    {
+      "key": "abl_no_dart",
+      "label": "w/o DART (clean-teacher demos)",
+      "rep": "abl_no_dart_rep2",
+      "aliases": ["no_dart"]
+    },
+    {
+      "key": "abl_no_dr",
+      "label": "w/o domain randomization",
+      "rep": "abl_no_dr_rep2",
+      "aliases": ["no_dr"]
+    },
+    {
+      "key": "abl_no_wrist",
+      "label": "w/o wrist camera (front only)",
+      "rep": "abl_no_wrist_rep2",
+      "aliases": ["no_wrist", "front_only"]
+    },
+    {
+      "key": "abl_bc_equal_data",
+      "label": "BC on 900 DART demos, no DAgger",
+      "rep": "abl_bc_equal_data_rep2",
+      "aliases": ["abl_bc900", "bc900", "bc_equal_data"]
+    }
+  ],
+  "results_table": {
+    "font": "footnotesize",
+    "wrap_labels": true,
+    "tabcolsep": 2.2,
+    "bold_best": true,
+    "caption": "Test successes out of 100 (seeds {{cfg:test_seeds}}; identical initial states and perturbations). BC+DAgger: mean (%) of three training runs, min–max below; a fourth run with an earlier pure-student schedule scored 100/97/91, 98/95/81 and 91/88/49 (Lift, Stack, Sort), above the three-run range only under Hard. Bold: best non-privileged value (ties included)."
+  },
+  "ablation_table": {
+    "font": "footnotesize",
+    "tabcolsep": 3.2,
+    "cell_format": "count",
+    "columns": [
+      ["lift", "nominal"],
+      ["lift", "real_perturb"],
+      ["lift", "hard_perturb"],
+      ["stack", "nominal"],
+      ["stack", "real_perturb"],
+      ["stack", "hard_perturb"]
+    ],
+    "caption": "Ablations: test successes out of 100 (second training seed in parentheses)."
+  },
+  "figure": {
+    "layout": "strip",
+    "image_width": 0.14,
+    "gap": 3,
+    "caption_gap": 8,
+    "image_aspect": 0.75,
+    "images": [
+      {
+        "path": "/home/qhhu/yushi/track1_details/track1_reference_scripts/examples/front_camera.png",
+        "tag": "(a)",
+        "name": "real front camera"
+      },
+      {
+        "path": "assets/sim_front.png",
+        "tag": "(b)",
+        "name": "sim front, nominal"
+      },
+      {
+        "path": "assets/sim_front_perturbed.png",
+        "tag": "(c)",
+        "name": "sim front, Real"
+      },
+      {
+        "path": "assets/sim_wrist_right.png",
+        "tag": "(d)",
+        "name": "sim right wrist"
+      }
+    ],
+    "caption": "(a)~Real front camera; (b)~simulated front camera with real intrinsics and distortion, (c)~under a Real perturbation; (d)~simulated wrist camera."
+  },
+  "chart": {
+    "ylabel": "Success rate (%)",
+    "empty_text": "results pending",
+    "group_width": 0.84,
+    "bar_fill": 0.86,
+    "facet": "condition",
+    "conditions": ["real_perturb", "hard_perturb"]
+  },
+  "sections": [
+    {
+      "title": "Project topic and technical progress",
+      "blocks": [
+        {
+          "type": "para",
+          "text": "We ask whether an imitation-trained RGB policy can match rule-based visual control of the dual-arm SO-101 on Lift, Stack and Sort under sim-to-real-like perturbations; all results are simulated."
+        },
+        {
+          "type": "para",
+          "text": "**Setup.** A MuJoCo replica of the handout tabletop (Fig.~2) with two SO-101 arms (course URDF), 3~cm cubes, the measured front-camera intrinsics and lens distortion (as in `distort.py`) and a 50° wrist camera per arm; policies send absolute joint targets at 20~Hz. *Real* perturbations draw an unknown front-camera pose error (±1.5~cm, ±2°), joint offsets (±2°), actuator gains (±20%), cube size and friction, lighting, colors and pixel noise; the held-out *Hard* set roughly doubles them and adds wrist-camera mount error (±4~mm, ±3°), a 0.5° servo deadband and one step of latency."
+        },
+        {
+          "type": "para",
+          "text": "**Teacher and student.** A reactive scripted teacher plans IK grasps from the true cube poses. The student sees only front and wrist images (96×128) and the 12 measured joint angles; per-view CNNs with spatial-softmax keypoints feed an MLP predicting 10 future actions (joint deltas, absolute gripper), 1–2 of which are executed. It is trained by behavior cloning (BC) on ≈200–300 teacher demonstrations with action noise (DART, σ = 0.02~rad), half under Real perturbations (domain randomization, DR), then by DAgger rounds where student–teacher mixtures with decreasing β act and the teacher relabels every visited state (≈1.3–1.5k episodes in total)."
+        },
+        {
+          "type": "para",
+          "text": "**Rule-based baselines** use the same cameras at 480×640: color segmentation, back-projection with the nominal camera pose, IK and staged grasps with grasp checks and up to three retries. *Front-only* (conventional) acts open-loop on this estimate; *wrist* re-localizes each cube with the eye-in-hand camera before grasping and placing. Both were tuned on seeds below 50100, then frozen."
+        }
+      ]
+    },
+    {
+      "title": "Preliminary quantitative results",
+      "blocks": [
+        {
+          "type": "para",
+          "text": "**Protocol.** Seeds below 50000 train, validation seeds 50000–50199 select (pre-written rules), and each frozen model runs once on test seeds {{cfg:test_seeds}}; the student was trained three times."
+        },
+        {
+          "type": "results_table"
+        },
+        {
+          "type": "para",
+          "text": "**Findings.** The student matches the wrist-camera controller on nominal Lift/Stack and Real Lift, and beats front-only under Real and Hard on Lift and Stack (all three runs, p < 0.01, Fisher exact). It is never better than the wrist-camera controller: significantly worse (p < 0.05) in every Hard cell and on nominal Sort for all three runs and on Real Stack and Sort for two; on nominal Sort it also trails front-only (89.3 vs 100). This edge comes from closed-loop wrist vision, not learning per se: a front-camera-only student loses to the front-only rules (Lift Real 56 vs 90, Stack Real 33 vs 73). On jointly solved episodes (first run) it needs 2.5–2.6× (Lift), 2.7–2.9× (Stack) and 1.8× (Sort) fewer steps than the wrist-camera controller on Nominal/Real, but only 1.4×, 1.7× and 1.07× under Hard; this speed comes from the teacher (itself 2.3–3.2× faster; rule-based speeds were not tuned)."
+        },
+        {
+          "type": "figure"
+        },
+        {
+          "type": "ablation_table"
+        },
+        {
+          "type": "para",
+          "text": "**Ablations** (Table~2): the wrist camera matters most; DR matters under Real (Lift 93 vs 100, Stack 74 vs 91); DART helps the BC stage (validation) and under Hard (Stack 27 vs 62). BC on 900 DART demos matches the DAgger recipe on Lift and is not consistently worse on Stack, so the gain from BC to BC+DAgger is largely a data-volume effect, not evidence for DAgger itself."
+        },
+        {
+          "type": "para",
+          "text": "**Failures.** Student failures are grasp deadlocks (timeouts): the teacher's grasp yaw depends on the current wrist roll, so its labels flip near ties and the student averages them into no motion; under Hard the deadband also stalls small commands. The wrist-camera controller repeats systematic localization errors caused by joint offsets; front-only fails open-loop on its biased front camera."
+        },
+        {
+          "type": "para",
+          "text": "**Caveats.** Real lies inside the student's training distribution; only Hard is held out. Arm–arm contacts are not simulated: in 5 of the 7 Sort test layouts where both arms work in the middle box, the rule-based controllers and the teacher pass grippers through each other, while the students keep ≥5~cm apart; counted as failures, Sort becomes 95/93/70 (wrist) and 95/75/25 (front-only) (audit; other layouts checked on 30 seeds). With twice the step budget, wrist Sort-Hard rises from 75 to 85; student failures stay deadlocked. Students use 96×128 instead of 480×640 images but had far more development effort; their outcomes shift by up to 3/100 with inference numerics; some agents saw test numbers before freezing, but all selection followed pre-written validation rules."
+        }
+      ]
+    },
+    {
+      "title": "Remaining work and detailed timeline",
+      "blocks": [
+        {
+          "type": "timeline"
+        }
+      ]
+    }
+  ],
+  "timeline": {
+    "font": "small",
+    "header": ["Dates", "Work and deliverable"],
+    "rows": [
+      [
+        "Dec 3–8",
+        "Round 2 (pre-registered): teacher v2 without label flips; fixed recipe, no selection; every frozen method tested once on new seeds 100100–100199, collision-adjusted Sort."
+      ],
+      ["Dec 9–12", "Deadband/latency randomization with a new held-out stress set."],
+      ["Dec 13–16", "Arm–arm collisions in simulation; full-resolution input pipeline."],
+      ["Dec 17–20", "Joint-calibration mapping; co-training with the 250 real LeRobot trajectories."],
+      ["Week 14 (TBA)", "On-site real-robot session (≈30 min) via the `get_actions` interface: Lift, Stack, Sort."],
+      ["Dec 21–29", "Real-robot failure analysis; final simulation evaluation; slides and videos."],
+      ["Dec 30", "In-class presentation."],
+      ["Dec 31–Jan 6", "Final written report (due Jan 6, 2027); release code and checkpoints."]
+    ]
+  },
+  "results_exclude": ["baseline_summary.json", "audit_repro.json"],
+  "extra_methods": [
+    {
+      "key": "bc_dagger",
+      "label": "BC+DAgger run 0",
+      "aliases": ["dagger", "ours"],
+      "hidden": true
+    },
+    {
+      "key": "bc_dagger_seed1",
+      "label": "BC+DAgger run 1",
+      "hidden": true
+    },
+    {
+      "key": "bc_dagger_seed2",
+      "label": "BC+DAgger run 2",
+      "hidden": true
+    },
+    {
+      "key": "bc_dagger_explore",
+      "label": "BC+DAgger, earlier pure-student schedule",
+      "aliases": ["dagger_explore"],
+      "hidden": true
+    },
+    {
+      "key": "abl_full_ref_rep2",
+      "label": "reference, 2nd seed",
+      "hidden": true
+    },
+    {
+      "key": "abl_no_dart_rep2",
+      "label": "w/o DART, 2nd seed",
+      "hidden": true
+    },
+    {
+      "key": "abl_no_dr_rep2",
+      "label": "w/o DR, 2nd seed",
+      "hidden": true
+    },
+    {
+      "key": "abl_no_wrist_rep2",
+      "label": "w/o wrist, 2nd seed",
+      "hidden": true
+    },
+    {
+      "key": "abl_bc_equal_data_rep2",
+      "label": "BC 900 demos, 2nd seed",
+      "hidden": true
+    }
+  ]
+}

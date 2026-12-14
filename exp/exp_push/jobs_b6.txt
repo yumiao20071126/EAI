@@ -1,0 +1,6 @@
+exp/exp_push/stack_b6_seed1/ckpt_last.pt stack b6_seed1:stack_b 50000 100 nominal
+exp/exp_push/stack_b6_seed1/ckpt_last.pt stack b6_seed1:stack_b 50000 100 real_perturb
+exp/exp_push/stack_b/ckpt/iter6/ckpt_last.pt stack dagger_iter6:stack_b 50100 100 nominal
+exp/exp_push/stack_b/ckpt/iter6/ckpt_last.pt stack dagger_iter6:stack_b 50100 100 real_perturb
+exp/exp_push/stack_b6_seed1/ckpt_last.pt stack b6_seed1:stack_b 50100 100 nominal
+exp/exp_push/stack_b6_seed1/ckpt_last.pt stack b6_seed1:stack_b 50100 100 real_perturb

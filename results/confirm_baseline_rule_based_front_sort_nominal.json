@@ -1,0 +1,10701 @@
+{
+ "method": "rule_based_front",
+ "task": "sort",
+ "condition": "nominal",
+ "seeds": [
+  100100,
+  100199
+ ],
+ "episodes": 100,
+ "successes": 100,
+ "success_rate": 1.0,
+ "avg_steps_success": 349.19,
+ "avg_steps_all": 349.19,
+ "train_info": {
+  "type": "rule-based (no training)",
+  "tuned_on_seeds": "[0, 50100) only, conditions nominal + real_perturb (hard_perturb never used for tuning)",
+  "method_overrides": {
+   "use_wrist": false,
+   "wrist_place_refine": false
+  },
+  "params": {
+   "look_d0": [
+    0.15,
+    0.13,
+    0.11
+   ],
+   "look_d1": [
+    0.1,
+    0.09,
+    0.08
+   ],
+   "look_recenter": 2,
+   "pre_h": 0.05,
+   "lift_h": 0.12,
+   "carry_h": 0.1,
+   "grasp_depth": 0.096,
+   "open_center_x": 0.019,
+   "use_wrist": false,
+   "wrist_max_dev": 0.06,
+   "max_tilt_deg": 45.0,
+   "joint_speed": 1.5,
+   "descend_speed": 0.1,
+   "gripper_open": 0.9,
+   "gripper_closed": -0.15,
+   "close_steps": 10,
+   "settle_max": 25,
+   "grasp_ok_thresh": 0.08,
+   "place_clear": 0.004,
+   "release_open": 0.45,
+   "max_attempts": 3,
+   "lift_speed": 0.18,
+   "sort_concurrent_sep": 0.08,
+   "wrist_place_refine": false
+  }
+ },
+ "failure_breakdown": {
+  "success": 100
+ },
+ "front_perception_err_cm": {
+  "median": 0.07,
+  "p90": 0.08,
+  "max": 0.09
+ },
+ "wrist_refine_err_cm": {
+  "median": null,
+  "p90": null
+ },
+ "notes": "Rule-based visual IK, front camera only (previous-team design): HSV segmentation + nominal-extrinsics back-projection, numeric IK, open-loop staged grasp/place; proprioceptive grasp check, front-camera re-detection/verification and retries kept. Uses only obs images + reported joint state; no privileged state. 480x640 images.",
+ "wall_time_s": 49.987791776657104,
+ "episodes_detail": [
+  {
+   "seed": 100100,
+   "success": true,
+   "steps": 352,
+   "wall": 2.538964033126831,
+   "ever_grasp": {
+    "red": true,
+    "green": true
+   },
+   "max_red_bottom": 0.11177399413743386,
+   "events": [
+    [
+     2,
+     "sort: concurrent=False"
+    ],
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     84,
+     "right: descend"
+    ],
+    [
+     98,
+     "right: close"
+    ],
+    [
+     114,
+     "right: lift"
+    ],
+    [
+     139,
+     "right: picked red gripper=0.209 ok=True"
+    ],
+    [
+     139,
+     "left: pregrasp"
+    ],
+    [
+     209,
+     "left: descend"
+    ],
+    [
+     230,
+     "left: close"
+    ],
+    [
+     246,
+     "left: lift"
+    ],
+    [
+     270,
+     "left: picked green gripper=0.199 ok=True"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.08,
+    "green": 0.07
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.20881345868110657,
+    0.19916541874408722
+   ],
+   "attempts": {
+    "right": 1,
+    "left": 1
+   },
+   "final": {
+    "red": [
+     0.2541,
+     -0.4761,
+     0.015
+    ],
+    "green": [
+     0.2539,
+     -0.1216,
+     0.015
+    ]
+   },
+   "category": "success",
+   "arm_proximity": {
+    "seed": 100100,
+    "success_tracker": true,
+    "steps_tracker": 352,
+    "min_dist_m": 0.076605,
+    "min_dist_is_lower_bound": true,
+    "min_hull_m": 0.076605,
+    "min_box_m": 0.135021,
+    "min_surface_m": null,
+    "n_steps_lt1cm": 0,
+    "n_steps_lt3mm": 0,
+    "n_steps_interpenetration": 0,
+    "n_steps_box_overlap": 0,
+    "n_steps_hull_overlap": 0,
+    "n_surface_evals": 0,
+    "first_lt1cm_step": null,
+    "close_pairs": {},
+    "prox_time_s": 2.54,
+    "eval_seed": 100100,
+    "eval_success": true,
+    "eval_steps": 352
+   }
+  },
+  {
+   "seed": 100101,
+   "success": true,
+   "steps": 361,
+   "wall": 2.5571963787078857,
+   "ever_grasp": {
+    "red": true,
+    "green": true
+   },
+   "max_red_bottom": 0.10434795744917112,
+   "events": [
+    [
+     2,
+     "sort: concurrent=False"
+    ],
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     84,
+     "right: descend"
+    ],
+    [
+     95,
+     "right: close"
+    ],
+    [
+     111,
+     "right: lift"
+    ],
+    [
+     135,
+     "right: picked red gripper=0.180 ok=True"
+    ],
+    [
+     135,
+     "left: pregrasp"
+    ],
+    [
+     217,
+     "left: descend"
+    ],
+    [
+     231,
+     "left: close"
+    ],
+    [
+     247,
+     "left: lift"
+    ],
+    [
+     271,
+     "left: picked green gripper=0.183 ok=True"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.06,
+    "green": 0.07
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.18020521104335785,
+    0.18341891467571259
+   ],
+   "attempts": {
+    "right": 1,
+    "left": 1
+   },
+   "final": {
+    "red": [
+     0.2513,
+     -0.4796,
+     0.015
+    ],
+    "green": [
+     0.2554,
+     -0.1225,
+     0.015
+    ]
+   },
+   "category": "success",
+   "arm_proximity": {
+    "seed": 100101,
+    "success_tracker": true,
+    "steps_tracker": 361,
+    "min_dist_m": 0.051927,
+    "min_dist_is_lower_bound": true,
+    "min_hull_m": 0.051927,
+    "min_box_m": 0.087992,
+    "min_surface_m": null,
+    "n_steps_lt1cm": 0,
+    "n_steps_lt3mm": 0,
+    "n_steps_interpenetration": 0,
+    "n_steps_box_overlap": 0,
+    "n_steps_hull_overlap": 0,
+    "n_surface_evals": 0,
+    "first_lt1cm_step": null,
+    "close_pairs": {},
+    "prox_time_s": 2.56,
+    "eval_seed": 100101,
+    "eval_success": true,
+    "eval_steps": 361
+   }
+  },
+  {
+   "seed": 100102,
+   "success": true,
+   "steps": 352,
+   "wall": 2.7968878746032715,
+   "ever_grasp": {
+    "red": true,
+    "green": true
+   },
+   "max_red_bottom": 0.10336957683278579,
+   "events": [
+    [
+     2,
+     "sort: concurrent=False"
+    ],
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     80,
+     "right: descend"
+    ],
+    [
+     97,
+     "right: close"
+    ],
+    [
+     113,
+     "right: lift"
+    ],
+    [
+     137,
+     "right: picked red gripper=0.180 ok=True"
+    ],
+    [
+     137,
+     "left: pregrasp"
+    ],
+    [
+     219,
+     "left: descend"
+    ],
+    [
+     225,
+     "left: close"
+    ],
+    [
+     241,
+     "left: lift"
+    ],
+    [
+     265,
+     "left: picked green gripper=0.189 ok=True"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.06,
+    "green": 0.08
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.18036597967147827,
+    0.18949565291404724
+   ],
+   "attempts": {
+    "right": 1,
+    "left": 1
+   },
+   "final": {
+    "red": [
+     0.255,
+     -0.4786,
+     0.015
+    ],
+    "green": [
+     0.2543,
+     -0.1211,
+     0.015
+    ]
+   },
+   "category": "success",
+   "arm_proximity": {
+    "seed": 100102,
+    "success_tracker": true,
+    "steps_tracker": 352,
+    "min_dist_m": 0.049963,
+    "min_dist_is_lower_bound": true,
+    "min_hull_m": 0.049963,
+    "min_box_m": 0.107063,
+    "min_surface_m": null,
+    "n_steps_lt1cm": 0,
+    "n_steps_lt3mm": 0,
+    "n_steps_interpenetration": 0,
+    "n_steps_box_overlap": 0,
+    "n_steps_hull_overlap": 0,
+    "n_surface_evals": 0,
+    "first_lt1cm_step": null,
+    "close_pairs": {},
+    "prox_time_s": 2.8,
+    "eval_seed": 100102,
+    "eval_success": true,
+    "eval_steps": 352
+   }
+  },
+  {
+   "seed": 100103,
+   "success": true,
+   "steps": 387,
+   "wall": 3.271413803100586,
+   "ever_grasp": {
+    "red": true,
+    "green": true
+   },
+   "max_red_bottom": 0.10852989495429562,
+   "events": [
+    [
+     2,
+     "sort: concurrent=False"
+    ],
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     84,
+     "right: descend"
+    ],
+    [
+     90,
+     "right: close"
+    ],
+    [
+     106,
+     "right: lift"
+    ],
+    [
+     130,
+     "right: picked red gripper=0.207 ok=True"
+    ],
+    [
+     130,
+     "left: pregrasp"
+    ],
+    [
+     212,
+     "left: descend"
+    ],
+    [
+     218,
+     "left: close"
+    ],
+    [
+     234,
+     "left: lift"
+    ],
+    [
+     258,
+     "left: picked green gripper=0.184 ok=True"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.07,
+    "green": 0.06
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.20663583278656006,
+    0.183939129114151
+   ],
+   "attempts": {
+    "right": 1,
+    "left": 1
+   },
+   "final": {
+    "red": [
+     0.2543,
+     -0.4774,
+     0.015
+    ],
+    "green": [
+     0.252,
+     -0.1206,
+     0.015
+    ]
+   },
+   "category": "success",
+   "arm_proximity": {
+    "seed": 100103,
+    "success_tracker": true,
+    "steps_tracker": 387,
+    "min_dist_m": 0.081555,
+    "min_dist_is_lower_bound": true,
+    "min_hull_m": 0.081555,
+    "min_box_m": 0.092045,
+    "min_surface_m": null,
+    "n_steps_lt1cm": 0,
+    "n_steps_lt3mm": 0,
+    "n_steps_interpenetration": 0,
+    "n_steps_box_overlap": 0,
+    "n_steps_hull_overlap": 0,
+    "n_surface_evals": 0,
+    "first_lt1cm_step": null,
+    "close_pairs": {},
+    "prox_time_s": 3.27,
+    "eval_seed": 100103,
+    "eval_success": true,
+    "eval_steps": 387
+   }
+  },
+  {
+   "seed": 100104,
+   "success": true,
+   "steps": 365,
+   "wall": 2.8111324310302734,
+   "ever_grasp": {
+    "red": true,
+    "green": true
+   },
+   "max_red_bottom": 0.10384758785797128,
+   "events": [
+    [
+     2,
+     "sort: concurrent=False"
+    ],
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     84,
+     "right: descend"
+    ],
+    [
+     98,
+     "right: close"
+    ],
+    [
+     114,
+     "right: lift"
+    ],
+    [
+     138,
+     "right: picked red gripper=0.185 ok=True"
+    ],
+    [
+     138,
+     "left: pregrasp"
+    ],
+    [
+     217,
+     "left: descend"
+    ],
+    [
+     234,
+     "left: close"
+    ],
+    [
+     250,
+     "left: lift"
+    ],
+    [
+     274,
+     "left: picked green gripper=0.197 ok=True"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.08,
+    "green": 0.07
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.18475911021232605,
+    0.19741925597190857
+   ],
+   "attempts": {
+    "right": 1,
+    "left": 1
+   },
+   "final": {
+    "red": [
+     0.254,
+     -0.4782,
+     0.015
+    ],
+    "green": [
+     0.255,
+     -0.1218,
+     0.015
+    ]
+   },
+   "category": "success",
+   "arm_proximity": {
+    "seed": 100104,
+    "success_tracker": true,
+    "steps_tracker": 365,
+    "min_dist_m": 0.027764,
+    "min_dist_is_lower_bound": true,
+    "min_hull_m": 0.027764,
+    "min_box_m": 0.089921,
+    "min_surface_m": null,
+    "n_steps_lt1cm": 0,
+    "n_steps_lt3mm": 0,
+    "n_steps_interpenetration": 0,
+    "n_steps_box_overlap": 0,
+    "n_steps_hull_overlap": 0,
+    "n_surface_evals": 0,
+    "first_lt1cm_step": null,
+    "close_pairs": {},
+    "prox_time_s": 2.81,
+    "eval_seed": 100104,
+    "eval_success": true,
+    "eval_steps": 365
+   }
+  },
+  {
+   "seed": 100105,
+   "success": true,
+   "steps": 351,
+   "wall": 3.562147617340088,
+   "ever_grasp": {
+    "red": true,
+    "green": true
+   },
+   "max_red_bottom": 0.10227797460747579,
+   "events": [
+    [
+     2,
+     "sort: concurrent=False"
+    ],
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     74,
+     "right: descend"
+    ],
+    [
+     95,
+     "right: close"
+    ],
+    [
+     111,
+     "right: lift"
+    ],
+    [
+     135,
+     "right: picked red gripper=0.190 ok=True"
+    ],
+    [
+     135,
+     "left: pregrasp"
+    ],
+    [
+     217,
+     "left: descend"
+    ],
+    [
+     223,
+     "left: close"
+    ],
+    [
+     239,
+     "left: lift"
+    ],
+    [
+     263,
+     "left: picked green gripper=0.206 ok=True"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.07,
+    "green": 0.06
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.19044548273086548,
+    0.2060200273990631
+   ],
+   "attempts": {
+    "right": 1,
+    "left": 1
+   },
+   "final": {
+    "red": [
+     0.2538,
+     -0.4798,
+     0.015
+    ],
+    "green": [
+     0.2572,
+     -0.1278,
+     0.015
+    ]
+   },
+   "category": "success",
+   "arm_proximity": {
+    "seed": 100105,
+    "success_tracker": true,
+    "steps_tracker": 351,
+    "min_dist_m": 0.006163,
+    "min_dist_is_lower_bound": false,
+    "min_hull_m": 0.006125,
+    "min_box_m": 0.074033,
+    "min_surface_m": 0.006163,
+    "n_steps_lt1cm": 24,
+    "n_steps_lt3mm": 0,
+    "n_steps_interpenetration": 0,
+    "n_steps_box_overlap": 0,
+    "n_steps_hull_overlap": 0,
+    "n_surface_evals": 52,
+    "first_lt1cm_step": 206,
+    "close_pairs": {
+     "left/gripper_link|right/wrist_link": 24
+    },
+    "prox_time_s": 3.56,
+    "eval_seed": 100105,
+    "eval_success": true,
+    "eval_steps": 351
+   }
+  },
+  {
+   "seed": 100106,
+   "success": true,
+   "steps": 198,
+   "wall": 2.777773380279541,
+   "ever_grasp": {
+    "red": true,
+    "green": true
+   },
+   "max_red_bottom": 0.10047593041544156,
+   "events": [
+    [
+     2,
+     "sort: concurrent=True"
+    ],
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     2,
+     "left: pregrasp"
+    ],
+    [
+     54,
+     "right: descend"
+    ],
+    [
+     58,
+     "left: descend"
+    ],
+    [
+     75,
+     "right: close"
+    ],
+    [
+     79,
+     "left: close"
+    ],
+    [
+     91,
+     "right: lift"
+    ],
+    [
+     95,
+     "left: lift"
+    ],
+    [
+     115,
+     "right: picked red gripper=0.181 ok=True"
+    ],
+    [
+     119,
+     "left: picked green gripper=0.188 ok=True"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.08,
+    "green": 0.07
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.18141913414001465,
+    0.18787483870983124
+   ],
+   "attempts": {
+    "right": 1,
+    "left": 1
+   },
+   "final": {
+    "red": [
+     0.2515,
+     -0.4787,
+     0.015
+    ],
+    "green": [
+     0.254,
+     -0.1218,
+     0.015
+    ]
+   },
+   "category": "success",
+   "arm_proximity": {
+    "seed": 100106,
+    "success_tracker": true,
+    "steps_tracker": 198,
+    "min_dist_m": 0.001046,
+    "min_dist_is_lower_bound": false,
+    "min_hull_m": 0.000925,
+    "min_box_m": 0.017853,
+    "min_surface_m": 0.001046,
+    "n_steps_lt1cm": 52,
+    "n_steps_lt3mm": 46,
+    "n_steps_interpenetration": 17,
+    "n_steps_box_overlap": 0,
+    "n_steps_hull_overlap": 0,
+    "n_surface_evals": 69,
+    "first_lt1cm_step": 46,
+    "close_pairs": {
+     "left/gripper_link|right/wrist_link": 52
+    },
+    "prox_time_s": 2.78,
+    "eval_seed": 100106,
+    "eval_success": true,
+    "eval_steps": 198
+   }
+  },
+  {
+   "seed": 100107,
+   "success": true,
+   "steps": 374,
+   "wall": 2.498821973800659,
+   "ever_grasp": {
+    "red": true,
+    "green": true
+   },
+   "max_red_bottom": 0.10157149119471613,
+   "events": [
+    [
+     2,
+     "sort: concurrent=False"
+    ],
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     75,
+     "right: descend"
+    ],
+    [
+     96,
+     "right: close"
+    ],
+    [
+     112,
+     "right: lift"
+    ],
+    [
+     136,
+     "right: picked red gripper=0.184 ok=True"
+    ],
+    [
+     136,
+     "left: pregrasp"
+    ],
+    [
+     218,
+     "left: descend"
+    ],
+    [
+     235,
+     "left: close"
+    ],
+    [
+     251,
+     "left: lift"
+    ],
+    [
+     276,
+     "left: picked green gripper=0.222 ok=True"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.07,
+    "green": 0.07
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.18374298512935638,
+    0.22181573510169983
+   ],
+   "attempts": {
+    "right": 1,
+    "left": 1
+   },
+   "final": {
+    "red": [
+     0.2542,
+     -0.4785,
+     0.015
+    ],
+    "green": [
+     0.2539,
+     -0.1241,
+     0.015
+    ]
+   },
+   "category": "success",
+   "arm_proximity": {
+    "seed": 100107,
+    "success_tracker": true,
+    "steps_tracker": 374,
+    "min_dist_m": 0.033519,
+    "min_dist_is_lower_bound": true,
+    "min_hull_m": 0.033519,
+    "min_box_m": 0.037175,
+    "min_surface_m": null,
+    "n_steps_lt1cm": 0,
+    "n_steps_lt3mm": 0,
+    "n_steps_interpenetration": 0,
+    "n_steps_box_overlap": 0,
+    "n_steps_hull_overlap": 0,
+    "n_surface_evals": 0,
+    "first_lt1cm_step": null,
+    "close_pairs": {},
+    "prox_time_s": 2.5,
+    "eval_seed": 100107,
+    "eval_success": true,
+    "eval_steps": 374
+   }
+  },
+  {
+   "seed": 100108,
+   "success": true,
+   "steps": 357,
+   "wall": 2.409187078475952,
+   "ever_grasp": {
+    "red": true,
+    "green": true
+   },
+   "max_red_bottom": 0.1016906726311076,
+   "events": [
+    [
+     2,
+     "sort: concurrent=False"
+    ],
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     76,
+     "right: descend"
+    ],
+    [
+     97,
+     "right: close"
+    ],
+    [
+     113,
+     "right: lift"
+    ],
+    [
+     137,
+     "right: picked red gripper=0.179 ok=True"
+    ],
+    [
+     137,
+     "left: pregrasp"
+    ],
+    [
+     219,
+     "left: descend"
+    ],
+    [
+     225,
+     "left: close"
+    ],
+    [
+     241,
+     "left: lift"
+    ],
+    [
+     265,
+     "left: picked green gripper=0.197 ok=True"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.06,
+    "green": 0.06
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.17928814888000488,
+    0.19666706025600433
+   ],
+   "attempts": {
+    "right": 1,
+    "left": 1
+   },
+   "final": {
+    "red": [
+     0.2522,
+     -0.4775,
+     0.015
+    ],
+    "green": [
+     0.2543,
+     -0.1211,
+     0.015
+    ]
+   },
+   "category": "success",
+   "arm_proximity": {
+    "seed": 100108,
+    "success_tracker": true,
+    "steps_tracker": 357,
+    "min_dist_m": 0.094078,
+    "min_dist_is_lower_bound": true,
+    "min_hull_m": 0.094078,
+    "min_box_m": 0.142037,
+    "min_surface_m": null,
+    "n_steps_lt1cm": 0,
+    "n_steps_lt3mm": 0,
+    "n_steps_interpenetration": 0,
+    "n_steps_box_overlap": 0,
+    "n_steps_hull_overlap": 0,
+    "n_surface_evals": 0,
+    "first_lt1cm_step": null,
+    "close_pairs": {},
+    "prox_time_s": 2.41,
+    "eval_seed": 100108,
+    "eval_success": true,
+    "eval_steps": 357
+   }
+  },
+  {
+   "seed": 100109,
+   "success": true,
+   "steps": 354,
+   "wall": 2.6834676265716553,
+   "ever_grasp": {
+    "red": true,
+    "green": true
+   },
+   "max_red_bottom": 0.10424338275738067,
+   "events": [
+    [
+     2,
+     "sort: concurrent=False"
+    ],
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     81,
+     "right: descend"
+    ],
+    [
+     98,
+     "right: close"
+    ],
+    [
+     114,
+     "right: lift"
+    ],
+    [
+     138,
+     "right: picked red gripper=0.190 ok=True"
+    ],
+    [
+     138,
+     "left: pregrasp"
+    ],
+    [
+     220,
+     "left: descend"
+    ],
+    [
+     226,
+     "left: close"
+    ],
+    [
+     242,
+     "left: lift"
+    ],
+    [
+     266,
+     "left: picked green gripper=0.214 ok=True"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.08,
+    "green": 0.06
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.19007109105587006,
+    0.2135152518749237
+   ],
+   "attempts": {
+    "right": 1,
+    "left": 1
+   },
+   "final": {
+    "red": [
+     0.2543,
+     -0.4799,
+     0.015
+    ],
+    "green": [
+     0.2582,
+     -0.1242,
+     0.015
+    ]
+   },
+   "category": "success",
+   "arm_proximity": {
+    "seed": 100109,
+    "success_tracker": true,
+    "steps_tracker": 354,
+    "min_dist_m": 0.070822,
+    "min_dist_is_lower_bound": true,
+    "min_hull_m": 0.070822,
+    "min_box_m": 0.103554,
+    "min_surface_m": null,
+    "n_steps_lt1cm": 0,
+    "n_steps_lt3mm": 0,
+    "n_steps_interpenetration": 0,
+    "n_steps_box_overlap": 0,
+    "n_steps_hull_overlap": 0,
+    "n_surface_evals": 0,
+    "first_lt1cm_step": null,
+    "close_pairs": {},
+    "prox_time_s": 2.68,
+    "eval_seed": 100109,
+    "eval_success": true,
+    "eval_steps": 354
+   }
+  },
+  {
+   "seed": 100110,
+   "success": true,
+   "steps": 345,
+   "wall": 2.437762975692749,
+   "ever_grasp": {
+    "red": true,
+    "green": true
+   },
+   "max_red_bottom": 0.10143902561056553,
+   "events": [
+    [
+     2,
+     "sort: concurrent=False"
+    ],
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     69,
+     "right: descend"
+    ],
+    [
+     90,
+     "right: close"
+    ],
+    [
+     106,
+     "right: lift"
+    ],
+    [
+     130,
+     "right: picked red gripper=0.180 ok=True"
+    ],
+    [
+     130,
+     "left: pregrasp"
+    ],
+    [
+     212,
+     "left: descend"
+    ],
+    [
+     223,
+     "left: close"
+    ],
+    [
+     239,
+     "left: lift"
+    ],
+    [
+     263,
+     "left: picked green gripper=0.198 ok=True"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.07,
+    "green": 0.07
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.17991448938846588,
+    0.19807152450084686
+   ],
+   "attempts": {
+    "right": 1,
+    "left": 1
+   },
+   "final": {
+    "red": [
+     0.2519,
+     -0.477,
+     0.015
+    ],
+    "green": [
+     0.2542,
+     -0.1209,
+     0.015
+    ]
+   },
+   "category": "success",
+   "arm_proximity": {
+    "seed": 100110,
+    "success_tracker": true,
+    "steps_tracker": 345,
+    "min_dist_m": 0.063084,
+    "min_dist_is_lower_bound": true,
+    "min_hull_m": 0.063084,
+    "min_box_m": 0.121473,
+    "min_surface_m": null,
+    "n_steps_lt1cm": 0,
+    "n_steps_lt3mm": 0,
+    "n_steps_interpenetration": 0,
+    "n_steps_box_overlap": 0,
+    "n_steps_hull_overlap": 0,
+    "n_surface_evals": 0,
+    "first_lt1cm_step": null,
+    "close_pairs": {},
+    "prox_time_s": 2.44,
+    "eval_seed": 100110,
+    "eval_success": true,
+    "eval_steps": 345
+   }
+  },
+  {
+   "seed": 100111,
+   "success": true,
+   "steps": 219,
+   "wall": 3.7457711696624756,
+   "ever_grasp": {
+    "red": true,
+    "green": true
+   },
+   "max_red_bottom": 0.10339635871910391,
+   "events": [
+    [
+     2,
+     "sort: concurrent=True"
+    ],
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     2,
+     "left: pregrasp"
+    ],
+    [
+     75,
+     "right: descend"
+    ],
+    [
+     84,
+     "left: descend"
+    ],
+    [
+     96,
+     "right: close"
+    ],
+    [
+     98,
+     "left: close"
+    ],
+    [
+     112,
+     "right: lift"
+    ],
+    [
+     114,
+     "left: lift"
+    ],
+    [
+     136,
+     "right: picked red gripper=0.189 ok=True"
+    ],
+    [
+     138,
+     "left: picked green gripper=0.208 ok=True"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.09,
+    "green": 0.05
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.18857911229133606,
+    0.20801472663879395
+   ],
+   "attempts": {
+    "right": 1,
+    "left": 1
+   },
+   "final": {
+    "red": [
+     0.254,
+     -0.4787,
+     0.015
+    ],
+    "green": [
+     0.2551,
+     -0.1216,
+     0.015
+    ]
+   },
+   "category": "success",
+   "arm_proximity": {
+    "seed": 100111,
+    "success_tracker": true,
+    "steps_tracker": 219,
+    "min_dist_m": 0.006597,
+    "min_dist_is_lower_bound": false,
+    "min_hull_m": -0.007926,
+    "min_box_m": 0.026829,
+    "min_surface_m": 0.006597,
+    "n_steps_lt1cm": 19,
+    "n_steps_lt3mm": 0,
+    "n_steps_interpenetration": 0,
+    "n_steps_box_overlap": 0,
+    "n_steps_hull_overlap": 51,
+    "n_surface_evals": 78,
+    "first_lt1cm_step": 70,
+    "close_pairs": {
+     "left/gripper_link|right/gripper_link": 19
+    },
+    "prox_time_s": 3.75,
+    "eval_seed": 100111,
+    "eval_success": true,
+    "eval_steps": 219
+   }
+  },
+  {
+   "seed": 100112,
+   "success": true,
+   "steps": 354,
+   "wall": 4.270283937454224,
+   "ever_grasp": {
+    "red": true,
+    "green": true
+   },
+   "max_red_bottom": 0.11123218996661129,
+   "events": [
+    [
+     2,
+     "sort: concurrent=False"
+    ],
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     84,
+     "right: descend"
+    ],
+    [
+     95,
+     "right: close"
+    ],
+    [
+     111,
+     "right: lift"
+    ],
+    [
+     136,
+     "right: picked red gripper=0.235 ok=True"
+    ],
+    [
+     136,
+     "left: pregrasp"
+    ],
+    [
+     218,
+     "left: descend"
+    ],
+    [
+     224,
+     "left: close"
+    ],
+    [
+     240,
+     "left: lift"
+    ],
+    [
+     264,
+     "left: picked green gripper=0.269 ok=True"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.08,
+    "green": 0.06
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.23529504239559174,
+    0.2691071629524231
+   ],
+   "attempts": {
+    "right": 1,
+    "left": 1
+   },
+   "final": {
+    "red": [
+     0.2546,
+     -0.4787,
+     0.015
+    ],
+    "green": [
+     0.2592,
+     -0.1277,
+     0.015
+    ]
+   },
+   "category": "success",
+   "arm_proximity": {
+    "seed": 100112,
+    "success_tracker": true,
+    "steps_tracker": 354,
+    "min_dist_m": 9.5e-05,
+    "min_dist_is_lower_bound": false,
+    "min_hull_m": -0.009018,
+    "min_box_m": 0.065125,
+    "min_surface_m": 9.5e-05,
+    "n_steps_lt1cm": 50,
+    "n_steps_lt3mm": 38,
+    "n_steps_interpenetration": 31,
+    "n_steps_box_overlap": 0,
+    "n_steps_hull_overlap": 30,
+    "n_surface_evals": 61,
+    "first_lt1cm_step": 200,
+    "close_pairs": {
+     "left/gripper_link|right/wrist_link": 37,
+     "left/gripper_link|right/gripper_link": 13
+    },
+    "prox_time_s": 4.27,
+    "eval_seed": 100112,
+    "eval_success": true,
+    "eval_steps": 354
+   }
+  },
+  {
+   "seed": 100113,
+   "success": true,
+   "steps": 354,
+   "wall": 2.9443910121917725,
+   "ever_grasp": {
+    "red": true,
+    "green": true
+   },
+   "max_red_bottom": 0.10486983126383606,
+   "events": [
+    [
+     2,
+     "sort: concurrent=False"
+    ],
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     84,
+     "right: descend"
+    ],
+    [
+     98,
+     "right: close"
+    ],
+    [
+     114,
+     "right: lift"
+    ],
+    [
+     138,
+     "right: picked red gripper=0.181 ok=True"
+    ],
+    [
+     138,
+     "left: pregrasp"
+    ],
+    [
+     220,
+     "left: descend"
+    ],
+    [
+     226,
+     "left: close"
+    ],
+    [
+     242,
+     "left: lift"
+    ],
+    [
+     266,
+     "left: picked green gripper=0.182 ok=True"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.09,
+    "green": 0.05
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.1806732565164566,
+    0.1818494200706482
+   ],
+   "attempts": {
+    "right": 1,
+    "left": 1
+   },
+   "final": {
+    "red": [
+     0.2552,
+     -0.4777,
+     0.015
+    ],
+    "green": [
+     0.2538,
+     -0.1201,
+     0.015
+    ]
+   },
+   "category": "success",
+   "arm_proximity": {
+    "seed": 100113,
+    "success_tracker": true,
+    "steps_tracker": 354,
+    "min_dist_m": 0.035427,
+    "min_dist_is_lower_bound": true,
+    "min_hull_m": 0.035427,
+    "min_box_m": 0.082529,
+    "min_surface_m": null,
+    "n_steps_lt1cm": 0,
+    "n_steps_lt3mm": 0,
+    "n_steps_interpenetration": 0,
+    "n_steps_box_overlap": 0,
+    "n_steps_hull_overlap": 0,
+    "n_surface_evals": 0,
+    "first_lt1cm_step": null,
+    "close_pairs": {},
+    "prox_time_s": 2.94,
+    "eval_seed": 100113,
+    "eval_success": true,
+    "eval_steps": 354
+   }
+  },
+  {
+   "seed": 100114,
+   "success": true,
+   "steps": 344,
+   "wall": 2.689211368560791,
+   "ever_grasp": {
+    "red": true,
+    "green": true
+   },
+   "max_red_bottom": 0.10217571035716091,
+   "events": [
+    [
+     2,
+     "sort: concurrent=False"
+    ],
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     70,
+     "right: descend"
+    ],
+    [
+     91,
+     "right: close"
+    ],
+    [
+     107,
+     "right: lift"
+    ],
+    [
+     131,
+     "right: picked red gripper=0.188 ok=True"
+    ],
+    [
+     131,
+     "left: pregrasp"
+    ],
+    [
+     213,
+     "left: descend"
+    ],
+    [
+     219,
+     "left: close"
+    ],
+    [
+     235,
+     "left: lift"
+    ],
+    [
+     259,
+     "left: picked green gripper=0.193 ok=True"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.07,
+    "green": 0.06
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.18797354400157928,
+    0.19270619750022888
+   ],
+   "attempts": {
+    "right": 1,
+    "left": 1
+   },
+   "final": {
+    "red": [
+     0.2541,
+     -0.4794,
+     0.015
+    ],
+    "green": [
+     0.2542,
+     -0.1214,
+     0.015
+    ]
+   },
+   "category": "success",
+   "arm_proximity": {
+    "seed": 100114,
+    "success_tracker": true,
+    "steps_tracker": 344,
+    "min_dist_m": 0.063433,
+    "min_dist_is_lower_bound": true,
+    "min_hull_m": 0.063433,
+    "min_box_m": 0.121399,
+    "min_surface_m": null,
+    "n_steps_lt1cm": 0,
+    "n_steps_lt3mm": 0,
+    "n_steps_interpenetration": 0,
+    "n_steps_box_overlap": 0,
+    "n_steps_hull_overlap": 0,
+    "n_surface_evals": 0,
+    "first_lt1cm_step": null,
+    "close_pairs": {},
+    "prox_time_s": 2.69,
+    "eval_seed": 100114,
+    "eval_success": true,
+    "eval_steps": 344
+   }
+  },
+  {
+   "seed": 100115,
+   "success": true,
+   "steps": 322,
+   "wall": 1.9521069526672363,
+   "ever_grasp": {
+    "red": true,
+    "green": true
+   },
+   "max_red_bottom": 0.10222284948163562,
+   "events": [
+    [
+     2,
+     "sort: concurrent=False"
+    ],
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     56,
+     "right: descend"
+    ],
+    [
+     77,
+     "right: close"
+    ],
+    [
+     93,
+     "right: lift"
+    ],
+    [
+     117,
+     "right: picked red gripper=0.195 ok=True"
+    ],
+    [
+     117,
+     "left: pregrasp"
+    ],
+    [
+     182,
+     "left: descend"
+    ],
+    [
+     203,
+     "left: close"
+    ],
+    [
+     219,
+     "left: lift"
+    ],
+    [
+     243,
+     "left: picked green gripper=0.177 ok=True"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.07,
+    "green": 0.06
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.19487792253494263,
+    0.17729441821575165
+   ],
+   "attempts": {
+    "right": 1,
+    "left": 1
+   },
+   "final": {
+    "red": [
+     0.2539,
+     -0.4779,
+     0.015
+    ],
+    "green": [
+     0.2524,
+     -0.1205,
+     0.015
+    ]
+   },
+   "category": "success",
+   "arm_proximity": {
+    "seed": 100115,
+    "success_tracker": true,
+    "steps_tracker": 322,
+    "min_dist_m": 0.107777,
+    "min_dist_is_lower_bound": true,
+    "min_hull_m": 0.107777,
+    "min_box_m": 0.15,
+    "min_surface_m": null,
+    "n_steps_lt1cm": 0,
+    "n_steps_lt3mm": 0,
+    "n_steps_interpenetration": 0,
+    "n_steps_box_overlap": 0,
+    "n_steps_hull_overlap": 0,
+    "n_surface_evals": 0,
+    "first_lt1cm_step": null,
+    "close_pairs": {},
+    "prox_time_s": 1.95,
+    "eval_seed": 100115,
+    "eval_success": true,
+    "eval_steps": 322
+   }
+  },
+  {
+   "seed": 100116,
+   "success": true,
+   "steps": 354,
+   "wall": 2.970393419265747,
+   "ever_grasp": {
+    "red": true,
+    "green": true
+   },
+   "max_red_bottom": 0.10408042019132761,
+   "events": [
+    [
+     2,
+     "sort: concurrent=False"
+    ],
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     84,
+     "right: descend"
+    ],
+    [
+     90,
+     "right: close"
+    ],
+    [
+     106,
+     "right: lift"
+    ],
+    [
+     130,
+     "right: picked red gripper=0.176 ok=True"
+    ],
+    [
+     130,
+     "left: pregrasp"
+    ],
+    [
+     212,
+     "left: descend"
+    ],
+    [
+     223,
+     "left: close"
+    ],
+    [
+     239,
+     "left: lift"
+    ],
+    [
+     263,
+     "left: picked green gripper=0.205 ok=True"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.07,
+    "green": 0.06
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.17599685490131378,
+    0.20506291091442108
+   ],
+   "attempts": {
+    "right": 1,
+    "left": 1
+   },
+   "final": {
+    "red": [
+     0.2539,
+     -0.4794,
+     0.015
+    ],
+    "green": [
+     0.2534,
+     -0.1185,
+     0.015
+    ]
+   },
+   "category": "success",
+   "arm_proximity": {
+    "seed": 100116,
+    "success_tracker": true,
+    "steps_tracker": 354,
+    "min_dist_m": 0.020503,
+    "min_dist_is_lower_bound": true,
+    "min_hull_m": 0.020503,
+    "min_box_m": 0.069378,
+    "min_surface_m": null,
+    "n_steps_lt1cm": 0,
+    "n_steps_lt3mm": 0,
+    "n_steps_interpenetration": 0,
+    "n_steps_box_overlap": 0,
+    "n_steps_hull_overlap": 0,
+    "n_surface_evals": 0,
+    "first_lt1cm_step": null,
+    "close_pairs": {},
+    "prox_time_s": 2.97,
+    "eval_seed": 100116,
+    "eval_success": true,
+    "eval_steps": 354
+   }
+  },
+  {
+   "seed": 100117,
+   "success": true,
+   "steps": 373,
+   "wall": 3.0209391117095947,
+   "ever_grasp": {
+    "red": true,
+    "green": true
+   },
+   "max_red_bottom": 0.11217665541224513,
+   "events": [
+    [
+     2,
+     "sort: concurrent=False"
+    ],
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     84,
+     "right: descend"
+    ],
+    [
+     101,
+     "right: close"
+    ],
+    [
+     117,
+     "right: lift"
+    ],
+    [
+     142,
+     "right: picked red gripper=0.224 ok=True"
+    ],
+    [
+     142,
+     "left: pregrasp"
+    ],
+    [
+     224,
+     "left: descend"
+    ],
+    [
+     238,
+     "left: close"
+    ],
+    [
+     254,
+     "left: lift"
+    ],
+    [
+     279,
+     "left: picked green gripper=0.195 ok=True"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.09,
+    "green": 0.05
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.22364507615566254,
+    0.195288747549057
+   ],
+   "attempts": {
+    "right": 1,
+    "left": 1
+   },
+   "final": {
+    "red": [
+     0.2545,
+     -0.4825,
+     0.015
+    ],
+    "green": [
+     0.2526,
+     -0.1176,
+     0.015
+    ]
+   },
+   "category": "success",
+   "arm_proximity": {
+    "seed": 100117,
+    "success_tracker": true,
+    "steps_tracker": 373,
+    "min_dist_m": 0.082429,
+    "min_dist_is_lower_bound": true,
+    "min_hull_m": 0.082429,
+    "min_box_m": 0.117674,
+    "min_surface_m": null,
+    "n_steps_lt1cm": 0,
+    "n_steps_lt3mm": 0,
+    "n_steps_interpenetration": 0,
+    "n_steps_box_overlap": 0,
+    "n_steps_hull_overlap": 0,
+    "n_surface_evals": 0,
+    "first_lt1cm_step": null,
+    "close_pairs": {},
+    "prox_time_s": 3.02,
+    "eval_seed": 100117,
+    "eval_success": true,
+    "eval_steps": 373
+   }
+  },
+  {
+   "seed": 100118,
+   "success": true,
+   "steps": 425,
+   "wall": 2.6609437465667725,
+   "ever_grasp": {
+    "red": true,
+    "green": true
+   },
+   "max_red_bottom": 0.11380819984353518,
+   "events": [
+    [
+     2,
+     "sort: concurrent=False"
+    ],
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     84,
+     "right: descend"
+    ],
+    [
+     101,
+     "right: close"
+    ],
+    [
+     117,
+     "right: lift"
+    ],
+    [
+     142,
+     "right: picked red gripper=0.257 ok=True"
+    ],
+    [
+     142,
+     "left: pregrasp"
+    ],
+    [
+     224,
+     "left: descend"
+    ],
+    [
+     245,
+     "left: close"
+    ],
+    [
+     261,
+     "left: lift"
+    ],
+    [
+     285,
+     "left: picked green gripper=0.181 ok=True"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.06,
+    "green": 0.07
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.25661689043045044,
+    0.1808890700340271
+   ],
+   "attempts": {
+    "right": 1,
+    "left": 1
+   },
+   "final": {
+    "red": [
+     0.2552,
+     -0.4805,
+     0.015
+    ],
+    "green": [
+     0.2513,
+     -0.121,
+     0.015
+    ]
+   },
+   "category": "success",
+   "arm_proximity": {
+    "seed": 100118,
+    "success_tracker": true,
+    "steps_tracker": 425,
+    "min_dist_m": 0.121002,
+    "min_dist_is_lower_bound": true,
+    "min_hull_m": 0.121002,
+    "min_box_m": 0.142137,
+    "min_surface_m": null,
+    "n_steps_lt1cm": 0,
+    "n_steps_lt3mm": 0,
+    "n_steps_interpenetration": 0,
+    "n_steps_box_overlap": 0,
+    "n_steps_hull_overlap": 0,
+    "n_surface_evals": 0,
+    "first_lt1cm_step": null,
+    "close_pairs": {},
+    "prox_time_s": 2.66,
+    "eval_seed": 100118,
+    "eval_success": true,
+    "eval_steps": 425
+   }
+  },
+  {
+   "seed": 100119,
+   "success": true,
+   "steps": 384,
+   "wall": 2.8300302028656006,
+   "ever_grasp": {
+    "red": true,
+    "green": true
+   },
+   "max_red_bottom": 0.11341292259334508,
+   "events": [
+    [
+     2,
+     "sort: concurrent=False"
+    ],
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     84,
+     "right: descend"
+    ],
+    [
+     101,
+     "right: close"
+    ],
+    [
+     117,
+     "right: lift"
+    ],
+    [
+     142,
+     "right: picked red gripper=0.257 ok=True"
+    ],
+    [
+     142,
+     "left: pregrasp"
+    ],
+    [
+     224,
+     "left: descend"
+    ],
+    [
+     245,
+     "left: close"
+    ],
+    [
+     261,
+     "left: lift"
+    ],
+    [
+     286,
+     "left: picked green gripper=0.241 ok=True"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.07,
+    "green": 0.08
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.25746798515319824,
+    0.24128304421901703
+   ],
+   "attempts": {
+    "right": 1,
+    "left": 1
+   },
+   "final": {
+    "red": [
+     0.2548,
+     -0.4781,
+     0.015
+    ],
+    "green": [
+     0.2532,
+     -0.1162,
+     0.015
+    ]
+   },
+   "category": "success",
+   "arm_proximity": {
+    "seed": 100119,
+    "success_tracker": true,
+    "steps_tracker": 384,
+    "min_dist_m": 0.059843,
+    "min_dist_is_lower_bound": true,
+    "min_hull_m": 0.059843,
+    "min_box_m": 0.100772,
+    "min_surface_m": null,
+    "n_steps_lt1cm": 0,
+    "n_steps_lt3mm": 0,
+    "n_steps_interpenetration": 0,
+    "n_steps_box_overlap": 0,
+    "n_steps_hull_overlap": 0,
+    "n_surface_evals": 0,
+    "first_lt1cm_step": null,
+    "close_pairs": {},
+    "prox_time_s": 2.83,
+    "eval_seed": 100119,
+    "eval_success": true,
+    "eval_steps": 384
+   }
+  },
+  {
+   "seed": 100120,
+   "success": true,
+   "steps": 357,
+   "wall": 2.581159830093384,
+   "ever_grasp": {
+    "red": true,
+    "green": true
+   },
+   "max_red_bottom": 0.10048848095751031,
+   "events": [
+    [
+     2,
+     "sort: concurrent=False"
+    ],
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     65,
+     "right: descend"
+    ],
+    [
+     86,
+     "right: close"
+    ],
+    [
+     102,
+     "right: lift"
+    ],
+    [
+     126,
+     "right: picked red gripper=0.176 ok=True"
+    ],
+    [
+     126,
+     "left: pregrasp"
+    ],
+    [
+     208,
+     "left: descend"
+    ],
+    [
+     222,
+     "left: close"
+    ],
+    [
+     238,
+     "left: lift"
+    ],
+    [
+     263,
+     "left: picked green gripper=0.247 ok=True"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.05,
+    "green": 0.05
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.17595230042934418,
+    0.24694618582725525
+   ],
+   "attempts": {
+    "right": 1,
+    "left": 1
+   },
+   "final": {
+    "red": [
+     0.2513,
+     -0.4794,
+     0.015
+    ],
+    "green": [
+     0.2534,
+     -0.1201,
+     0.015
+    ]
+   },
+   "category": "success",
+   "arm_proximity": {
+    "seed": 100120,
+    "success_tracker": true,
+    "steps_tracker": 357,
+    "min_dist_m": 0.043773,
+    "min_dist_is_lower_bound": true,
+    "min_hull_m": 0.043773,
+    "min_box_m": 0.065253,
+    "min_surface_m": null,
+    "n_steps_lt1cm": 0,
+    "n_steps_lt3mm": 0,
+    "n_steps_interpenetration": 0,
+    "n_steps_box_overlap": 0,
+    "n_steps_hull_overlap": 0,
+    "n_surface_evals": 0,
+    "first_lt1cm_step": null,
+    "close_pairs": {},
+    "prox_time_s": 2.58,
+    "eval_seed": 100120,
+    "eval_success": true,
+    "eval_steps": 357
+   }
+  },
+  {
+   "seed": 100121,
+   "success": true,
+   "steps": 346,
+   "wall": 2.441641330718994,
+   "ever_grasp": {
+    "red": true,
+    "green": true
+   },
+   "max_red_bottom": 0.10214837378226105,
+   "events": [
+    [
+     2,
+     "sort: concurrent=False"
+    ],
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     68,
+     "right: descend"
+    ],
+    [
+     89,
+     "right: close"
+    ],
+    [
+     105,
+     "right: lift"
+    ],
+    [
+     129,
+     "right: picked red gripper=0.189 ok=True"
+    ],
+    [
+     129,
+     "left: pregrasp"
+    ],
+    [
+     211,
+     "left: descend"
+    ],
+    [
+     217,
+     "left: close"
+    ],
+    [
+     233,
+     "left: lift"
+    ],
+    [
+     258,
+     "left: picked green gripper=0.202 ok=True"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.08,
+    "green": 0.05
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.18874047696590424,
+    0.2016933709383011
+   ],
+   "attempts": {
+    "right": 1,
+    "left": 1
+   },
+   "final": {
+    "red": [
+     0.2541,
+     -0.4796,
+     0.015
+    ],
+    "green": [
+     0.2544,
+     -0.1213,
+     0.015
+    ]
+   },
+   "category": "success",
+   "arm_proximity": {
+    "seed": 100121,
+    "success_tracker": true,
+    "steps_tracker": 346,
+    "min_dist_m": 0.085344,
+    "min_dist_is_lower_bound": true,
+    "min_hull_m": 0.085344,
+    "min_box_m": 0.134817,
+    "min_surface_m": null,
+    "n_steps_lt1cm": 0,
+    "n_steps_lt3mm": 0,
+    "n_steps_interpenetration": 0,
+    "n_steps_box_overlap": 0,
+    "n_steps_hull_overlap": 0,
+    "n_surface_evals": 0,
+    "first_lt1cm_step": null,
+    "close_pairs": {},
+    "prox_time_s": 2.44,
+    "eval_seed": 100121,
+    "eval_success": true,
+    "eval_steps": 346
+   }
+  },
+  {
+   "seed": 100122,
+   "success": true,
+   "steps": 358,
+   "wall": 2.545701265335083,
+   "ever_grasp": {
+    "red": true,
+    "green": true
+   },
+   "max_red_bottom": 0.10535203549274474,
+   "events": [
+    [
+     2,
+     "sort: concurrent=False"
+    ],
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     81,
+     "right: descend"
+    ],
+    [
+     98,
+     "right: close"
+    ],
+    [
+     114,
+     "right: lift"
+    ],
+    [
+     138,
+     "right: picked red gripper=0.201 ok=True"
+    ],
+    [
+     138,
+     "left: pregrasp"
+    ],
+    [
+     220,
+     "left: descend"
+    ],
+    [
+     231,
+     "left: close"
+    ],
+    [
+     247,
+     "left: lift"
+    ],
+    [
+     271,
+     "left: picked green gripper=0.180 ok=True"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.07,
+    "green": 0.07
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.20050151646137238,
+    0.1797410547733307
+   ],
+   "attempts": {
+    "right": 1,
+    "left": 1
+   },
+   "final": {
+    "red": [
+     0.2541,
+     -0.4791,
+     0.015
+    ],
+    "green": [
+     0.2551,
+     -0.1216,
+     0.015
+    ]
+   },
+   "category": "success",
+   "arm_proximity": {
+    "seed": 100122,
+    "success_tracker": true,
+    "steps_tracker": 358,
+    "min_dist_m": 0.063814,
+    "min_dist_is_lower_bound": true,
+    "min_hull_m": 0.063814,
+    "min_box_m": 0.085023,
+    "min_surface_m": null,
+    "n_steps_lt1cm": 0,
+    "n_steps_lt3mm": 0,
+    "n_steps_interpenetration": 0,
+    "n_steps_box_overlap": 0,
+    "n_steps_hull_overlap": 0,
+    "n_surface_evals": 0,
+    "first_lt1cm_step": null,
+    "close_pairs": {},
+    "prox_time_s": 2.55,
+    "eval_seed": 100122,
+    "eval_success": true,
+    "eval_steps": 358
+   }
+  },
+  {
+   "seed": 100123,
+   "success": true,
+   "steps": 364,
+   "wall": 2.291327714920044,
+   "ever_grasp": {
+    "red": true,
+    "green": true
+   },
+   "max_red_bottom": 0.10304806171596202,
+   "events": [
+    [
+     2,
+     "sort: concurrent=False"
+    ],
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     71,
+     "right: descend"
+    ],
+    [
+     92,
+     "right: close"
+    ],
+    [
+     108,
+     "right: lift"
+    ],
+    [
+     132,
+     "right: picked red gripper=0.196 ok=True"
+    ],
+    [
+     132,
+     "left: pregrasp"
+    ],
+    [
+     213,
+     "left: descend"
+    ],
+    [
+     234,
+     "left: close"
+    ],
+    [
+     250,
+     "left: lift"
+    ],
+    [
+     274,
+     "left: picked green gripper=0.180 ok=True"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.07,
+    "green": 0.08
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.1956743746995926,
+    0.18042181432247162
+   ],
+   "attempts": {
+    "right": 1,
+    "left": 1
+   },
+   "final": {
+    "red": [
+     0.2542,
+     -0.4789,
+     0.015
+    ],
+    "green": [
+     0.2541,
+     -0.1229,
+     0.015
+    ]
+   },
+   "category": "success",
+   "arm_proximity": {
+    "seed": 100123,
+    "success_tracker": true,
+    "steps_tracker": 364,
+    "min_dist_m": 0.056972,
+    "min_dist_is_lower_bound": true,
+    "min_hull_m": 0.056972,
+    "min_box_m": 0.09892,
+    "min_surface_m": null,
+    "n_steps_lt1cm": 0,
+    "n_steps_lt3mm": 0,
+    "n_steps_interpenetration": 0,
+    "n_steps_box_overlap": 0,
+    "n_steps_hull_overlap": 0,
+    "n_surface_evals": 0,
+    "first_lt1cm_step": null,
+    "close_pairs": {},
+    "prox_time_s": 2.29,
+    "eval_seed": 100123,
+    "eval_success": true,
+    "eval_steps": 364
+   }
+  },
+  {
+   "seed": 100124,
+   "success": true,
+   "steps": 217,
+   "wall": 3.6493475437164307,
+   "ever_grasp": {
+    "red": true,
+    "green": true
+   },
+   "max_red_bottom": 0.1013656041076626,
+   "events": [
+    [
+     2,
+     "sort: concurrent=True"
+    ],
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     2,
+     "left: pregrasp"
+    ],
+    [
+     69,
+     "right: descend"
+    ],
+    [
+     84,
+     "left: descend"
+    ],
+    [
+     90,
+     "right: close"
+    ],
+    [
+     98,
+     "left: close"
+    ],
+    [
+     106,
+     "right: lift"
+    ],
+    [
+     114,
+     "left: lift"
+    ],
+    [
+     130,
+     "right: picked red gripper=0.182 ok=True"
+    ],
+    [
+     138,
+     "left: picked green gripper=0.182 ok=True"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.06,
+    "green": 0.08
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.1816287785768509,
+    0.18232552707195282
+   ],
+   "attempts": {
+    "right": 1,
+    "left": 1
+   },
+   "final": {
+    "red": [
+     0.2523,
+     -0.479,
+     0.015
+    ],
+    "green": [
+     0.2539,
+     -0.1212,
+     0.015
+    ]
+   },
+   "category": "success",
+   "arm_proximity": {
+    "seed": 100124,
+    "success_tracker": true,
+    "steps_tracker": 217,
+    "min_dist_m": 8.8e-05,
+    "min_dist_is_lower_bound": false,
+    "min_hull_m": -0.006661,
+    "min_box_m": 0.049792,
+    "min_surface_m": 8.8e-05,
+    "n_steps_lt1cm": 54,
+    "n_steps_lt3mm": 37,
+    "n_steps_interpenetration": 29,
+    "n_steps_box_overlap": 0,
+    "n_steps_hull_overlap": 35,
+    "n_surface_evals": 73,
+    "first_lt1cm_step": 65,
+    "close_pairs": {
+     "left/gripper_link|right/gripper_link": 37,
+     "left/gripper_link|right/moving_jaw_so101_v1_link": 17
+    },
+    "prox_time_s": 3.65,
+    "eval_seed": 100124,
+    "eval_success": true,
+    "eval_steps": 217
+   }
+  },
+  {
+   "seed": 100125,
+   "success": true,
+   "steps": 363,
+   "wall": 2.596531867980957,
+   "ever_grasp": {
+    "red": true,
+    "green": true
+   },
+   "max_red_bottom": 0.10297515167042207,
+   "events": [
+    [
+     2,
+     "sort: concurrent=False"
+    ],
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     84,
+     "right: descend"
+    ],
+    [
+     105,
+     "right: close"
+    ],
+    [
+     121,
+     "right: lift"
+    ],
+    [
+     145,
+     "right: picked red gripper=0.185 ok=True"
+    ],
+    [
+     145,
+     "left: pregrasp"
+    ],
+    [
+     227,
+     "left: descend"
+    ],
+    [
+     233,
+     "left: close"
+    ],
+    [
+     249,
+     "left: lift"
+    ],
+    [
+     274,
+     "left: picked green gripper=0.215 ok=True"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.08,
+    "green": 0.07
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.18466752767562866,
+    0.21459877490997314
+   ],
+   "attempts": {
+    "right": 1,
+    "left": 1
+   },
+   "final": {
+    "red": [
+     0.2519,
+     -0.4764,
+     0.015
+    ],
+    "green": [
+     0.2544,
+     -0.121,
+     0.015
+    ]
+   },
+   "category": "success",
+   "arm_proximity": {
+    "seed": 100125,
+    "success_tracker": true,
+    "steps_tracker": 363,
+    "min_dist_m": 0.067022,
+    "min_dist_is_lower_bound": true,
+    "min_hull_m": 0.067022,
+    "min_box_m": 0.135831,
+    "min_surface_m": null,
+    "n_steps_lt1cm": 0,
+    "n_steps_lt3mm": 0,
+    "n_steps_interpenetration": 0,
+    "n_steps_box_overlap": 0,
+    "n_steps_hull_overlap": 0,
+    "n_surface_evals": 0,
+    "first_lt1cm_step": null,
+    "close_pairs": {},
+    "prox_time_s": 2.6,
+    "eval_seed": 100125,
+    "eval_success": true,
+    "eval_steps": 363
+   }
+  },
+  {
+   "seed": 100126,
+   "success": true,
+   "steps": 361,
+   "wall": 3.0334596633911133,
+   "ever_grasp": {
+    "red": true,
+    "green": true
+   },
+   "max_red_bottom": 0.11259953599304508,
+   "events": [
+    [
+     2,
+     "sort: concurrent=False"
+    ],
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     84,
+     "right: descend"
+    ],
+    [
+     98,
+     "right: close"
+    ],
+    [
+     114,
+     "right: lift"
+    ],
+    [
+     139,
+     "right: picked red gripper=0.247 ok=True"
+    ],
+    [
+     139,
+     "left: pregrasp"
+    ],
+    [
+     221,
+     "left: descend"
+    ],
+    [
+     227,
+     "left: close"
+    ],
+    [
+     243,
+     "left: lift"
+    ],
+    [
+     267,
+     "left: picked green gripper=0.180 ok=True"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.07,
+    "green": 0.08
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.24719840288162231,
+    0.18012909591197968
+   ],
+   "attempts": {
+    "right": 1,
+    "left": 1
+   },
+   "final": {
+    "red": [
+     0.255,
+     -0.4799,
+     0.015
+    ],
+    "green": [
+     0.2514,
+     -0.1197,
+     0.015
+    ]
+   },
+   "category": "success",
+   "arm_proximity": {
+    "seed": 100126,
+    "success_tracker": true,
+    "steps_tracker": 361,
+    "min_dist_m": 0.047132,
+    "min_dist_is_lower_bound": true,
+    "min_hull_m": 0.047132,
+    "min_box_m": 0.04961,
+    "min_surface_m": null,
+    "n_steps_lt1cm": 0,
+    "n_steps_lt3mm": 0,
+    "n_steps_interpenetration": 0,
+    "n_steps_box_overlap": 0,
+    "n_steps_hull_overlap": 0,
+    "n_surface_evals": 0,
+    "first_lt1cm_step": null,
+    "close_pairs": {},
+    "prox_time_s": 3.03,
+    "eval_seed": 100126,
+    "eval_success": true,
+    "eval_steps": 361
+   }
+  },
+  {
+   "seed": 100127,
+   "success": true,
+   "steps": 373,
+   "wall": 2.6090087890625,
+   "ever_grasp": {
+    "red": true,
+    "green": true
+   },
+   "max_red_bottom": 0.10163624201163912,
+   "events": [
+    [
+     2,
+     "sort: concurrent=False"
+    ],
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     70,
+     "right: descend"
+    ],
+    [
+     91,
+     "right: close"
+    ],
+    [
+     107,
+     "right: lift"
+    ],
+    [
+     131,
+     "right: picked red gripper=0.194 ok=True"
+    ],
+    [
+     131,
+     "left: pregrasp"
+    ],
+    [
+     213,
+     "left: descend"
+    ],
+    [
+     234,
+     "left: close"
+    ],
+    [
+     250,
+     "left: lift"
+    ],
+    [
+     275,
+     "left: picked green gripper=0.244 ok=True"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.06,
+    "green": 0.07
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.19354590773582458,
+    0.2435649037361145
+   ],
+   "attempts": {
+    "right": 1,
+    "left": 1
+   },
+   "final": {
+    "red": [
+     0.2539,
+     -0.4798,
+     0.015
+    ],
+    "green": [
+     0.2531,
+     -0.1162,
+     0.015
+    ]
+   },
+   "category": "success",
+   "arm_proximity": {
+    "seed": 100127,
+    "success_tracker": true,
+    "steps_tracker": 373,
+    "min_dist_m": 0.060591,
+    "min_dist_is_lower_bound": true,
+    "min_hull_m": 0.060591,
+    "min_box_m": 0.097712,
+    "min_surface_m": null,
+    "n_steps_lt1cm": 0,
+    "n_steps_lt3mm": 0,
+    "n_steps_interpenetration": 0,
+    "n_steps_box_overlap": 0,
+    "n_steps_hull_overlap": 0,
+    "n_surface_evals": 0,
+    "first_lt1cm_step": null,
+    "close_pairs": {},
+    "prox_time_s": 2.61,
+    "eval_seed": 100127,
+    "eval_success": true,
+    "eval_steps": 373
+   }
+  },
+  {
+   "seed": 100128,
+   "success": true,
+   "steps": 338,
+   "wall": 2.2037665843963623,
+   "ever_grasp": {
+    "red": true,
+    "green": true
+   },
+   "max_red_bottom": 0.10010414298970201,
+   "events": [
+    [
+     2,
+     "sort: concurrent=False"
+    ],
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     63,
+     "right: descend"
+    ],
+    [
+     84,
+     "right: close"
+    ],
+    [
+     100,
+     "right: lift"
+    ],
+    [
+     124,
+     "right: picked red gripper=0.180 ok=True"
+    ],
+    [
+     124,
+     "left: pregrasp"
+    ],
+    [
+     206,
+     "left: descend"
+    ],
+    [
+     220,
+     "left: close"
+    ],
+    [
+     236,
+     "left: lift"
+    ],
+    [
+     260,
+     "left: picked green gripper=0.197 ok=True"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.07,
+    "green": 0.09
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.1804366558790207,
+    0.19742421805858612
+   ],
+   "attempts": {
+    "right": 1,
+    "left": 1
+   },
+   "final": {
+    "red": [
+     0.2523,
+     -0.4773,
+     0.015
+    ],
+    "green": [
+     0.2541,
+     -0.1213,
+     0.015
+    ]
+   },
+   "category": "success",
+   "arm_proximity": {
+    "seed": 100128,
+    "success_tracker": true,
+    "steps_tracker": 338,
+    "min_dist_m": 0.08197,
+    "min_dist_is_lower_bound": true,
+    "min_hull_m": 0.08197,
+    "min_box_m": 0.141114,
+    "min_surface_m": null,
+    "n_steps_lt1cm": 0,
+    "n_steps_lt3mm": 0,
+    "n_steps_interpenetration": 0,
+    "n_steps_box_overlap": 0,
+    "n_steps_hull_overlap": 0,
+    "n_surface_evals": 0,
+    "first_lt1cm_step": null,
+    "close_pairs": {},
+    "prox_time_s": 2.2,
+    "eval_seed": 100128,
+    "eval_success": true,
+    "eval_steps": 338
+   }
+  },
+  {
+   "seed": 100129,
+   "success": true,
+   "steps": 348,
+   "wall": 2.7682905197143555,
+   "ever_grasp": {
+    "red": true,
+    "green": true
+   },
+   "max_red_bottom": 0.10249737638309442,
+   "events": [
+    [
+     2,
+     "sort: concurrent=False"
+    ],
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     80,
+     "right: descend"
+    ],
+    [
+     97,
+     "right: close"
+    ],
+    [
+     113,
+     "right: lift"
+    ],
+    [
+     137,
+     "right: picked red gripper=0.184 ok=True"
+    ],
+    [
+     137,
+     "left: pregrasp"
+    ],
+    [
+     219,
+     "left: descend"
+    ],
+    [
+     225,
+     "left: close"
+    ],
+    [
+     241,
+     "left: lift"
+    ],
+    [
+     265,
+     "left: picked green gripper=0.176 ok=True"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.08,
+    "green": 0.06
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.1844041496515274,
+    0.17618624866008759
+   ],
+   "attempts": {
+    "right": 1,
+    "left": 1
+   },
+   "final": {
+    "red": [
+     0.2536,
+     -0.4799,
+     0.015
+    ],
+    "green": [
+     0.2532,
+     -0.122,
+     0.015
+    ]
+   },
+   "category": "success",
+   "arm_proximity": {
+    "seed": 100129,
+    "success_tracker": true,
+    "steps_tracker": 348,
+    "min_dist_m": 0.058118,
+    "min_dist_is_lower_bound": true,
+    "min_hull_m": 0.058118,
+    "min_box_m": 0.101286,
+    "min_surface_m": null,
+    "n_steps_lt1cm": 0,
+    "n_steps_lt3mm": 0,
+    "n_steps_interpenetration": 0,
+    "n_steps_box_overlap": 0,
+    "n_steps_hull_overlap": 0,
+    "n_surface_evals": 0,
+    "first_lt1cm_step": null,
+    "close_pairs": {},
+    "prox_time_s": 2.77,
+    "eval_seed": 100129,
+    "eval_success": true,
+    "eval_steps": 348
+   }
+  },
+  {
+   "seed": 100130,
+   "success": true,
+   "steps": 354,
+   "wall": 2.858750581741333,
+   "ever_grasp": {
+    "red": true,
+    "green": true
+   },
+   "max_red_bottom": 0.10266278250204121,
+   "events": [
+    [
+     2,
+     "sort: concurrent=False"
+    ],
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     74,
+     "right: descend"
+    ],
+    [
+     95,
+     "right: close"
+    ],
+    [
+     111,
+     "right: lift"
+    ],
+    [
+     135,
+     "right: picked red gripper=0.186 ok=True"
+    ],
+    [
+     135,
+     "left: pregrasp"
+    ],
+    [
+     217,
+     "left: descend"
+    ],
+    [
+     223,
+     "left: close"
+    ],
+    [
+     239,
+     "left: lift"
+    ],
+    [
+     264,
+     "left: picked green gripper=0.220 ok=True"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.06,
+    "green": 0.06
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.18584810197353363,
+    0.22046171128749847
+   ],
+   "attempts": {
+    "right": 1,
+    "left": 1
+   },
+   "final": {
+    "red": [
+     0.2546,
+     -0.478,
+     0.015
+    ],
+    "green": [
+     0.2551,
+     -0.1198,
+     0.015
+    ]
+   },
+   "category": "success",
+   "arm_proximity": {
+    "seed": 100130,
+    "success_tracker": true,
+    "steps_tracker": 354,
+    "min_dist_m": 0.032289,
+    "min_dist_is_lower_bound": true,
+    "min_hull_m": 0.032289,
+    "min_box_m": 0.105464,
+    "min_surface_m": null,
+    "n_steps_lt1cm": 0,
+    "n_steps_lt3mm": 0,
+    "n_steps_interpenetration": 0,
+    "n_steps_box_overlap": 0,
+    "n_steps_hull_overlap": 0,
+    "n_surface_evals": 0,
+    "first_lt1cm_step": null,
+    "close_pairs": {},
+    "prox_time_s": 2.86,
+    "eval_seed": 100130,
+    "eval_success": true,
+    "eval_steps": 354
+   }
+  },
+  {
+   "seed": 100131,
+   "success": true,
+   "steps": 206,
+   "wall": 3.668055295944214,
+   "ever_grasp": {
+    "red": true,
+    "green": true
+   },
+   "max_red_bottom": 0.10181776756006071,
+   "events": [
+    [
+     2,
+     "sort: concurrent=True"
+    ],
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     2,
+     "left: pregrasp"
+    ],
+    [
+     63,
+     "right: descend"
+    ],
+    [
+     65,
+     "left: descend"
+    ],
+    [
+     84,
+     "right: close"
+    ],
+    [
+     86,
+     "left: close"
+    ],
+    [
+     100,
+     "right: lift"
+    ],
+    [
+     102,
+     "left: lift"
+    ],
+    [
+     124,
+     "right: picked red gripper=0.190 ok=True"
+    ],
+    [
+     126,
+     "left: picked green gripper=0.182 ok=True"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.06,
+    "green": 0.07
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.18953731656074524,
+    0.18167488276958466
+   ],
+   "attempts": {
+    "right": 1,
+    "left": 1
+   },
+   "final": {
+    "red": [
+     0.2541,
+     -0.4785,
+     0.015
+    ],
+    "green": [
+     0.2538,
+     -0.1229,
+     0.015
+    ]
+   },
+   "category": "success",
+   "arm_proximity": {
+    "seed": 100131,
+    "success_tracker": true,
+    "steps_tracker": 206,
+    "min_dist_m": 0.009025,
+    "min_dist_is_lower_bound": false,
+    "min_hull_m": -0.007776,
+    "min_box_m": 0.018621,
+    "min_surface_m": 0.009025,
+    "n_steps_lt1cm": 6,
+    "n_steps_lt3mm": 0,
+    "n_steps_interpenetration": 0,
+    "n_steps_box_overlap": 0,
+    "n_steps_hull_overlap": 62,
+    "n_surface_evals": 81,
+    "first_lt1cm_step": 108,
+    "close_pairs": {
+     "left/gripper_link|right/moving_jaw_so101_v1_link": 6
+    },
+    "prox_time_s": 3.67,
+    "eval_seed": 100131,
+    "eval_success": true,
+    "eval_steps": 206
+   }
+  },
+  {
+   "seed": 100132,
+   "success": true,
+   "steps": 332,
+   "wall": 2.1783697605133057,
+   "ever_grasp": {
+    "red": true,
+    "green": true
+   },
+   "max_red_bottom": 0.10204854869874547,
+   "events": [
+    [
+     2,
+     "sort: concurrent=False"
+    ],
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     64,
+     "right: descend"
+    ],
+    [
+     85,
+     "right: close"
+    ],
+    [
+     101,
+     "right: lift"
+    ],
+    [
+     125,
+     "right: picked red gripper=0.200 ok=True"
+    ],
+    [
+     125,
+     "left: pregrasp"
+    ],
+    [
+     190,
+     "left: descend"
+    ],
+    [
+     211,
+     "left: close"
+    ],
+    [
+     227,
+     "left: lift"
+    ],
+    [
+     251,
+     "left: picked green gripper=0.181 ok=True"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.06,
+    "green": 0.06
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.19988782703876495,
+    0.18078197538852692
+   ],
+   "attempts": {
+    "right": 1,
+    "left": 1
+   },
+   "final": {
+    "red": [
+     0.2542,
+     -0.4785,
+     0.015
+    ],
+    "green": [
+     0.2536,
+     -0.1232,
+     0.015
+    ]
+   },
+   "category": "success",
+   "arm_proximity": {
+    "seed": 100132,
+    "success_tracker": true,
+    "steps_tracker": 332,
+    "min_dist_m": 0.09711,
+    "min_dist_is_lower_bound": true,
+    "min_hull_m": 0.09711,
+    "min_box_m": 0.147196,
+    "min_surface_m": null,
+    "n_steps_lt1cm": 0,
+    "n_steps_lt3mm": 0,
+    "n_steps_interpenetration": 0,
+    "n_steps_box_overlap": 0,
+    "n_steps_hull_overlap": 0,
+    "n_surface_evals": 0,
+    "first_lt1cm_step": null,
+    "close_pairs": {},
+    "prox_time_s": 2.18,
+    "eval_seed": 100132,
+    "eval_success": true,
+    "eval_steps": 332
+   }
+  },
+  {
+   "seed": 100133,
+   "success": true,
+   "steps": 358,
+   "wall": 2.737833023071289,
+   "ever_grasp": {
+    "red": true,
+    "green": true
+   },
+   "max_red_bottom": 0.11328793509141158,
+   "events": [
+    [
+     2,
+     "sort: concurrent=False"
+    ],
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     84,
+     "right: descend"
+    ],
+    [
+     98,
+     "right: close"
+    ],
+    [
+     114,
+     "right: lift"
+    ],
+    [
+     139,
+     "right: picked red gripper=0.254 ok=True"
+    ],
+    [
+     139,
+     "left: pregrasp"
+    ],
+    [
+     208,
+     "left: descend"
+    ],
+    [
+     229,
+     "left: close"
+    ],
+    [
+     245,
+     "left: lift"
+    ],
+    [
+     269,
+     "left: picked green gripper=0.202 ok=True"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.06,
+    "green": 0.06
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.2539199888706207,
+    0.2023787945508957
+   ],
+   "attempts": {
+    "right": 1,
+    "left": 1
+   },
+   "final": {
+    "red": [
+     0.2542,
+     -0.4788,
+     0.015
+    ],
+    "green": [
+     0.254,
+     -0.1213,
+     0.015
+    ]
+   },
+   "category": "success",
+   "arm_proximity": {
+    "seed": 100133,
+    "success_tracker": true,
+    "steps_tracker": 358,
+    "min_dist_m": 0.03955,
+    "min_dist_is_lower_bound": true,
+    "min_hull_m": 0.03955,
+    "min_box_m": 0.111859,
+    "min_surface_m": null,
+    "n_steps_lt1cm": 0,
+    "n_steps_lt3mm": 0,
+    "n_steps_interpenetration": 0,
+    "n_steps_box_overlap": 0,
+    "n_steps_hull_overlap": 0,
+    "n_surface_evals": 0,
+    "first_lt1cm_step": null,
+    "close_pairs": {},
+    "prox_time_s": 2.74,
+    "eval_seed": 100133,
+    "eval_success": true,
+    "eval_steps": 358
+   }
+  },
+  {
+   "seed": 100134,
+   "success": true,
+   "steps": 347,
+   "wall": 2.217341661453247,
+   "ever_grasp": {
+    "red": true,
+    "green": true
+   },
+   "max_red_bottom": 0.10280465057247389,
+   "events": [
+    [
+     2,
+     "sort: concurrent=False"
+    ],
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     69,
+     "right: descend"
+    ],
+    [
+     90,
+     "right: close"
+    ],
+    [
+     106,
+     "right: lift"
+    ],
+    [
+     130,
+     "right: picked red gripper=0.196 ok=True"
+    ],
+    [
+     130,
+     "left: pregrasp"
+    ],
+    [
+     200,
+     "left: descend"
+    ],
+    [
+     221,
+     "left: close"
+    ],
+    [
+     237,
+     "left: lift"
+    ],
+    [
+     261,
+     "left: picked green gripper=0.180 ok=True"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.05,
+    "green": 0.06
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.1960471123456955,
+    0.17993208765983582
+   ],
+   "attempts": {
+    "right": 1,
+    "left": 1
+   },
+   "final": {
+    "red": [
+     0.2544,
+     -0.4792,
+     0.015
+    ],
+    "green": [
+     0.2538,
+     -0.1233,
+     0.015
+    ]
+   },
+   "category": "success",
+   "arm_proximity": {
+    "seed": 100134,
+    "success_tracker": true,
+    "steps_tracker": 347,
+    "min_dist_m": 0.071167,
+    "min_dist_is_lower_bound": true,
+    "min_hull_m": 0.071167,
+    "min_box_m": 0.128138,
+    "min_surface_m": null,
+    "n_steps_lt1cm": 0,
+    "n_steps_lt3mm": 0,
+    "n_steps_interpenetration": 0,
+    "n_steps_box_overlap": 0,
+    "n_steps_hull_overlap": 0,
+    "n_surface_evals": 0,
+    "first_lt1cm_step": null,
+    "close_pairs": {},
+    "prox_time_s": 2.22,
+    "eval_seed": 100134,
+    "eval_success": true,
+    "eval_steps": 347
+   }
+  },
+  {
+   "seed": 100135,
+   "success": true,
+   "steps": 366,
+   "wall": 2.260765314102173,
+   "ever_grasp": {
+    "red": true,
+    "green": true
+   },
+   "max_red_bottom": 0.11171042801751845,
+   "events": [
+    [
+     2,
+     "sort: concurrent=False"
+    ],
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     84,
+     "right: descend"
+    ],
+    [
+     105,
+     "right: close"
+    ],
+    [
+     121,
+     "right: lift"
+    ],
+    [
+     146,
+     "right: picked red gripper=0.258 ok=True"
+    ],
+    [
+     146,
+     "left: pregrasp"
+    ],
+    [
+     209,
+     "left: descend"
+    ],
+    [
+     230,
+     "left: close"
+    ],
+    [
+     246,
+     "left: lift"
+    ],
+    [
+     270,
+     "left: picked green gripper=0.181 ok=True"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.08,
+    "green": 0.07
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.25769880414009094,
+    0.1811956763267517
+   ],
+   "attempts": {
+    "right": 1,
+    "left": 1
+   },
+   "final": {
+    "red": [
+     0.2535,
+     -0.4757,
+     0.015
+    ],
+    "green": [
+     0.2523,
+     -0.1191,
+     0.015
+    ]
+   },
+   "category": "success",
+   "arm_proximity": {
+    "seed": 100135,
+    "success_tracker": true,
+    "steps_tracker": 366,
+    "min_dist_m": 0.130205,
+    "min_dist_is_lower_bound": true,
+    "min_hull_m": 0.130205,
+    "min_box_m": 0.141613,
+    "min_surface_m": null,
+    "n_steps_lt1cm": 0,
+    "n_steps_lt3mm": 0,
+    "n_steps_interpenetration": 0,
+    "n_steps_box_overlap": 0,
+    "n_steps_hull_overlap": 0,
+    "n_surface_evals": 0,
+    "first_lt1cm_step": null,
+    "close_pairs": {},
+    "prox_time_s": 2.26,
+    "eval_seed": 100135,
+    "eval_success": true,
+    "eval_steps": 366
+   }
+  },
+  {
+   "seed": 100136,
+   "success": true,
+   "steps": 374,
+   "wall": 2.7127230167388916,
+   "ever_grasp": {
+    "red": true,
+    "green": true
+   },
+   "max_red_bottom": 0.1024205688860111,
+   "events": [
+    [
+     2,
+     "sort: concurrent=False"
+    ],
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     71,
+     "right: descend"
+    ],
+    [
+     92,
+     "right: close"
+    ],
+    [
+     108,
+     "right: lift"
+    ],
+    [
+     132,
+     "right: picked red gripper=0.186 ok=True"
+    ],
+    [
+     132,
+     "left: pregrasp"
+    ],
+    [
+     214,
+     "left: descend"
+    ],
+    [
+     235,
+     "left: close"
+    ],
+    [
+     251,
+     "left: lift"
+    ],
+    [
+     276,
+     "left: picked green gripper=0.239 ok=True"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.06,
+    "green": 0.08
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.1856042444705963,
+    0.238709956407547
+   ],
+   "attempts": {
+    "right": 1,
+    "left": 1
+   },
+   "final": {
+    "red": [
+     0.2543,
+     -0.4794,
+     0.015
+    ],
+    "green": [
+     0.2542,
+     -0.1175,
+     0.015
+    ]
+   },
+   "category": "success",
+   "arm_proximity": {
+    "seed": 100136,
+    "success_tracker": true,
+    "steps_tracker": 374,
+    "min_dist_m": 0.023257,
+    "min_dist_is_lower_bound": true,
+    "min_hull_m": 0.023257,
+    "min_box_m": 0.094588,
+    "min_surface_m": null,
+    "n_steps_lt1cm": 0,
+    "n_steps_lt3mm": 0,
+    "n_steps_interpenetration": 0,
+    "n_steps_box_overlap": 0,
+    "n_steps_hull_overlap": 0,
+    "n_surface_evals": 0,
+    "first_lt1cm_step": null,
+    "close_pairs": {},
+    "prox_time_s": 2.71,
+    "eval_seed": 100136,
+    "eval_success": true,
+    "eval_steps": 374
+   }
+  },
+  {
+   "seed": 100137,
+   "success": true,
+   "steps": 348,
+   "wall": 2.4976940155029297,
+   "ever_grasp": {
+    "red": true,
+    "green": true
+   },
+   "max_red_bottom": 0.10352750021032636,
+   "events": [
+    [
+     2,
+     "sort: concurrent=False"
+    ],
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     79,
+     "right: descend"
+    ],
+    [
+     96,
+     "right: close"
+    ],
+    [
+     112,
+     "right: lift"
+    ],
+    [
+     136,
+     "right: picked red gripper=0.189 ok=True"
+    ],
+    [
+     136,
+     "left: pregrasp"
+    ],
+    [
+     218,
+     "left: descend"
+    ],
+    [
+     224,
+     "left: close"
+    ],
+    [
+     240,
+     "left: lift"
+    ],
+    [
+     264,
+     "left: picked green gripper=0.187 ok=True"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.07,
+    "green": 0.06
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.18850117921829224,
+    0.18733619153499603
+   ],
+   "attempts": {
+    "right": 1,
+    "left": 1
+   },
+   "final": {
+    "red": [
+     0.254,
+     -0.4786,
+     0.015
+    ],
+    "green": [
+     0.2567,
+     -0.1218,
+     0.015
+    ]
+   },
+   "category": "success",
+   "arm_proximity": {
+    "seed": 100137,
+    "success_tracker": true,
+    "steps_tracker": 348,
+    "min_dist_m": 0.070789,
+    "min_dist_is_lower_bound": true,
+    "min_hull_m": 0.070789,
+    "min_box_m": 0.097021,
+    "min_surface_m": null,
+    "n_steps_lt1cm": 0,
+    "n_steps_lt3mm": 0,
+    "n_steps_interpenetration": 0,
+    "n_steps_box_overlap": 0,
+    "n_steps_hull_overlap": 0,
+    "n_surface_evals": 0,
+    "first_lt1cm_step": null,
+    "close_pairs": {},
+    "prox_time_s": 2.5,
+    "eval_seed": 100137,
+    "eval_success": true,
+    "eval_steps": 348
+   }
+  },
+  {
+   "seed": 100138,
+   "success": true,
+   "steps": 371,
+   "wall": 2.7455942630767822,
+   "ever_grasp": {
+    "red": true,
+    "green": true
+   },
+   "max_red_bottom": 0.104373578588697,
+   "events": [
+    [
+     2,
+     "sort: concurrent=False"
+    ],
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     84,
+     "right: descend"
+    ],
+    [
+     98,
+     "right: close"
+    ],
+    [
+     114,
+     "right: lift"
+    ],
+    [
+     138,
+     "right: picked red gripper=0.181 ok=True"
+    ],
+    [
+     138,
+     "left: pregrasp"
+    ],
+    [
+     220,
+     "left: descend"
+    ],
+    [
+     231,
+     "left: close"
+    ],
+    [
+     247,
+     "left: lift"
+    ],
+    [
+     271,
+     "left: picked green gripper=0.178 ok=True"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.06,
+    "green": 0.06
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.1812468320131302,
+    0.17776528000831604
+   ],
+   "attempts": {
+    "right": 1,
+    "left": 1
+   },
+   "final": {
+    "red": [
+     0.2545,
+     -0.4769,
+     0.015
+    ],
+    "green": [
+     0.2512,
+     -0.1212,
+     0.015
+    ]
+   },
+   "category": "success",
+   "arm_proximity": {
+    "seed": 100138,
+    "success_tracker": true,
+    "steps_tracker": 371,
+    "min_dist_m": 0.085906,
+    "min_dist_is_lower_bound": true,
+    "min_hull_m": 0.085906,
+    "min_box_m": 0.124409,
+    "min_surface_m": null,
+    "n_steps_lt1cm": 0,
+    "n_steps_lt3mm": 0,
+    "n_steps_interpenetration": 0,
+    "n_steps_box_overlap": 0,
+    "n_steps_hull_overlap": 0,
+    "n_surface_evals": 0,
+    "first_lt1cm_step": null,
+    "close_pairs": {},
+    "prox_time_s": 2.75,
+    "eval_seed": 100138,
+    "eval_success": true,
+    "eval_steps": 371
+   }
+  },
+  {
+   "seed": 100139,
+   "success": true,
+   "steps": 356,
+   "wall": 2.868201732635498,
+   "ever_grasp": {
+    "red": true,
+    "green": true
+   },
+   "max_red_bottom": 0.11184206513408006,
+   "events": [
+    [
+     2,
+     "sort: concurrent=False"
+    ],
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     84,
+     "right: descend"
+    ],
+    [
+     95,
+     "right: close"
+    ],
+    [
+     111,
+     "right: lift"
+    ],
+    [
+     136,
+     "right: picked red gripper=0.241 ok=True"
+    ],
+    [
+     136,
+     "left: pregrasp"
+    ],
+    [
+     211,
+     "left: descend"
+    ],
+    [
+     232,
+     "left: close"
+    ],
+    [
+     248,
+     "left: lift"
+    ],
+    [
+     272,
+     "left: picked green gripper=0.203 ok=True"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.05,
+    "green": 0.07
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.2407311052083969,
+    0.20346130430698395
+   ],
+   "attempts": {
+    "right": 1,
+    "left": 1
+   },
+   "final": {
+    "red": [
+     0.2547,
+     -0.4784,
+     0.015
+    ],
+    "green": [
+     0.2541,
+     -0.1203,
+     0.015
+    ]
+   },
+   "category": "success",
+   "arm_proximity": {
+    "seed": 100139,
+    "success_tracker": true,
+    "steps_tracker": 356,
+    "min_dist_m": 0.071597,
+    "min_dist_is_lower_bound": true,
+    "min_hull_m": 0.071597,
+    "min_box_m": 0.08722,
+    "min_surface_m": null,
+    "n_steps_lt1cm": 0,
+    "n_steps_lt3mm": 0,
+    "n_steps_interpenetration": 0,
+    "n_steps_box_overlap": 0,
+    "n_steps_hull_overlap": 0,
+    "n_surface_evals": 0,
+    "first_lt1cm_step": null,
+    "close_pairs": {},
+    "prox_time_s": 2.87,
+    "eval_seed": 100139,
+    "eval_success": true,
+    "eval_steps": 356
+   }
+  },
+  {
+   "seed": 100140,
+   "success": true,
+   "steps": 380,
+   "wall": 2.7119252681732178,
+   "ever_grasp": {
+    "red": true,
+    "green": true
+   },
+   "max_red_bottom": 0.1047861299564202,
+   "events": [
+    [
+     2,
+     "sort: concurrent=False"
+    ],
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     77,
+     "right: descend"
+    ],
+    [
+     98,
+     "right: close"
+    ],
+    [
+     114,
+     "right: lift"
+    ],
+    [
+     138,
+     "right: picked red gripper=0.199 ok=True"
+    ],
+    [
+     138,
+     "left: pregrasp"
+    ],
+    [
+     220,
+     "left: descend"
+    ],
+    [
+     241,
+     "left: close"
+    ],
+    [
+     257,
+     "left: lift"
+    ],
+    [
+     282,
+     "left: picked green gripper=0.212 ok=True"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.08,
+    "green": 0.07
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.19903074204921722,
+    0.21247375011444092
+   ],
+   "attempts": {
+    "right": 1,
+    "left": 1
+   },
+   "final": {
+    "red": [
+     0.2541,
+     -0.4792,
+     0.015
+    ],
+    "green": [
+     0.2515,
+     -0.1171,
+     0.015
+    ]
+   },
+   "category": "success",
+   "arm_proximity": {
+    "seed": 100140,
+    "success_tracker": true,
+    "steps_tracker": 380,
+    "min_dist_m": 0.046637,
+    "min_dist_is_lower_bound": true,
+    "min_hull_m": 0.046637,
+    "min_box_m": 0.082213,
+    "min_surface_m": null,
+    "n_steps_lt1cm": 0,
+    "n_steps_lt3mm": 0,
+    "n_steps_interpenetration": 0,
+    "n_steps_box_overlap": 0,
+    "n_steps_hull_overlap": 0,
+    "n_surface_evals": 0,
+    "first_lt1cm_step": null,
+    "close_pairs": {},
+    "prox_time_s": 2.71,
+    "eval_seed": 100140,
+    "eval_success": true,
+    "eval_steps": 380
+   }
+  },
+  {
+   "seed": 100141,
+   "success": true,
+   "steps": 344,
+   "wall": 2.5607457160949707,
+   "ever_grasp": {
+    "red": true,
+    "green": true
+   },
+   "max_red_bottom": 0.10658461202763594,
+   "events": [
+    [
+     2,
+     "sort: concurrent=False"
+    ],
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     84,
+     "right: descend"
+    ],
+    [
+     90,
+     "right: close"
+    ],
+    [
+     106,
+     "right: lift"
+    ],
+    [
+     130,
+     "right: picked red gripper=0.184 ok=True"
+    ],
+    [
+     130,
+     "left: pregrasp"
+    ],
+    [
+     210,
+     "left: descend"
+    ],
+    [
+     227,
+     "left: close"
+    ],
+    [
+     243,
+     "left: lift"
+    ],
+    [
+     267,
+     "left: picked green gripper=0.184 ok=True"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.06,
+    "green": 0.06
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.18388201296329498,
+    0.18406829237937927
+   ],
+   "attempts": {
+    "right": 1,
+    "left": 1
+   },
+   "final": {
+    "red": [
+     0.2539,
+     -0.4785,
+     0.015
+    ],
+    "green": [
+     0.2539,
+     -0.1217,
+     0.015
+    ]
+   },
+   "category": "success",
+   "arm_proximity": {
+    "seed": 100141,
+    "success_tracker": true,
+    "steps_tracker": 344,
+    "min_dist_m": 0.1327,
+    "min_dist_is_lower_bound": true,
+    "min_hull_m": 0.1327,
+    "min_box_m": 0.15,
+    "min_surface_m": null,
+    "n_steps_lt1cm": 0,
+    "n_steps_lt3mm": 0,
+    "n_steps_interpenetration": 0,
+    "n_steps_box_overlap": 0,
+    "n_steps_hull_overlap": 0,
+    "n_surface_evals": 0,
+    "first_lt1cm_step": null,
+    "close_pairs": {},
+    "prox_time_s": 2.56,
+    "eval_seed": 100141,
+    "eval_success": true,
+    "eval_steps": 344
+   }
+  },
+  {
+   "seed": 100142,
+   "success": true,
+   "steps": 340,
+   "wall": 2.306891679763794,
+   "ever_grasp": {
+    "red": true,
+    "green": true
+   },
+   "max_red_bottom": 0.10435154191317714,
+   "events": [
+    [
+     2,
+     "sort: concurrent=False"
+    ],
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     84,
+     "right: descend"
+    ],
+    [
+     98,
+     "right: close"
+    ],
+    [
+     114,
+     "right: lift"
+    ],
+    [
+     138,
+     "right: picked red gripper=0.191 ok=True"
+    ],
+    [
+     138,
+     "left: pregrasp"
+    ],
+    [
+     195,
+     "left: descend"
+    ],
+    [
+     216,
+     "left: close"
+    ],
+    [
+     232,
+     "left: lift"
+    ],
+    [
+     256,
+     "left: picked green gripper=0.198 ok=True"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.05,
+    "green": 0.07
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.1906295120716095,
+    0.1980259269475937
+   ],
+   "attempts": {
+    "right": 1,
+    "left": 1
+   },
+   "final": {
+    "red": [
+     0.2531,
+     -0.4777,
+     0.015
+    ],
+    "green": [
+     0.2543,
+     -0.1226,
+     0.015
+    ]
+   },
+   "category": "success",
+   "arm_proximity": {
+    "seed": 100142,
+    "success_tracker": true,
+    "steps_tracker": 340,
+    "min_dist_m": 0.059856,
+    "min_dist_is_lower_bound": true,
+    "min_hull_m": 0.059856,
+    "min_box_m": 0.134873,
+    "min_surface_m": null,
+    "n_steps_lt1cm": 0,
+    "n_steps_lt3mm": 0,
+    "n_steps_interpenetration": 0,
+    "n_steps_box_overlap": 0,
+    "n_steps_hull_overlap": 0,
+    "n_surface_evals": 0,
+    "first_lt1cm_step": null,
+    "close_pairs": {},
+    "prox_time_s": 2.31,
+    "eval_seed": 100142,
+    "eval_success": true,
+    "eval_steps": 340
+   }
+  },
+  {
+   "seed": 100143,
+   "success": true,
+   "steps": 350,
+   "wall": 2.3005905151367188,
+   "ever_grasp": {
+    "red": true,
+    "green": true
+   },
+   "max_red_bottom": 0.10271689120494817,
+   "events": [
+    [
+     2,
+     "sort: concurrent=False"
+    ],
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     81,
+     "right: descend"
+    ],
+    [
+     98,
+     "right: close"
+    ],
+    [
+     114,
+     "right: lift"
+    ],
+    [
+     138,
+     "right: picked red gripper=0.179 ok=True"
+    ],
+    [
+     138,
+     "left: pregrasp"
+    ],
+    [
+     203,
+     "left: descend"
+    ],
+    [
+     224,
+     "left: close"
+    ],
+    [
+     240,
+     "left: lift"
+    ],
+    [
+     264,
+     "left: picked green gripper=0.187 ok=True"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.05,
+    "green": 0.06
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.17949934303760529,
+    0.18733195960521698
+   ],
+   "attempts": {
+    "right": 1,
+    "left": 1
+   },
+   "final": {
+    "red": [
+     0.253,
+     -0.4773,
+     0.015
+    ],
+    "green": [
+     0.2543,
+     -0.1222,
+     0.015
+    ]
+   },
+   "category": "success",
+   "arm_proximity": {
+    "seed": 100143,
+    "success_tracker": true,
+    "steps_tracker": 350,
+    "min_dist_m": 0.055602,
+    "min_dist_is_lower_bound": true,
+    "min_hull_m": 0.055602,
+    "min_box_m": 0.12464,
+    "min_surface_m": null,
+    "n_steps_lt1cm": 0,
+    "n_steps_lt3mm": 0,
+    "n_steps_interpenetration": 0,
+    "n_steps_box_overlap": 0,
+    "n_steps_hull_overlap": 0,
+    "n_surface_evals": 0,
+    "first_lt1cm_step": null,
+    "close_pairs": {},
+    "prox_time_s": 2.3,
+    "eval_seed": 100143,
+    "eval_success": true,
+    "eval_steps": 350
+   }
+  },
+  {
+   "seed": 100144,
+   "success": true,
+   "steps": 350,
+   "wall": 2.29284405708313,
+   "ever_grasp": {
+    "red": true,
+    "green": true
+   },
+   "max_red_bottom": 0.10330056826290848,
+   "events": [
+    [
+     2,
+     "sort: concurrent=False"
+    ],
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     72,
+     "right: descend"
+    ],
+    [
+     93,
+     "right: close"
+    ],
+    [
+     109,
+     "right: lift"
+    ],
+    [
+     133,
+     "right: picked red gripper=0.194 ok=True"
+    ],
+    [
+     133,
+     "left: pregrasp"
+    ],
+    [
+     215,
+     "left: descend"
+    ],
+    [
+     229,
+     "left: close"
+    ],
+    [
+     245,
+     "left: lift"
+    ],
+    [
+     269,
+     "left: picked green gripper=0.187 ok=True"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.07,
+    "green": 0.07
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.19425255060195923,
+    0.18682055175304413
+   ],
+   "attempts": {
+    "right": 1,
+    "left": 1
+   },
+   "final": {
+    "red": [
+     0.2542,
+     -0.4789,
+     0.015
+    ],
+    "green": [
+     0.2545,
+     -0.1211,
+     0.015
+    ]
+   },
+   "category": "success",
+   "arm_proximity": {
+    "seed": 100144,
+    "success_tracker": true,
+    "steps_tracker": 350,
+    "min_dist_m": 0.097085,
+    "min_dist_is_lower_bound": true,
+    "min_hull_m": 0.097085,
+    "min_box_m": 0.149184,
+    "min_surface_m": null,
+    "n_steps_lt1cm": 0,
+    "n_steps_lt3mm": 0,
+    "n_steps_interpenetration": 0,
+    "n_steps_box_overlap": 0,
+    "n_steps_hull_overlap": 0,
+    "n_surface_evals": 0,
+    "first_lt1cm_step": null,
+    "close_pairs": {},
+    "prox_time_s": 2.29,
+    "eval_seed": 100144,
+    "eval_success": true,
+    "eval_steps": 350
+   }
+  },
+  {
+   "seed": 100145,
+   "success": true,
+   "steps": 345,
+   "wall": 2.494814157485962,
+   "ever_grasp": {
+    "red": true,
+    "green": true
+   },
+   "max_red_bottom": 0.10087595224118538,
+   "events": [
+    [
+     2,
+     "sort: concurrent=False"
+    ],
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     64,
+     "right: descend"
+    ],
+    [
+     85,
+     "right: close"
+    ],
+    [
+     101,
+     "right: lift"
+    ],
+    [
+     125,
+     "right: picked red gripper=0.182 ok=True"
+    ],
+    [
+     125,
+     "left: pregrasp"
+    ],
+    [
+     205,
+     "left: descend"
+    ],
+    [
+     222,
+     "left: close"
+    ],
+    [
+     238,
+     "left: lift"
+    ],
+    [
+     262,
+     "left: picked green gripper=0.195 ok=True"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.07,
+    "green": 0.07
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.18167375028133392,
+    0.19514811038970947
+   ],
+   "attempts": {
+    "right": 1,
+    "left": 1
+   },
+   "final": {
+    "red": [
+     0.2541,
+     -0.4765,
+     0.015
+    ],
+    "green": [
+     0.2545,
+     -0.1192,
+     0.015
+    ]
+   },
+   "category": "success",
+   "arm_proximity": {
+    "seed": 100145,
+    "success_tracker": true,
+    "steps_tracker": 345,
+    "min_dist_m": 0.068744,
+    "min_dist_is_lower_bound": true,
+    "min_hull_m": 0.068744,
+    "min_box_m": 0.072608,
+    "min_surface_m": null,
+    "n_steps_lt1cm": 0,
+    "n_steps_lt3mm": 0,
+    "n_steps_interpenetration": 0,
+    "n_steps_box_overlap": 0,
+    "n_steps_hull_overlap": 0,
+    "n_surface_evals": 0,
+    "first_lt1cm_step": null,
+    "close_pairs": {},
+    "prox_time_s": 2.49,
+    "eval_seed": 100145,
+    "eval_success": true,
+    "eval_steps": 345
+   }
+  },
+  {
+   "seed": 100146,
+   "success": true,
+   "steps": 353,
+   "wall": 2.5319125652313232,
+   "ever_grasp": {
+    "red": true,
+    "green": true
+   },
+   "max_red_bottom": 0.10457746015470201,
+   "events": [
+    [
+     2,
+     "sort: concurrent=False"
+    ],
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     81,
+     "right: descend"
+    ],
+    [
+     98,
+     "right: close"
+    ],
+    [
+     114,
+     "right: lift"
+    ],
+    [
+     138,
+     "right: picked red gripper=0.184 ok=True"
+    ],
+    [
+     138,
+     "left: pregrasp"
+    ],
+    [
+     220,
+     "left: descend"
+    ],
+    [
+     226,
+     "left: close"
+    ],
+    [
+     242,
+     "left: lift"
+    ],
+    [
+     266,
+     "left: picked green gripper=0.203 ok=True"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.08,
+    "green": 0.08
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.1839260309934616,
+    0.20312173664569855
+   ],
+   "attempts": {
+    "right": 1,
+    "left": 1
+   },
+   "final": {
+    "red": [
+     0.254,
+     -0.4787,
+     0.015
+    ],
+    "green": [
+     0.254,
+     -0.1213,
+     0.015
+    ]
+   },
+   "category": "success",
+   "arm_proximity": {
+    "seed": 100146,
+    "success_tracker": true,
+    "steps_tracker": 353,
+    "min_dist_m": 0.088056,
+    "min_dist_is_lower_bound": true,
+    "min_hull_m": 0.088056,
+    "min_box_m": 0.15,
+    "min_surface_m": null,
+    "n_steps_lt1cm": 0,
+    "n_steps_lt3mm": 0,
+    "n_steps_interpenetration": 0,
+    "n_steps_box_overlap": 0,
+    "n_steps_hull_overlap": 0,
+    "n_surface_evals": 0,
+    "first_lt1cm_step": null,
+    "close_pairs": {},
+    "prox_time_s": 2.53,
+    "eval_seed": 100146,
+    "eval_success": true,
+    "eval_steps": 353
+   }
+  },
+  {
+   "seed": 100147,
+   "success": true,
+   "steps": 349,
+   "wall": 3.741912364959717,
+   "ever_grasp": {
+    "red": true,
+    "green": true
+   },
+   "max_red_bottom": 0.1021788280201916,
+   "events": [
+    [
+     2,
+     "sort: concurrent=False"
+    ],
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     70,
+     "right: descend"
+    ],
+    [
+     91,
+     "right: close"
+    ],
+    [
+     107,
+     "right: lift"
+    ],
+    [
+     131,
+     "right: picked red gripper=0.189 ok=True"
+    ],
+    [
+     131,
+     "left: pregrasp"
+    ],
+    [
+     213,
+     "left: descend"
+    ],
+    [
+     219,
+     "left: close"
+    ],
+    [
+     235,
+     "left: lift"
+    ],
+    [
+     259,
+     "left: picked green gripper=0.259 ok=True"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.09,
+    "green": 0.06
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.18893082439899445,
+    0.25900718569755554
+   ],
+   "attempts": {
+    "right": 1,
+    "left": 1
+   },
+   "final": {
+    "red": [
+     0.2534,
+     -0.4802,
+     0.015
+    ],
+    "green": [
+     0.2589,
+     -0.127,
+     0.015
+    ]
+   },
+   "category": "success",
+   "arm_proximity": {
+    "seed": 100147,
+    "success_tracker": true,
+    "steps_tracker": 349,
+    "min_dist_m": 0.000125,
+    "min_dist_is_lower_bound": false,
+    "min_hull_m": -0.00544,
+    "min_box_m": 0.066227,
+    "min_surface_m": 0.000125,
+    "n_steps_lt1cm": 39,
+    "n_steps_lt3mm": 27,
+    "n_steps_interpenetration": 15,
+    "n_steps_box_overlap": 0,
+    "n_steps_hull_overlap": 4,
+    "n_surface_evals": 58,
+    "first_lt1cm_step": 195,
+    "close_pairs": {
+     "left/gripper_link|right/wrist_link": 32,
+     "left/gripper_link|right/gripper_link": 7
+    },
+    "prox_time_s": 3.74,
+    "eval_seed": 100147,
+    "eval_success": true,
+    "eval_steps": 349
+   }
+  },
+  {
+   "seed": 100148,
+   "success": true,
+   "steps": 343,
+   "wall": 2.1572391986846924,
+   "ever_grasp": {
+    "red": true,
+    "green": true
+   },
+   "max_red_bottom": 0.10261046240174339,
+   "events": [
+    [
+     2,
+     "sort: concurrent=False"
+    ],
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     67,
+     "right: descend"
+    ],
+    [
+     88,
+     "right: close"
+    ],
+    [
+     104,
+     "right: lift"
+    ],
+    [
+     128,
+     "right: picked red gripper=0.193 ok=True"
+    ],
+    [
+     128,
+     "left: pregrasp"
+    ],
+    [
+     196,
+     "left: descend"
+    ],
+    [
+     217,
+     "left: close"
+    ],
+    [
+     233,
+     "left: lift"
+    ],
+    [
+     257,
+     "left: picked green gripper=0.178 ok=True"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.07,
+    "green": 0.05
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.19309291243553162,
+    0.17797422409057617
+   ],
+   "attempts": {
+    "right": 1,
+    "left": 1
+   },
+   "final": {
+    "red": [
+     0.2539,
+     -0.4775,
+     0.015
+    ],
+    "green": [
+     0.2544,
+     -0.1235,
+     0.015
+    ]
+   },
+   "category": "success",
+   "arm_proximity": {
+    "seed": 100148,
+    "success_tracker": true,
+    "steps_tracker": 343,
+    "min_dist_m": 0.090334,
+    "min_dist_is_lower_bound": true,
+    "min_hull_m": 0.090334,
+    "min_box_m": 0.147994,
+    "min_surface_m": null,
+    "n_steps_lt1cm": 0,
+    "n_steps_lt3mm": 0,
+    "n_steps_interpenetration": 0,
+    "n_steps_box_overlap": 0,
+    "n_steps_hull_overlap": 0,
+    "n_surface_evals": 0,
+    "first_lt1cm_step": null,
+    "close_pairs": {},
+    "prox_time_s": 2.16,
+    "eval_seed": 100148,
+    "eval_success": true,
+    "eval_steps": 343
+   }
+  },
+  {
+   "seed": 100149,
+   "success": true,
+   "steps": 346,
+   "wall": 2.358224630355835,
+   "ever_grasp": {
+    "red": true,
+    "green": true
+   },
+   "max_red_bottom": 0.10470648806054365,
+   "events": [
+    [
+     2,
+     "sort: concurrent=False"
+    ],
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     84,
+     "right: descend"
+    ],
+    [
+     98,
+     "right: close"
+    ],
+    [
+     114,
+     "right: lift"
+    ],
+    [
+     138,
+     "right: picked red gripper=0.191 ok=True"
+    ],
+    [
+     138,
+     "left: pregrasp"
+    ],
+    [
+     200,
+     "left: descend"
+    ],
+    [
+     221,
+     "left: close"
+    ],
+    [
+     237,
+     "left: lift"
+    ],
+    [
+     261,
+     "left: picked green gripper=0.196 ok=True"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.06,
+    "green": 0.08
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.19094349443912506,
+    0.1959664523601532
+   ],
+   "attempts": {
+    "right": 1,
+    "left": 1
+   },
+   "final": {
+    "red": [
+     0.2544,
+     -0.4782,
+     0.015
+    ],
+    "green": [
+     0.2543,
+     -0.1223,
+     0.015
+    ]
+   },
+   "category": "success",
+   "arm_proximity": {
+    "seed": 100149,
+    "success_tracker": true,
+    "steps_tracker": 346,
+    "min_dist_m": 0.07753,
+    "min_dist_is_lower_bound": true,
+    "min_hull_m": 0.07753,
+    "min_box_m": 0.144911,
+    "min_surface_m": null,
+    "n_steps_lt1cm": 0,
+    "n_steps_lt3mm": 0,
+    "n_steps_interpenetration": 0,
+    "n_steps_box_overlap": 0,
+    "n_steps_hull_overlap": 0,
+    "n_surface_evals": 0,
+    "first_lt1cm_step": null,
+    "close_pairs": {},
+    "prox_time_s": 2.36,
+    "eval_seed": 100149,
+    "eval_success": true,
+    "eval_steps": 346
+   }
+  },
+  {
+   "seed": 100150,
+   "success": true,
+   "steps": 215,
+   "wall": 4.519571304321289,
+   "ever_grasp": {
+    "red": true,
+    "green": true
+   },
+   "max_red_bottom": 0.10153177941499607,
+   "events": [
+    [
+     2,
+     "sort: concurrent=True"
+    ],
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     2,
+     "left: pregrasp"
+    ],
+    [
+     61,
+     "right: descend"
+    ],
+    [
+     63,
+     "left: descend"
+    ],
+    [
+     82,
+     "right: close"
+    ],
+    [
+     84,
+     "left: close"
+    ],
+    [
+     98,
+     "right: lift"
+    ],
+    [
+     100,
+     "left: lift"
+    ],
+    [
+     122,
+     "right: picked red gripper=0.198 ok=True"
+    ],
+    [
+     124,
+     "left: picked green gripper=0.180 ok=True"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.07,
+    "green": 0.07
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.19760780036449432,
+    0.1796322464942932
+   ],
+   "attempts": {
+    "right": 1,
+    "left": 1
+   },
+   "final": {
+    "red": [
+     0.2536,
+     -0.4778,
+     0.015
+    ],
+    "green": [
+     0.2515,
+     -0.1224,
+     0.015
+    ]
+   },
+   "category": "success",
+   "arm_proximity": {
+    "seed": 100150,
+    "success_tracker": true,
+    "steps_tracker": 215,
+    "min_dist_m": 3.4e-05,
+    "min_dist_is_lower_bound": false,
+    "min_hull_m": -0.019982,
+    "min_box_m": 0.048266,
+    "min_surface_m": 3.4e-05,
+    "n_steps_lt1cm": 80,
+    "n_steps_lt3mm": 77,
+    "n_steps_interpenetration": 76,
+    "n_steps_box_overlap": 0,
+    "n_steps_hull_overlap": 72,
+    "n_surface_evals": 83,
+    "first_lt1cm_step": 47,
+    "close_pairs": {
+     "left/gripper_link|right/wrist_link": 66,
+     "left/gripper_link|right/gripper_link": 14
+    },
+    "prox_time_s": 4.52,
+    "eval_seed": 100150,
+    "eval_success": true,
+    "eval_steps": 215
+   }
+  },
+  {
+   "seed": 100151,
+   "success": true,
+   "steps": 329,
+   "wall": 2.1066231727600098,
+   "ever_grasp": {
+    "red": true,
+    "green": true
+   },
+   "max_red_bottom": 0.10202990258553249,
+   "events": [
+    [
+     2,
+     "sort: concurrent=False"
+    ],
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     52,
+     "right: descend"
+    ],
+    [
+     73,
+     "right: close"
+    ],
+    [
+     89,
+     "right: lift"
+    ],
+    [
+     113,
+     "right: picked red gripper=0.190 ok=True"
+    ],
+    [
+     113,
+     "left: pregrasp"
+    ],
+    [
+     183,
+     "left: descend"
+    ],
+    [
+     204,
+     "left: close"
+    ],
+    [
+     220,
+     "left: lift"
+    ],
+    [
+     244,
+     "left: picked green gripper=0.201 ok=True"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.09,
+    "green": 0.08
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.18975183367729187,
+    0.20052805542945862
+   ],
+   "attempts": {
+    "right": 1,
+    "left": 1
+   },
+   "final": {
+    "red": [
+     0.2538,
+     -0.4774,
+     0.015
+    ],
+    "green": [
+     0.2539,
+     -0.1212,
+     0.015
+    ]
+   },
+   "category": "success",
+   "arm_proximity": {
+    "seed": 100151,
+    "success_tracker": true,
+    "steps_tracker": 329,
+    "min_dist_m": 0.058167,
+    "min_dist_is_lower_bound": true,
+    "min_hull_m": 0.058167,
+    "min_box_m": 0.133376,
+    "min_surface_m": null,
+    "n_steps_lt1cm": 0,
+    "n_steps_lt3mm": 0,
+    "n_steps_interpenetration": 0,
+    "n_steps_box_overlap": 0,
+    "n_steps_hull_overlap": 0,
+    "n_surface_evals": 0,
+    "first_lt1cm_step": null,
+    "close_pairs": {},
+    "prox_time_s": 2.11,
+    "eval_seed": 100151,
+    "eval_success": true,
+    "eval_steps": 329
+   }
+  },
+  {
+   "seed": 100152,
+   "success": true,
+   "steps": 344,
+   "wall": 3.0519211292266846,
+   "ever_grasp": {
+    "red": true,
+    "green": true
+   },
+   "max_red_bottom": 0.1097704559237096,
+   "events": [
+    [
+     2,
+     "sort: concurrent=False"
+    ],
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     84,
+     "right: descend"
+    ],
+    [
+     90,
+     "right: close"
+    ],
+    [
+     106,
+     "right: lift"
+    ],
+    [
+     131,
+     "right: picked red gripper=0.228 ok=True"
+    ],
+    [
+     131,
+     "left: pregrasp"
+    ],
+    [
+     213,
+     "left: descend"
+    ],
+    [
+     219,
+     "left: close"
+    ],
+    [
+     235,
+     "left: lift"
+    ],
+    [
+     259,
+     "left: picked green gripper=0.191 ok=True"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.07,
+    "green": 0.08
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.22797296941280365,
+    0.19138211011886597
+   ],
+   "attempts": {
+    "right": 1,
+    "left": 1
+   },
+   "final": {
+    "red": [
+     0.2551,
+     -0.4798,
+     0.015
+    ],
+    "green": [
+     0.254,
+     -0.12,
+     0.015
+    ]
+   },
+   "category": "success",
+   "arm_proximity": {
+    "seed": 100152,
+    "success_tracker": true,
+    "steps_tracker": 344,
+    "min_dist_m": 0.04098,
+    "min_dist_is_lower_bound": true,
+    "min_hull_m": 0.04098,
+    "min_box_m": 0.0414,
+    "min_surface_m": null,
+    "n_steps_lt1cm": 0,
+    "n_steps_lt3mm": 0,
+    "n_steps_interpenetration": 0,
+    "n_steps_box_overlap": 0,
+    "n_steps_hull_overlap": 0,
+    "n_surface_evals": 0,
+    "first_lt1cm_step": null,
+    "close_pairs": {},
+    "prox_time_s": 3.05,
+    "eval_seed": 100152,
+    "eval_success": true,
+    "eval_steps": 344
+   }
+  },
+  {
+   "seed": 100153,
+   "success": true,
+   "steps": 354,
+   "wall": 2.93324875831604,
+   "ever_grasp": {
+    "red": true,
+    "green": true
+   },
+   "max_red_bottom": 0.10359066007908402,
+   "events": [
+    [
+     2,
+     "sort: concurrent=False"
+    ],
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     75,
+     "right: descend"
+    ],
+    [
+     96,
+     "right: close"
+    ],
+    [
+     112,
+     "right: lift"
+    ],
+    [
+     136,
+     "right: picked red gripper=0.193 ok=True"
+    ],
+    [
+     136,
+     "left: pregrasp"
+    ],
+    [
+     218,
+     "left: descend"
+    ],
+    [
+     224,
+     "left: close"
+    ],
+    [
+     240,
+     "left: lift"
+    ],
+    [
+     265,
+     "left: picked green gripper=0.203 ok=True"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.07,
+    "green": 0.08
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.19288086891174316,
+    0.20330163836479187
+   ],
+   "attempts": {
+    "right": 1,
+    "left": 1
+   },
+   "final": {
+    "red": [
+     0.2537,
+     -0.4799,
+     0.015
+    ],
+    "green": [
+     0.2542,
+     -0.1223,
+     0.015
+    ]
+   },
+   "category": "success",
+   "arm_proximity": {
+    "seed": 100153,
+    "success_tracker": true,
+    "steps_tracker": 354,
+    "min_dist_m": 0.066895,
+    "min_dist_is_lower_bound": true,
+    "min_hull_m": 0.066895,
+    "min_box_m": 0.071181,
+    "min_surface_m": null,
+    "n_steps_lt1cm": 0,
+    "n_steps_lt3mm": 0,
+    "n_steps_interpenetration": 0,
+    "n_steps_box_overlap": 0,
+    "n_steps_hull_overlap": 0,
+    "n_surface_evals": 0,
+    "first_lt1cm_step": null,
+    "close_pairs": {},
+    "prox_time_s": 2.93,
+    "eval_seed": 100153,
+    "eval_success": true,
+    "eval_steps": 354
+   }
+  },
+  {
+   "seed": 100154,
+   "success": true,
+   "steps": 407,
+   "wall": 2.745642900466919,
+   "ever_grasp": {
+    "red": true,
+    "green": true
+   },
+   "max_red_bottom": 0.10472616717654692,
+   "events": [
+    [
+     2,
+     "sort: concurrent=False"
+    ],
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     84,
+     "right: descend"
+    ],
+    [
+     98,
+     "right: close"
+    ],
+    [
+     114,
+     "right: lift"
+    ],
+    [
+     138,
+     "right: picked red gripper=0.181 ok=True"
+    ],
+    [
+     138,
+     "left: pregrasp"
+    ],
+    [
+     220,
+     "left: descend"
+    ],
+    [
+     237,
+     "left: close"
+    ],
+    [
+     253,
+     "left: lift"
+    ],
+    [
+     277,
+     "left: picked green gripper=0.179 ok=True"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.09,
+    "green": 0.05
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.1811579018831253,
+    0.17877422273159027
+   ],
+   "attempts": {
+    "right": 1,
+    "left": 1
+   },
+   "final": {
+    "red": [
+     0.2554,
+     -0.4788,
+     0.015
+    ],
+    "green": [
+     0.2541,
+     -0.1222,
+     0.015
+    ]
+   },
+   "category": "success",
+   "arm_proximity": {
+    "seed": 100154,
+    "success_tracker": true,
+    "steps_tracker": 407,
+    "min_dist_m": 0.046696,
+    "min_dist_is_lower_bound": true,
+    "min_hull_m": 0.046696,
+    "min_box_m": 0.09236,
+    "min_surface_m": null,
+    "n_steps_lt1cm": 0,
+    "n_steps_lt3mm": 0,
+    "n_steps_interpenetration": 0,
+    "n_steps_box_overlap": 0,
+    "n_steps_hull_overlap": 0,
+    "n_surface_evals": 0,
+    "first_lt1cm_step": null,
+    "close_pairs": {},
+    "prox_time_s": 2.75,
+    "eval_seed": 100154,
+    "eval_success": true,
+    "eval_steps": 407
+   }
+  },
+  {
+   "seed": 100155,
+   "success": true,
+   "steps": 363,
+   "wall": 3.989056348800659,
+   "ever_grasp": {
+    "red": true,
+    "green": true
+   },
+   "max_red_bottom": 0.10538192506044369,
+   "events": [
+    [
+     2,
+     "sort: concurrent=False"
+    ],
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     84,
+     "right: descend"
+    ],
+    [
+     98,
+     "right: close"
+    ],
+    [
+     114,
+     "right: lift"
+    ],
+    [
+     138,
+     "right: picked red gripper=0.189 ok=True"
+    ],
+    [
+     138,
+     "left: pregrasp"
+    ],
+    [
+     220,
+     "left: descend"
+    ],
+    [
+     231,
+     "left: close"
+    ],
+    [
+     247,
+     "left: lift"
+    ],
+    [
+     271,
+     "left: picked green gripper=0.183 ok=True"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.08,
+    "green": 0.07
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.18917910754680634,
+    0.1829737424850464
+   ],
+   "attempts": {
+    "right": 1,
+    "left": 1
+   },
+   "final": {
+    "red": [
+     0.2541,
+     -0.4789,
+     0.015
+    ],
+    "green": [
+     0.2539,
+     -0.1206,
+     0.015
+    ]
+   },
+   "category": "success",
+   "arm_proximity": {
+    "seed": 100155,
+    "success_tracker": true,
+    "steps_tracker": 363,
+    "min_dist_m": 0.00528,
+    "min_dist_is_lower_bound": false,
+    "min_hull_m": 0.004991,
+    "min_box_m": 0.079449,
+    "min_surface_m": 0.00528,
+    "n_steps_lt1cm": 32,
+    "n_steps_lt3mm": 0,
+    "n_steps_interpenetration": 0,
+    "n_steps_box_overlap": 0,
+    "n_steps_hull_overlap": 0,
+    "n_surface_evals": 51,
+    "first_lt1cm_step": 207,
+    "close_pairs": {
+     "left/gripper_link|right/wrist_link": 32
+    },
+    "prox_time_s": 3.99,
+    "eval_seed": 100155,
+    "eval_success": true,
+    "eval_steps": 363
+   }
+  },
+  {
+   "seed": 100156,
+   "success": true,
+   "steps": 379,
+   "wall": 2.9473445415496826,
+   "ever_grasp": {
+    "red": true,
+    "green": true
+   },
+   "max_red_bottom": 0.10350949136118562,
+   "events": [
+    [
+     2,
+     "sort: concurrent=False"
+    ],
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     76,
+     "right: descend"
+    ],
+    [
+     97,
+     "right: close"
+    ],
+    [
+     113,
+     "right: lift"
+    ],
+    [
+     137,
+     "right: picked red gripper=0.186 ok=True"
+    ],
+    [
+     137,
+     "left: pregrasp"
+    ],
+    [
+     219,
+     "left: descend"
+    ],
+    [
+     240,
+     "left: close"
+    ],
+    [
+     256,
+     "left: lift"
+    ],
+    [
+     281,
+     "left: picked green gripper=0.229 ok=True"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.06,
+    "green": 0.04
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.18626201152801514,
+    0.2293553650379181
+   ],
+   "attempts": {
+    "right": 1,
+    "left": 1
+   },
+   "final": {
+    "red": [
+     0.2545,
+     -0.4798,
+     0.015
+    ],
+    "green": [
+     0.253,
+     -0.1162,
+     0.015
+    ]
+   },
+   "category": "success",
+   "arm_proximity": {
+    "seed": 100156,
+    "success_tracker": true,
+    "steps_tracker": 379,
+    "min_dist_m": 0.029022,
+    "min_dist_is_lower_bound": true,
+    "min_hull_m": 0.029022,
+    "min_box_m": 0.075946,
+    "min_surface_m": null,
+    "n_steps_lt1cm": 0,
+    "n_steps_lt3mm": 0,
+    "n_steps_interpenetration": 0,
+    "n_steps_box_overlap": 0,
+    "n_steps_hull_overlap": 0,
+    "n_surface_evals": 0,
+    "first_lt1cm_step": null,
+    "close_pairs": {},
+    "prox_time_s": 2.95,
+    "eval_seed": 100156,
+    "eval_success": true,
+    "eval_steps": 379
+   }
+  },
+  {
+   "seed": 100157,
+   "success": true,
+   "steps": 353,
+   "wall": 2.7071518898010254,
+   "ever_grasp": {
+    "red": true,
+    "green": true
+   },
+   "max_red_bottom": 0.1086746860577528,
+   "events": [
+    [
+     2,
+     "sort: concurrent=False"
+    ],
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     85,
+     "right: descend"
+    ],
+    [
+     91,
+     "right: close"
+    ],
+    [
+     107,
+     "right: lift"
+    ],
+    [
+     131,
+     "right: picked red gripper=0.214 ok=True"
+    ],
+    [
+     131,
+     "left: pregrasp"
+    ],
+    [
+     202,
+     "left: descend"
+    ],
+    [
+     223,
+     "left: close"
+    ],
+    [
+     239,
+     "left: lift"
+    ],
+    [
+     263,
+     "left: picked green gripper=0.180 ok=True"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.06,
+    "green": 0.07
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.21365538239479065,
+    0.1803746521472931
+   ],
+   "attempts": {
+    "right": 1,
+    "left": 1
+   },
+   "final": {
+    "red": [
+     0.2553,
+     -0.4646,
+     0.015
+    ],
+    "green": [
+     0.2513,
+     -0.1208,
+     0.015
+    ]
+   },
+   "category": "success",
+   "arm_proximity": {
+    "seed": 100157,
+    "success_tracker": true,
+    "steps_tracker": 353,
+    "min_dist_m": 0.045258,
+    "min_dist_is_lower_bound": true,
+    "min_hull_m": 0.045258,
+    "min_box_m": 0.079412,
+    "min_surface_m": null,
+    "n_steps_lt1cm": 0,
+    "n_steps_lt3mm": 0,
+    "n_steps_interpenetration": 0,
+    "n_steps_box_overlap": 0,
+    "n_steps_hull_overlap": 0,
+    "n_surface_evals": 0,
+    "first_lt1cm_step": null,
+    "close_pairs": {},
+    "prox_time_s": 2.71,
+    "eval_seed": 100157,
+    "eval_success": true,
+    "eval_steps": 353
+   }
+  },
+  {
+   "seed": 100158,
+   "success": true,
+   "steps": 358,
+   "wall": 2.2792768478393555,
+   "ever_grasp": {
+    "red": true,
+    "green": true
+   },
+   "max_red_bottom": 0.10412053015203951,
+   "events": [
+    [
+     2,
+     "sort: concurrent=False"
+    ],
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     78,
+     "right: descend"
+    ],
+    [
+     99,
+     "right: close"
+    ],
+    [
+     115,
+     "right: lift"
+    ],
+    [
+     139,
+     "right: picked red gripper=0.189 ok=True"
+    ],
+    [
+     139,
+     "left: pregrasp"
+    ],
+    [
+     215,
+     "left: descend"
+    ],
+    [
+     236,
+     "left: close"
+    ],
+    [
+     252,
+     "left: lift"
+    ],
+    [
+     276,
+     "left: picked green gripper=0.193 ok=True"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.08,
+    "green": 0.06
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.18884707987308502,
+    0.19327783584594727
+   ],
+   "attempts": {
+    "right": 1,
+    "left": 1
+   },
+   "final": {
+    "red": [
+     0.2539,
+     -0.4794,
+     0.015
+    ],
+    "green": [
+     0.2548,
+     -0.1203,
+     0.015
+    ]
+   },
+   "category": "success",
+   "arm_proximity": {
+    "seed": 100158,
+    "success_tracker": true,
+    "steps_tracker": 358,
+    "min_dist_m": 0.124725,
+    "min_dist_is_lower_bound": true,
+    "min_hull_m": 0.124725,
+    "min_box_m": 0.15,
+    "min_surface_m": null,
+    "n_steps_lt1cm": 0,
+    "n_steps_lt3mm": 0,
+    "n_steps_interpenetration": 0,
+    "n_steps_box_overlap": 0,
+    "n_steps_hull_overlap": 0,
+    "n_surface_evals": 0,
+    "first_lt1cm_step": null,
+    "close_pairs": {},
+    "prox_time_s": 2.28,
+    "eval_seed": 100158,
+    "eval_success": true,
+    "eval_steps": 358
+   }
+  },
+  {
+   "seed": 100159,
+   "success": true,
+   "steps": 357,
+   "wall": 2.476471185684204,
+   "ever_grasp": {
+    "red": true,
+    "green": true
+   },
+   "max_red_bottom": 0.10180125957633042,
+   "events": [
+    [
+     2,
+     "sort: concurrent=False"
+    ],
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     53,
+     "right: descend"
+    ],
+    [
+     74,
+     "right: close"
+    ],
+    [
+     90,
+     "right: lift"
+    ],
+    [
+     114,
+     "right: picked red gripper=0.190 ok=True"
+    ],
+    [
+     114,
+     "left: pregrasp"
+    ],
+    [
+     196,
+     "left: descend"
+    ],
+    [
+     217,
+     "left: close"
+    ],
+    [
+     233,
+     "left: lift"
+    ],
+    [
+     258,
+     "left: picked green gripper=0.260 ok=True"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.07,
+    "green": 0.08
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.19013088941574097,
+    0.2604717016220093
+   ],
+   "attempts": {
+    "right": 1,
+    "left": 1
+   },
+   "final": {
+    "red": [
+     0.2539,
+     -0.4779,
+     0.015
+    ],
+    "green": [
+     0.2537,
+     -0.1171,
+     0.015
+    ]
+   },
+   "category": "success",
+   "arm_proximity": {
+    "seed": 100159,
+    "success_tracker": true,
+    "steps_tracker": 357,
+    "min_dist_m": 0.04035,
+    "min_dist_is_lower_bound": true,
+    "min_hull_m": 0.04035,
+    "min_box_m": 0.104329,
+    "min_surface_m": null,
+    "n_steps_lt1cm": 0,
+    "n_steps_lt3mm": 0,
+    "n_steps_interpenetration": 0,
+    "n_steps_box_overlap": 0,
+    "n_steps_hull_overlap": 0,
+    "n_surface_evals": 0,
+    "first_lt1cm_step": null,
+    "close_pairs": {},
+    "prox_time_s": 2.48,
+    "eval_seed": 100159,
+    "eval_success": true,
+    "eval_steps": 357
+   }
+  },
+  {
+   "seed": 100160,
+   "success": true,
+   "steps": 410,
+   "wall": 2.813141107559204,
+   "ever_grasp": {
+    "red": true,
+    "green": true
+   },
+   "max_red_bottom": 0.10598084710469122,
+   "events": [
+    [
+     2,
+     "sort: concurrent=False"
+    ],
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     84,
+     "right: descend"
+    ],
+    [
+     90,
+     "right: close"
+    ],
+    [
+     106,
+     "right: lift"
+    ],
+    [
+     130,
+     "right: picked red gripper=0.192 ok=True"
+    ],
+    [
+     130,
+     "left: pregrasp"
+    ],
+    [
+     212,
+     "left: descend"
+    ],
+    [
+     233,
+     "left: close"
+    ],
+    [
+     249,
+     "left: lift"
+    ],
+    [
+     273,
+     "left: picked green gripper=0.185 ok=True"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.06,
+    "green": 0.06
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.19195598363876343,
+    0.18531741201877594
+   ],
+   "attempts": {
+    "right": 1,
+    "left": 1
+   },
+   "final": {
+    "red": [
+     0.2543,
+     -0.4792,
+     0.015
+    ],
+    "green": [
+     0.2537,
+     -0.1222,
+     0.015
+    ]
+   },
+   "category": "success",
+   "arm_proximity": {
+    "seed": 100160,
+    "success_tracker": true,
+    "steps_tracker": 410,
+    "min_dist_m": 0.085824,
+    "min_dist_is_lower_bound": true,
+    "min_hull_m": 0.085824,
+    "min_box_m": 0.104466,
+    "min_surface_m": null,
+    "n_steps_lt1cm": 0,
+    "n_steps_lt3mm": 0,
+    "n_steps_interpenetration": 0,
+    "n_steps_box_overlap": 0,
+    "n_steps_hull_overlap": 0,
+    "n_surface_evals": 0,
+    "first_lt1cm_step": null,
+    "close_pairs": {},
+    "prox_time_s": 2.81,
+    "eval_seed": 100160,
+    "eval_success": true,
+    "eval_steps": 410
+   }
+  },
+  {
+   "seed": 100161,
+   "success": true,
+   "steps": 348,
+   "wall": 3.0809543132781982,
+   "ever_grasp": {
+    "red": true,
+    "green": true
+   },
+   "max_red_bottom": 0.10645876529104112,
+   "events": [
+    [
+     2,
+     "sort: concurrent=False"
+    ],
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     84,
+     "right: descend"
+    ],
+    [
+     90,
+     "right: close"
+    ],
+    [
+     106,
+     "right: lift"
+    ],
+    [
+     130,
+     "right: picked red gripper=0.190 ok=True"
+    ],
+    [
+     130,
+     "left: pregrasp"
+    ],
+    [
+     212,
+     "left: descend"
+    ],
+    [
+     223,
+     "left: close"
+    ],
+    [
+     239,
+     "left: lift"
+    ],
+    [
+     263,
+     "left: picked green gripper=0.186 ok=True"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.06,
+    "green": 0.05
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.19010254740715027,
+    0.1861521601676941
+   ],
+   "attempts": {
+    "right": 1,
+    "left": 1
+   },
+   "final": {
+    "red": [
+     0.2545,
+     -0.479,
+     0.015
+    ],
+    "green": [
+     0.2543,
+     -0.1206,
+     0.015
+    ]
+   },
+   "category": "success",
+   "arm_proximity": {
+    "seed": 100161,
+    "success_tracker": true,
+    "steps_tracker": 348,
+    "min_dist_m": 0.052428,
+    "min_dist_is_lower_bound": true,
+    "min_hull_m": 0.052428,
+    "min_box_m": 0.059738,
+    "min_surface_m": null,
+    "n_steps_lt1cm": 0,
+    "n_steps_lt3mm": 0,
+    "n_steps_interpenetration": 0,
+    "n_steps_box_overlap": 0,
+    "n_steps_hull_overlap": 0,
+    "n_surface_evals": 0,
+    "first_lt1cm_step": null,
+    "close_pairs": {},
+    "prox_time_s": 3.08,
+    "eval_seed": 100161,
+    "eval_success": true,
+    "eval_steps": 348
+   }
+  },
+  {
+   "seed": 100162,
+   "success": true,
+   "steps": 396,
+   "wall": 2.428159475326538,
+   "ever_grasp": {
+    "red": true,
+    "green": true
+   },
+   "max_red_bottom": 0.1007494053359145,
+   "events": [
+    [
+     2,
+     "sort: concurrent=False"
+    ],
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     65,
+     "right: descend"
+    ],
+    [
+     86,
+     "right: close"
+    ],
+    [
+     102,
+     "right: lift"
+    ],
+    [
+     126,
+     "right: picked red gripper=0.181 ok=True"
+    ],
+    [
+     126,
+     "left: pregrasp"
+    ],
+    [
+     208,
+     "left: descend"
+    ],
+    [
+     229,
+     "left: close"
+    ],
+    [
+     245,
+     "left: lift"
+    ],
+    [
+     269,
+     "left: picked green gripper=0.200 ok=True"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.05,
+    "green": 0.07
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.1811351329088211,
+    0.20031577348709106
+   ],
+   "attempts": {
+    "right": 1,
+    "left": 1
+   },
+   "final": {
+    "red": [
+     0.2536,
+     -0.4773,
+     0.015
+    ],
+    "green": [
+     0.2537,
+     -0.1194,
+     0.015
+    ]
+   },
+   "category": "success",
+   "arm_proximity": {
+    "seed": 100162,
+    "success_tracker": true,
+    "steps_tracker": 396,
+    "min_dist_m": 0.081882,
+    "min_dist_is_lower_bound": true,
+    "min_hull_m": 0.081882,
+    "min_box_m": 0.142541,
+    "min_surface_m": null,
+    "n_steps_lt1cm": 0,
+    "n_steps_lt3mm": 0,
+    "n_steps_interpenetration": 0,
+    "n_steps_box_overlap": 0,
+    "n_steps_hull_overlap": 0,
+    "n_surface_evals": 0,
+    "first_lt1cm_step": null,
+    "close_pairs": {},
+    "prox_time_s": 2.43,
+    "eval_seed": 100162,
+    "eval_success": true,
+    "eval_steps": 396
+   }
+  },
+  {
+   "seed": 100163,
+   "success": true,
+   "steps": 354,
+   "wall": 3.0087087154388428,
+   "ever_grasp": {
+    "red": true,
+    "green": true
+   },
+   "max_red_bottom": 0.10470595587845556,
+   "events": [
+    [
+     2,
+     "sort: concurrent=False"
+    ],
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     81,
+     "right: descend"
+    ],
+    [
+     98,
+     "right: close"
+    ],
+    [
+     114,
+     "right: lift"
+    ],
+    [
+     138,
+     "right: picked red gripper=0.194 ok=True"
+    ],
+    [
+     138,
+     "left: pregrasp"
+    ],
+    [
+     220,
+     "left: descend"
+    ],
+    [
+     231,
+     "left: close"
+    ],
+    [
+     247,
+     "left: lift"
+    ],
+    [
+     271,
+     "left: picked green gripper=0.187 ok=True"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.08,
+    "green": 0.06
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.19431625306606293,
+    0.18720002472400665
+   ],
+   "attempts": {
+    "right": 1,
+    "left": 1
+   },
+   "final": {
+    "red": [
+     0.2538,
+     -0.4799,
+     0.015
+    ],
+    "green": [
+     0.2541,
+     -0.1211,
+     0.015
+    ]
+   },
+   "category": "success",
+   "arm_proximity": {
+    "seed": 100163,
+    "success_tracker": true,
+    "steps_tracker": 354,
+    "min_dist_m": 0.049209,
+    "min_dist_is_lower_bound": true,
+    "min_hull_m": 0.049209,
+    "min_box_m": 0.08777,
+    "min_surface_m": null,
+    "n_steps_lt1cm": 0,
+    "n_steps_lt3mm": 0,
+    "n_steps_interpenetration": 0,
+    "n_steps_box_overlap": 0,
+    "n_steps_hull_overlap": 0,
+    "n_surface_evals": 0,
+    "first_lt1cm_step": null,
+    "close_pairs": {},
+    "prox_time_s": 3.01,
+    "eval_seed": 100163,
+    "eval_success": true,
+    "eval_steps": 354
+   }
+  },
+  {
+   "seed": 100164,
+   "success": true,
+   "steps": 352,
+   "wall": 2.8992035388946533,
+   "ever_grasp": {
+    "red": true,
+    "green": true
+   },
+   "max_red_bottom": 0.10286379094464224,
+   "events": [
+    [
+     2,
+     "sort: concurrent=False"
+    ],
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     78,
+     "right: descend"
+    ],
+    [
+     99,
+     "right: close"
+    ],
+    [
+     115,
+     "right: lift"
+    ],
+    [
+     139,
+     "right: picked red gripper=0.190 ok=True"
+    ],
+    [
+     139,
+     "left: pregrasp"
+    ],
+    [
+     221,
+     "left: descend"
+    ],
+    [
+     227,
+     "left: close"
+    ],
+    [
+     243,
+     "left: lift"
+    ],
+    [
+     267,
+     "left: picked green gripper=0.178 ok=True"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.07,
+    "green": 0.07
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.18993893265724182,
+    0.1779337227344513
+   ],
+   "attempts": {
+    "right": 1,
+    "left": 1
+   },
+   "final": {
+    "red": [
+     0.2532,
+     -0.4802,
+     0.015
+    ],
+    "green": [
+     0.2519,
+     -0.1203,
+     0.015
+    ]
+   },
+   "category": "success",
+   "arm_proximity": {
+    "seed": 100164,
+    "success_tracker": true,
+    "steps_tracker": 352,
+    "min_dist_m": 0.03987,
+    "min_dist_is_lower_bound": true,
+    "min_hull_m": 0.03987,
+    "min_box_m": 0.110348,
+    "min_surface_m": null,
+    "n_steps_lt1cm": 0,
+    "n_steps_lt3mm": 0,
+    "n_steps_interpenetration": 0,
+    "n_steps_box_overlap": 0,
+    "n_steps_hull_overlap": 0,
+    "n_surface_evals": 0,
+    "first_lt1cm_step": null,
+    "close_pairs": {},
+    "prox_time_s": 2.9,
+    "eval_seed": 100164,
+    "eval_success": true,
+    "eval_steps": 352
+   }
+  },
+  {
+   "seed": 100165,
+   "success": true,
+   "steps": 368,
+   "wall": 3.124845266342163,
+   "ever_grasp": {
+    "red": true,
+    "green": true
+   },
+   "max_red_bottom": 0.1055718832686062,
+   "events": [
+    [
+     2,
+     "sort: concurrent=False"
+    ],
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     84,
+     "right: descend"
+    ],
+    [
+     98,
+     "right: close"
+    ],
+    [
+     114,
+     "right: lift"
+    ],
+    [
+     138,
+     "right: picked red gripper=0.190 ok=True"
+    ],
+    [
+     138,
+     "left: pregrasp"
+    ],
+    [
+     220,
+     "left: descend"
+    ],
+    [
+     234,
+     "left: close"
+    ],
+    [
+     250,
+     "left: lift"
+    ],
+    [
+     275,
+     "left: picked green gripper=0.218 ok=True"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.07,
+    "green": 0.06
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.18986189365386963,
+    0.21789827942848206
+   ],
+   "attempts": {
+    "right": 1,
+    "left": 1
+   },
+   "final": {
+    "red": [
+     0.2545,
+     -0.4793,
+     0.015
+    ],
+    "green": [
+     0.2537,
+     -0.1181,
+     0.015
+    ]
+   },
+   "category": "success",
+   "arm_proximity": {
+    "seed": 100165,
+    "success_tracker": true,
+    "steps_tracker": 368,
+    "min_dist_m": 0.039548,
+    "min_dist_is_lower_bound": true,
+    "min_hull_m": 0.039548,
+    "min_box_m": 0.083903,
+    "min_surface_m": null,
+    "n_steps_lt1cm": 0,
+    "n_steps_lt3mm": 0,
+    "n_steps_interpenetration": 0,
+    "n_steps_box_overlap": 0,
+    "n_steps_hull_overlap": 0,
+    "n_surface_evals": 0,
+    "first_lt1cm_step": null,
+    "close_pairs": {},
+    "prox_time_s": 3.12,
+    "eval_seed": 100165,
+    "eval_success": true,
+    "eval_steps": 368
+   }
+  },
+  {
+   "seed": 100166,
+   "success": true,
+   "steps": 404,
+   "wall": 2.9695634841918945,
+   "ever_grasp": {
+    "red": true,
+    "green": true
+   },
+   "max_red_bottom": 0.1055534519196257,
+   "events": [
+    [
+     2,
+     "sort: concurrent=False"
+    ],
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     84,
+     "right: descend"
+    ],
+    [
+     105,
+     "right: close"
+    ],
+    [
+     121,
+     "right: lift"
+    ],
+    [
+     145,
+     "right: picked red gripper=0.201 ok=True"
+    ],
+    [
+     145,
+     "left: pregrasp"
+    ],
+    [
+     227,
+     "left: descend"
+    ],
+    [
+     233,
+     "left: close"
+    ],
+    [
+     249,
+     "left: lift"
+    ],
+    [
+     273,
+     "left: picked green gripper=0.180 ok=True"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.07,
+    "green": 0.05
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.20069900155067444,
+    0.17972730100154877
+   ],
+   "attempts": {
+    "right": 1,
+    "left": 1
+   },
+   "final": {
+    "red": [
+     0.255,
+     -0.4787,
+     0.015
+    ],
+    "green": [
+     0.2534,
+     -0.1223,
+     0.015
+    ]
+   },
+   "category": "success",
+   "arm_proximity": {
+    "seed": 100166,
+    "success_tracker": true,
+    "steps_tracker": 404,
+    "min_dist_m": 0.047811,
+    "min_dist_is_lower_bound": true,
+    "min_hull_m": 0.047811,
+    "min_box_m": 0.10843,
+    "min_surface_m": null,
+    "n_steps_lt1cm": 0,
+    "n_steps_lt3mm": 0,
+    "n_steps_interpenetration": 0,
+    "n_steps_box_overlap": 0,
+    "n_steps_hull_overlap": 0,
+    "n_surface_evals": 0,
+    "first_lt1cm_step": null,
+    "close_pairs": {},
+    "prox_time_s": 2.97,
+    "eval_seed": 100166,
+    "eval_success": true,
+    "eval_steps": 404
+   }
+  },
+  {
+   "seed": 100167,
+   "success": true,
+   "steps": 213,
+   "wall": 5.114304780960083,
+   "ever_grasp": {
+    "red": true,
+    "green": true
+   },
+   "max_red_bottom": 0.10310550515201156,
+   "events": [
+    [
+     2,
+     "sort: concurrent=True"
+    ],
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     2,
+     "left: pregrasp"
+    ],
+    [
+     68,
+     "left: descend"
+    ],
+    [
+     76,
+     "right: descend"
+    ],
+    [
+     89,
+     "left: close"
+    ],
+    [
+     97,
+     "right: close"
+    ],
+    [
+     105,
+     "left: lift"
+    ],
+    [
+     113,
+     "right: lift"
+    ],
+    [
+     129,
+     "left: picked green gripper=0.181 ok=True"
+    ],
+    [
+     137,
+     "right: picked red gripper=0.193 ok=True"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.08,
+    "green": 0.06
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.1814848780632019,
+    0.19319234788417816
+   ],
+   "attempts": {
+    "right": 1,
+    "left": 1
+   },
+   "final": {
+    "red": [
+     0.2541,
+     -0.4787,
+     0.015
+    ],
+    "green": [
+     0.2534,
+     -0.1232,
+     0.015
+    ]
+   },
+   "category": "success",
+   "arm_proximity": {
+    "seed": 100167,
+    "success_tracker": true,
+    "steps_tracker": 213,
+    "min_dist_m": 1.4e-05,
+    "min_dist_is_lower_bound": false,
+    "min_hull_m": -0.021935,
+    "min_box_m": 0.025132,
+    "min_surface_m": 1.4e-05,
+    "n_steps_lt1cm": 74,
+    "n_steps_lt3mm": 65,
+    "n_steps_interpenetration": 65,
+    "n_steps_box_overlap": 0,
+    "n_steps_hull_overlap": 73,
+    "n_surface_evals": 82,
+    "first_lt1cm_step": 55,
+    "close_pairs": {
+     "left/gripper_link|right/gripper_link": 22,
+     "left/gripper_link|right/moving_jaw_so101_v1_link": 2,
+     "left/gripper_link|right/wrist_link": 50
+    },
+    "prox_time_s": 5.11,
+    "eval_seed": 100167,
+    "eval_success": true,
+    "eval_steps": 213
+   }
+  },
+  {
+   "seed": 100168,
+   "success": true,
+   "steps": 353,
+   "wall": 2.318530321121216,
+   "ever_grasp": {
+    "red": true,
+    "green": true
+   },
+   "max_red_bottom": 0.10517429670707756,
+   "events": [
+    [
+     2,
+     "sort: concurrent=False"
+    ],
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     84,
+     "right: descend"
+    ],
+    [
+     98,
+     "right: close"
+    ],
+    [
+     114,
+     "right: lift"
+    ],
+    [
+     138,
+     "right: picked red gripper=0.185 ok=True"
+    ],
+    [
+     138,
+     "left: pregrasp"
+    ],
+    [
+     211,
+     "left: descend"
+    ],
+    [
+     232,
+     "left: close"
+    ],
+    [
+     248,
+     "left: lift"
+    ],
+    [
+     272,
+     "left: picked green gripper=0.185 ok=True"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.07,
+    "green": 0.09
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.1854180097579956,
+    0.18465693295001984
+   ],
+   "attempts": {
+    "right": 1,
+    "left": 1
+   },
+   "final": {
+    "red": [
+     0.2542,
+     -0.4788,
+     0.015
+    ],
+    "green": [
+     0.2541,
+     -0.1215,
+     0.015
+    ]
+   },
+   "category": "success",
+   "arm_proximity": {
+    "seed": 100168,
+    "success_tracker": true,
+    "steps_tracker": 353,
+    "min_dist_m": 0.067224,
+    "min_dist_is_lower_bound": true,
+    "min_hull_m": 0.067224,
+    "min_box_m": 0.140428,
+    "min_surface_m": null,
+    "n_steps_lt1cm": 0,
+    "n_steps_lt3mm": 0,
+    "n_steps_interpenetration": 0,
+    "n_steps_box_overlap": 0,
+    "n_steps_hull_overlap": 0,
+    "n_surface_evals": 0,
+    "first_lt1cm_step": null,
+    "close_pairs": {},
+    "prox_time_s": 2.32,
+    "eval_seed": 100168,
+    "eval_success": true,
+    "eval_steps": 353
+   }
+  },
+  {
+   "seed": 100169,
+   "success": true,
+   "steps": 352,
+   "wall": 2.62493896484375,
+   "ever_grasp": {
+    "red": true,
+    "green": true
+   },
+   "max_red_bottom": 0.10438390983098145,
+   "events": [
+    [
+     2,
+     "sort: concurrent=False"
+    ],
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     82,
+     "right: descend"
+    ],
+    [
+     99,
+     "right: close"
+    ],
+    [
+     115,
+     "right: lift"
+    ],
+    [
+     139,
+     "right: picked red gripper=0.192 ok=True"
+    ],
+    [
+     139,
+     "left: pregrasp"
+    ],
+    [
+     218,
+     "left: descend"
+    ],
+    [
+     235,
+     "left: close"
+    ],
+    [
+     251,
+     "left: lift"
+    ],
+    [
+     275,
+     "left: picked green gripper=0.197 ok=True"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.06,
+    "green": 0.04
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.19188015162944794,
+    0.19680790603160858
+   ],
+   "attempts": {
+    "right": 1,
+    "left": 1
+   },
+   "final": {
+    "red": [
+     0.254,
+     -0.4796,
+     0.015
+    ],
+    "green": [
+     0.2545,
+     -0.1213,
+     0.015
+    ]
+   },
+   "category": "success",
+   "arm_proximity": {
+    "seed": 100169,
+    "success_tracker": true,
+    "steps_tracker": 352,
+    "min_dist_m": 0.051827,
+    "min_dist_is_lower_bound": true,
+    "min_hull_m": 0.051827,
+    "min_box_m": 0.087063,
+    "min_surface_m": null,
+    "n_steps_lt1cm": 0,
+    "n_steps_lt3mm": 0,
+    "n_steps_interpenetration": 0,
+    "n_steps_box_overlap": 0,
+    "n_steps_hull_overlap": 0,
+    "n_surface_evals": 0,
+    "first_lt1cm_step": null,
+    "close_pairs": {},
+    "prox_time_s": 2.63,
+    "eval_seed": 100169,
+    "eval_success": true,
+    "eval_steps": 352
+   }
+  },
+  {
+   "seed": 100170,
+   "success": true,
+   "steps": 403,
+   "wall": 2.69935941696167,
+   "ever_grasp": {
+    "red": true,
+    "green": true
+   },
+   "max_red_bottom": 0.10554314713474242,
+   "events": [
+    [
+     2,
+     "sort: concurrent=False"
+    ],
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     84,
+     "right: descend"
+    ],
+    [
+     90,
+     "right: close"
+    ],
+    [
+     106,
+     "right: lift"
+    ],
+    [
+     130,
+     "right: picked red gripper=0.188 ok=True"
+    ],
+    [
+     130,
+     "left: pregrasp"
+    ],
+    [
+     212,
+     "left: descend"
+    ],
+    [
+     226,
+     "left: close"
+    ],
+    [
+     242,
+     "left: lift"
+    ],
+    [
+     266,
+     "left: picked green gripper=0.186 ok=True"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.06,
+    "green": 0.02
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.1878785490989685,
+    0.18580764532089233
+   ],
+   "attempts": {
+    "right": 1,
+    "left": 1
+   },
+   "final": {
+    "red": [
+     0.2541,
+     -0.4783,
+     0.015
+    ],
+    "green": [
+     0.254,
+     -0.1222,
+     0.015
+    ]
+   },
+   "category": "success",
+   "arm_proximity": {
+    "seed": 100170,
+    "success_tracker": true,
+    "steps_tracker": 403,
+    "min_dist_m": 0.079835,
+    "min_dist_is_lower_bound": true,
+    "min_hull_m": 0.079835,
+    "min_box_m": 0.101219,
+    "min_surface_m": null,
+    "n_steps_lt1cm": 0,
+    "n_steps_lt3mm": 0,
+    "n_steps_interpenetration": 0,
+    "n_steps_box_overlap": 0,
+    "n_steps_hull_overlap": 0,
+    "n_surface_evals": 0,
+    "first_lt1cm_step": null,
+    "close_pairs": {},
+    "prox_time_s": 2.7,
+    "eval_seed": 100170,
+    "eval_success": true,
+    "eval_steps": 403
+   }
+  },
+  {
+   "seed": 100171,
+   "success": true,
+   "steps": 333,
+   "wall": 2.02968692779541,
+   "ever_grasp": {
+    "red": true,
+    "green": true
+   },
+   "max_red_bottom": 0.10232397397892057,
+   "events": [
+    [
+     2,
+     "sort: concurrent=False"
+    ],
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     61,
+     "right: descend"
+    ],
+    [
+     82,
+     "right: close"
+    ],
+    [
+     98,
+     "right: lift"
+    ],
+    [
+     122,
+     "right: picked red gripper=0.194 ok=True"
+    ],
+    [
+     122,
+     "left: pregrasp"
+    ],
+    [
+     185,
+     "left: descend"
+    ],
+    [
+     206,
+     "left: close"
+    ],
+    [
+     222,
+     "left: lift"
+    ],
+    [
+     246,
+     "left: picked green gripper=0.176 ok=True"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.07,
+    "green": 0.07
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.19438883662223816,
+    0.17608028650283813
+   ],
+   "attempts": {
+    "right": 1,
+    "left": 1
+   },
+   "final": {
+    "red": [
+     0.254,
+     -0.4777,
+     0.015
+    ],
+    "green": [
+     0.2515,
+     -0.1222,
+     0.015
+    ]
+   },
+   "category": "success",
+   "arm_proximity": {
+    "seed": 100171,
+    "success_tracker": true,
+    "steps_tracker": 333,
+    "min_dist_m": 0.10053,
+    "min_dist_is_lower_bound": true,
+    "min_hull_m": 0.10053,
+    "min_box_m": 0.15,
+    "min_surface_m": null,
+    "n_steps_lt1cm": 0,
+    "n_steps_lt3mm": 0,
+    "n_steps_interpenetration": 0,
+    "n_steps_box_overlap": 0,
+    "n_steps_hull_overlap": 0,
+    "n_surface_evals": 0,
+    "first_lt1cm_step": null,
+    "close_pairs": {},
+    "prox_time_s": 2.03,
+    "eval_seed": 100171,
+    "eval_success": true,
+    "eval_steps": 333
+   }
+  },
+  {
+   "seed": 100172,
+   "success": true,
+   "steps": 360,
+   "wall": 2.1954305171966553,
+   "ever_grasp": {
+    "red": true,
+    "green": true
+   },
+   "max_red_bottom": 0.1017561272246055,
+   "events": [
+    [
+     2,
+     "sort: concurrent=False"
+    ],
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     73,
+     "right: descend"
+    ],
+    [
+     94,
+     "right: close"
+    ],
+    [
+     110,
+     "right: lift"
+    ],
+    [
+     134,
+     "right: picked red gripper=0.183 ok=True"
+    ],
+    [
+     134,
+     "left: pregrasp"
+    ],
+    [
+     213,
+     "left: descend"
+    ],
+    [
+     234,
+     "left: close"
+    ],
+    [
+     250,
+     "left: lift"
+    ],
+    [
+     274,
+     "left: picked green gripper=0.179 ok=True"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.04,
+    "green": 0.05
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.18314683437347412,
+    0.17919601500034332
+   ],
+   "attempts": {
+    "right": 1,
+    "left": 1
+   },
+   "final": {
+    "red": [
+     0.2541,
+     -0.4786,
+     0.015
+    ],
+    "green": [
+     0.2546,
+     -0.1219,
+     0.015
+    ]
+   },
+   "category": "success",
+   "arm_proximity": {
+    "seed": 100172,
+    "success_tracker": true,
+    "steps_tracker": 360,
+    "min_dist_m": 0.083979,
+    "min_dist_is_lower_bound": true,
+    "min_hull_m": 0.083979,
+    "min_box_m": 0.116318,
+    "min_surface_m": null,
+    "n_steps_lt1cm": 0,
+    "n_steps_lt3mm": 0,
+    "n_steps_interpenetration": 0,
+    "n_steps_box_overlap": 0,
+    "n_steps_hull_overlap": 0,
+    "n_surface_evals": 0,
+    "first_lt1cm_step": null,
+    "close_pairs": {},
+    "prox_time_s": 2.2,
+    "eval_seed": 100172,
+    "eval_success": true,
+    "eval_steps": 360
+   }
+  },
+  {
+   "seed": 100173,
+   "success": true,
+   "steps": 355,
+   "wall": 2.8440213203430176,
+   "ever_grasp": {
+    "red": true,
+    "green": true
+   },
+   "max_red_bottom": 0.1082734709271517,
+   "events": [
+    [
+     2,
+     "sort: concurrent=False"
+    ],
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     84,
+     "right: descend"
+    ],
+    [
+     90,
+     "right: close"
+    ],
+    [
+     106,
+     "right: lift"
+    ],
+    [
+     131,
+     "right: picked red gripper=0.203 ok=True"
+    ],
+    [
+     131,
+     "left: pregrasp"
+    ],
+    [
+     210,
+     "left: descend"
+    ],
+    [
+     227,
+     "left: close"
+    ],
+    [
+     243,
+     "left: lift"
+    ],
+    [
+     267,
+     "left: picked green gripper=0.181 ok=True"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.06,
+    "green": 0.09
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.2029484063386917,
+    0.18053266406059265
+   ],
+   "attempts": {
+    "right": 1,
+    "left": 1
+   },
+   "final": {
+    "red": [
+     0.2546,
+     -0.4781,
+     0.015
+    ],
+    "green": [
+     0.2538,
+     -0.1199,
+     0.015
+    ]
+   },
+   "category": "success",
+   "arm_proximity": {
+    "seed": 100173,
+    "success_tracker": true,
+    "steps_tracker": 355,
+    "min_dist_m": 0.03512,
+    "min_dist_is_lower_bound": true,
+    "min_hull_m": 0.03512,
+    "min_box_m": 0.038178,
+    "min_surface_m": null,
+    "n_steps_lt1cm": 0,
+    "n_steps_lt3mm": 0,
+    "n_steps_interpenetration": 0,
+    "n_steps_box_overlap": 0,
+    "n_steps_hull_overlap": 0,
+    "n_surface_evals": 0,
+    "first_lt1cm_step": null,
+    "close_pairs": {},
+    "prox_time_s": 2.84,
+    "eval_seed": 100173,
+    "eval_success": true,
+    "eval_steps": 355
+   }
+  },
+  {
+   "seed": 100174,
+   "success": true,
+   "steps": 357,
+   "wall": 2.9714865684509277,
+   "ever_grasp": {
+    "red": true,
+    "green": true
+   },
+   "max_red_bottom": 0.11438341817717082,
+   "events": [
+    [
+     2,
+     "sort: concurrent=False"
+    ],
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     84,
+     "right: descend"
+    ],
+    [
+     98,
+     "right: close"
+    ],
+    [
+     114,
+     "right: lift"
+    ],
+    [
+     139,
+     "right: picked red gripper=0.245 ok=True"
+    ],
+    [
+     139,
+     "left: pregrasp"
+    ],
+    [
+     221,
+     "left: descend"
+    ],
+    [
+     227,
+     "left: close"
+    ],
+    [
+     243,
+     "left: lift"
+    ],
+    [
+     267,
+     "left: picked green gripper=0.243 ok=True"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.08,
+    "green": 0.06
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.2446284294128418,
+    0.2426190972328186
+   ],
+   "attempts": {
+    "right": 1,
+    "left": 1
+   },
+   "final": {
+    "red": [
+     0.2541,
+     -0.4817,
+     0.015
+    ],
+    "green": [
+     0.2597,
+     -0.1252,
+     0.015
+    ]
+   },
+   "category": "success",
+   "arm_proximity": {
+    "seed": 100174,
+    "success_tracker": true,
+    "steps_tracker": 357,
+    "min_dist_m": 0.067201,
+    "min_dist_is_lower_bound": true,
+    "min_hull_m": 0.067201,
+    "min_box_m": 0.100488,
+    "min_surface_m": null,
+    "n_steps_lt1cm": 0,
+    "n_steps_lt3mm": 0,
+    "n_steps_interpenetration": 0,
+    "n_steps_box_overlap": 0,
+    "n_steps_hull_overlap": 0,
+    "n_surface_evals": 0,
+    "first_lt1cm_step": null,
+    "close_pairs": {},
+    "prox_time_s": 2.97,
+    "eval_seed": 100174,
+    "eval_success": true,
+    "eval_steps": 357
+   }
+  },
+  {
+   "seed": 100175,
+   "success": true,
+   "steps": 416,
+   "wall": 3.0117087364196777,
+   "ever_grasp": {
+    "red": true,
+    "green": true
+   },
+   "max_red_bottom": 0.1119176474430808,
+   "events": [
+    [
+     2,
+     "sort: concurrent=False"
+    ],
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     84,
+     "right: descend"
+    ],
+    [
+     95,
+     "right: close"
+    ],
+    [
+     111,
+     "right: lift"
+    ],
+    [
+     136,
+     "right: picked red gripper=0.223 ok=True"
+    ],
+    [
+     136,
+     "left: pregrasp"
+    ],
+    [
+     218,
+     "left: descend"
+    ],
+    [
+     239,
+     "left: close"
+    ],
+    [
+     255,
+     "left: lift"
+    ],
+    [
+     279,
+     "left: picked green gripper=0.189 ok=True"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.06,
+    "green": 0.08
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.22276102006435394,
+    0.18884651362895966
+   ],
+   "attempts": {
+    "right": 1,
+    "left": 1
+   },
+   "final": {
+    "red": [
+     0.2544,
+     -0.4773,
+     0.015
+    ],
+    "green": [
+     0.2538,
+     -0.1224,
+     0.015
+    ]
+   },
+   "category": "success",
+   "arm_proximity": {
+    "seed": 100175,
+    "success_tracker": true,
+    "steps_tracker": 416,
+    "min_dist_m": 0.089133,
+    "min_dist_is_lower_bound": true,
+    "min_hull_m": 0.089133,
+    "min_box_m": 0.114593,
+    "min_surface_m": null,
+    "n_steps_lt1cm": 0,
+    "n_steps_lt3mm": 0,
+    "n_steps_interpenetration": 0,
+    "n_steps_box_overlap": 0,
+    "n_steps_hull_overlap": 0,
+    "n_surface_evals": 0,
+    "first_lt1cm_step": null,
+    "close_pairs": {},
+    "prox_time_s": 3.01,
+    "eval_seed": 100175,
+    "eval_success": true,
+    "eval_steps": 416
+   }
+  },
+  {
+   "seed": 100176,
+   "success": true,
+   "steps": 359,
+   "wall": 3.116549015045166,
+   "ever_grasp": {
+    "red": true,
+    "green": true
+   },
+   "max_red_bottom": 0.10543519584600464,
+   "events": [
+    [
+     2,
+     "sort: concurrent=False"
+    ],
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     84,
+     "right: descend"
+    ],
+    [
+     95,
+     "right: close"
+    ],
+    [
+     111,
+     "right: lift"
+    ],
+    [
+     135,
+     "right: picked red gripper=0.192 ok=True"
+    ],
+    [
+     135,
+     "left: pregrasp"
+    ],
+    [
+     217,
+     "left: descend"
+    ],
+    [
+     231,
+     "left: close"
+    ],
+    [
+     247,
+     "left: lift"
+    ],
+    [
+     271,
+     "left: picked green gripper=0.195 ok=True"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.07,
+    "green": 0.06
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.19174383580684662,
+    0.19455431401729584
+   ],
+   "attempts": {
+    "right": 1,
+    "left": 1
+   },
+   "final": {
+    "red": [
+     0.2538,
+     -0.4795,
+     0.015
+    ],
+    "green": [
+     0.2544,
+     -0.1203,
+     0.015
+    ]
+   },
+   "category": "success",
+   "arm_proximity": {
+    "seed": 100176,
+    "success_tracker": true,
+    "steps_tracker": 359,
+    "min_dist_m": 0.021164,
+    "min_dist_is_lower_bound": true,
+    "min_hull_m": 0.021164,
+    "min_box_m": 0.085831,
+    "min_surface_m": null,
+    "n_steps_lt1cm": 0,
+    "n_steps_lt3mm": 0,
+    "n_steps_interpenetration": 0,
+    "n_steps_box_overlap": 0,
+    "n_steps_hull_overlap": 0,
+    "n_surface_evals": 0,
+    "first_lt1cm_step": null,
+    "close_pairs": {},
+    "prox_time_s": 3.12,
+    "eval_seed": 100176,
+    "eval_success": true,
+    "eval_steps": 359
+   }
+  },
+  {
+   "seed": 100177,
+   "success": true,
+   "steps": 358,
+   "wall": 2.8237321376800537,
+   "ever_grasp": {
+    "red": true,
+    "green": true
+   },
+   "max_red_bottom": 0.11365356239802821,
+   "events": [
+    [
+     2,
+     "sort: concurrent=False"
+    ],
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     84,
+     "right: descend"
+    ],
+    [
+     105,
+     "right: close"
+    ],
+    [
+     121,
+     "right: lift"
+    ],
+    [
+     146,
+     "right: picked red gripper=0.227 ok=True"
+    ],
+    [
+     146,
+     "left: pregrasp"
+    ],
+    [
+     228,
+     "left: descend"
+    ],
+    [
+     234,
+     "left: close"
+    ],
+    [
+     250,
+     "left: lift"
+    ],
+    [
+     274,
+     "left: picked green gripper=0.193 ok=True"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.07,
+    "green": 0.06
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.2265026867389679,
+    0.1928097903728485
+   ],
+   "attempts": {
+    "right": 1,
+    "left": 1
+   },
+   "final": {
+    "red": [
+     0.2521,
+     -0.4843,
+     0.015
+    ],
+    "green": [
+     0.2543,
+     -0.1212,
+     0.015
+    ]
+   },
+   "category": "success",
+   "arm_proximity": {
+    "seed": 100177,
+    "success_tracker": true,
+    "steps_tracker": 358,
+    "min_dist_m": 0.081271,
+    "min_dist_is_lower_bound": true,
+    "min_hull_m": 0.081271,
+    "min_box_m": 0.081586,
+    "min_surface_m": null,
+    "n_steps_lt1cm": 0,
+    "n_steps_lt3mm": 0,
+    "n_steps_interpenetration": 0,
+    "n_steps_box_overlap": 0,
+    "n_steps_hull_overlap": 0,
+    "n_surface_evals": 0,
+    "first_lt1cm_step": null,
+    "close_pairs": {},
+    "prox_time_s": 2.82,
+    "eval_seed": 100177,
+    "eval_success": true,
+    "eval_steps": 358
+   }
+  },
+  {
+   "seed": 100178,
+   "success": true,
+   "steps": 355,
+   "wall": 2.7207655906677246,
+   "ever_grasp": {
+    "red": true,
+    "green": true
+   },
+   "max_red_bottom": 0.10485018538853323,
+   "events": [
+    [
+     2,
+     "sort: concurrent=False"
+    ],
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     81,
+     "right: descend"
+    ],
+    [
+     98,
+     "right: close"
+    ],
+    [
+     114,
+     "right: lift"
+    ],
+    [
+     138,
+     "right: picked red gripper=0.185 ok=True"
+    ],
+    [
+     138,
+     "left: pregrasp"
+    ],
+    [
+     220,
+     "left: descend"
+    ],
+    [
+     231,
+     "left: close"
+    ],
+    [
+     247,
+     "left: lift"
+    ],
+    [
+     271,
+     "left: picked green gripper=0.180 ok=True"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.07,
+    "green": 0.05
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.1848987340927124,
+    0.17995786666870117
+   ],
+   "attempts": {
+    "right": 1,
+    "left": 1
+   },
+   "final": {
+    "red": [
+     0.2542,
+     -0.4789,
+     0.015
+    ],
+    "green": [
+     0.2533,
+     -0.1231,
+     0.015
+    ]
+   },
+   "category": "success",
+   "arm_proximity": {
+    "seed": 100178,
+    "success_tracker": true,
+    "steps_tracker": 355,
+    "min_dist_m": 0.055824,
+    "min_dist_is_lower_bound": true,
+    "min_hull_m": 0.055824,
+    "min_box_m": 0.098114,
+    "min_surface_m": null,
+    "n_steps_lt1cm": 0,
+    "n_steps_lt3mm": 0,
+    "n_steps_interpenetration": 0,
+    "n_steps_box_overlap": 0,
+    "n_steps_hull_overlap": 0,
+    "n_surface_evals": 0,
+    "first_lt1cm_step": null,
+    "close_pairs": {},
+    "prox_time_s": 2.72,
+    "eval_seed": 100178,
+    "eval_success": true,
+    "eval_steps": 355
+   }
+  },
+  {
+   "seed": 100179,
+   "success": true,
+   "steps": 413,
+   "wall": 2.639355421066284,
+   "ever_grasp": {
+    "red": true,
+    "green": true
+   },
+   "max_red_bottom": 0.10202744320478169,
+   "events": [
+    [
+     2,
+     "sort: concurrent=False"
+    ],
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     75,
+     "right: descend"
+    ],
+    [
+     96,
+     "right: close"
+    ],
+    [
+     112,
+     "right: lift"
+    ],
+    [
+     136,
+     "right: picked red gripper=0.181 ok=True"
+    ],
+    [
+     136,
+     "left: pregrasp"
+    ],
+    [
+     218,
+     "left: descend"
+    ],
+    [
+     239,
+     "left: close"
+    ],
+    [
+     255,
+     "left: lift"
+    ],
+    [
+     278,
+     "left: picked green gripper=0.216 ok=True"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.06,
+    "green": 0.08
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.1805451661348343,
+    0.21622565388679504
+   ],
+   "attempts": {
+    "right": 1,
+    "left": 1
+   },
+   "final": {
+    "red": [
+     0.2537,
+     -0.4771,
+     0.015
+    ],
+    "green": [
+     0.2639,
+     -0.1118,
+     0.015
+    ]
+   },
+   "category": "success",
+   "arm_proximity": {
+    "seed": 100179,
+    "success_tracker": true,
+    "steps_tracker": 413,
+    "min_dist_m": 0.082635,
+    "min_dist_is_lower_bound": true,
+    "min_hull_m": 0.082635,
+    "min_box_m": 0.094816,
+    "min_surface_m": null,
+    "n_steps_lt1cm": 0,
+    "n_steps_lt3mm": 0,
+    "n_steps_interpenetration": 0,
+    "n_steps_box_overlap": 0,
+    "n_steps_hull_overlap": 0,
+    "n_surface_evals": 0,
+    "first_lt1cm_step": null,
+    "close_pairs": {},
+    "prox_time_s": 2.64,
+    "eval_seed": 100179,
+    "eval_success": true,
+    "eval_steps": 413
+   }
+  },
+  {
+   "seed": 100180,
+   "success": true,
+   "steps": 414,
+   "wall": 2.6159610748291016,
+   "ever_grasp": {
+    "red": true,
+    "green": true
+   },
+   "max_red_bottom": 0.10332509558299915,
+   "events": [
+    [
+     2,
+     "sort: concurrent=False"
+    ],
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     76,
+     "right: descend"
+    ],
+    [
+     97,
+     "right: close"
+    ],
+    [
+     113,
+     "right: lift"
+    ],
+    [
+     137,
+     "right: picked red gripper=0.190 ok=True"
+    ],
+    [
+     137,
+     "left: pregrasp"
+    ],
+    [
+     219,
+     "left: descend"
+    ],
+    [
+     240,
+     "left: close"
+    ],
+    [
+     256,
+     "left: lift"
+    ],
+    [
+     280,
+     "left: picked green gripper=0.212 ok=True"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.06,
+    "green": 0.07
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.18966123461723328,
+    0.21189862489700317
+   ],
+   "attempts": {
+    "right": 1,
+    "left": 1
+   },
+   "final": {
+    "red": [
+     0.2544,
+     -0.4792,
+     0.015
+    ],
+    "green": [
+     0.2659,
+     -0.1137,
+     0.015
+    ]
+   },
+   "category": "success",
+   "arm_proximity": {
+    "seed": 100180,
+    "success_tracker": true,
+    "steps_tracker": 414,
+    "min_dist_m": 0.086968,
+    "min_dist_is_lower_bound": true,
+    "min_hull_m": 0.086968,
+    "min_box_m": 0.094226,
+    "min_surface_m": null,
+    "n_steps_lt1cm": 0,
+    "n_steps_lt3mm": 0,
+    "n_steps_interpenetration": 0,
+    "n_steps_box_overlap": 0,
+    "n_steps_hull_overlap": 0,
+    "n_surface_evals": 0,
+    "first_lt1cm_step": null,
+    "close_pairs": {},
+    "prox_time_s": 2.62,
+    "eval_seed": 100180,
+    "eval_success": true,
+    "eval_steps": 414
+   }
+  },
+  {
+   "seed": 100181,
+   "success": true,
+   "steps": 361,
+   "wall": 2.6223175525665283,
+   "ever_grasp": {
+    "red": true,
+    "green": true
+   },
+   "max_red_bottom": 0.1040891310561593,
+   "events": [
+    [
+     2,
+     "sort: concurrent=False"
+    ],
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     81,
+     "right: descend"
+    ],
+    [
+     98,
+     "right: close"
+    ],
+    [
+     114,
+     "right: lift"
+    ],
+    [
+     138,
+     "right: picked red gripper=0.182 ok=True"
+    ],
+    [
+     138,
+     "left: pregrasp"
+    ],
+    [
+     210,
+     "left: descend"
+    ],
+    [
+     231,
+     "left: close"
+    ],
+    [
+     247,
+     "left: lift"
+    ],
+    [
+     271,
+     "left: picked green gripper=0.185 ok=True"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.06,
+    "green": 0.08
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.1819048970937729,
+    0.18525482714176178
+   ],
+   "attempts": {
+    "right": 1,
+    "left": 1
+   },
+   "final": {
+    "red": [
+     0.2546,
+     -0.4781,
+     0.015
+    ],
+    "green": [
+     0.2541,
+     -0.1219,
+     0.015
+    ]
+   },
+   "category": "success",
+   "arm_proximity": {
+    "seed": 100181,
+    "success_tracker": true,
+    "steps_tracker": 361,
+    "min_dist_m": 0.031278,
+    "min_dist_is_lower_bound": true,
+    "min_hull_m": 0.031278,
+    "min_box_m": 0.101498,
+    "min_surface_m": null,
+    "n_steps_lt1cm": 0,
+    "n_steps_lt3mm": 0,
+    "n_steps_interpenetration": 0,
+    "n_steps_box_overlap": 0,
+    "n_steps_hull_overlap": 0,
+    "n_surface_evals": 0,
+    "first_lt1cm_step": null,
+    "close_pairs": {},
+    "prox_time_s": 2.62,
+    "eval_seed": 100181,
+    "eval_success": true,
+    "eval_steps": 361
+   }
+  },
+  {
+   "seed": 100182,
+   "success": true,
+   "steps": 346,
+   "wall": 2.6011455059051514,
+   "ever_grasp": {
+    "red": true,
+    "green": true
+   },
+   "max_red_bottom": 0.10335811667100474,
+   "events": [
+    [
+     2,
+     "sort: concurrent=False"
+    ],
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     80,
+     "right: descend"
+    ],
+    [
+     97,
+     "right: close"
+    ],
+    [
+     113,
+     "right: lift"
+    ],
+    [
+     137,
+     "right: picked red gripper=0.180 ok=True"
+    ],
+    [
+     137,
+     "left: pregrasp"
+    ],
+    [
+     219,
+     "left: descend"
+    ],
+    [
+     225,
+     "left: close"
+    ],
+    [
+     241,
+     "left: lift"
+    ],
+    [
+     265,
+     "left: picked green gripper=0.185 ok=True"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.07,
+    "green": 0.05
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.1803210824728012,
+    0.18533238768577576
+   ],
+   "attempts": {
+    "right": 1,
+    "left": 1
+   },
+   "final": {
+    "red": [
+     0.2517,
+     -0.4805,
+     0.015
+    ],
+    "green": [
+     0.2548,
+     -0.1203,
+     0.015
+    ]
+   },
+   "category": "success",
+   "arm_proximity": {
+    "seed": 100182,
+    "success_tracker": true,
+    "steps_tracker": 346,
+    "min_dist_m": 0.083956,
+    "min_dist_is_lower_bound": true,
+    "min_hull_m": 0.083956,
+    "min_box_m": 0.10172,
+    "min_surface_m": null,
+    "n_steps_lt1cm": 0,
+    "n_steps_lt3mm": 0,
+    "n_steps_interpenetration": 0,
+    "n_steps_box_overlap": 0,
+    "n_steps_hull_overlap": 0,
+    "n_surface_evals": 0,
+    "first_lt1cm_step": null,
+    "close_pairs": {},
+    "prox_time_s": 2.6,
+    "eval_seed": 100182,
+    "eval_success": true,
+    "eval_steps": 346
+   }
+  },
+  {
+   "seed": 100183,
+   "success": true,
+   "steps": 338,
+   "wall": 2.0390987396240234,
+   "ever_grasp": {
+    "red": true,
+    "green": true
+   },
+   "max_red_bottom": 0.10272366404296132,
+   "events": [
+    [
+     2,
+     "sort: concurrent=False"
+    ],
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     65,
+     "right: descend"
+    ],
+    [
+     86,
+     "right: close"
+    ],
+    [
+     102,
+     "right: lift"
+    ],
+    [
+     126,
+     "right: picked red gripper=0.193 ok=True"
+    ],
+    [
+     126,
+     "left: pregrasp"
+    ],
+    [
+     190,
+     "left: descend"
+    ],
+    [
+     211,
+     "left: close"
+    ],
+    [
+     227,
+     "left: lift"
+    ],
+    [
+     251,
+     "left: picked green gripper=0.178 ok=True"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.07,
+    "green": 0.09
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.19326819479465485,
+    0.17842493951320648
+   ],
+   "attempts": {
+    "right": 1,
+    "left": 1
+   },
+   "final": {
+    "red": [
+     0.2541,
+     -0.4784,
+     0.015
+    ],
+    "green": [
+     0.2536,
+     -0.1237,
+     0.015
+    ]
+   },
+   "category": "success",
+   "arm_proximity": {
+    "seed": 100183,
+    "success_tracker": true,
+    "steps_tracker": 338,
+    "min_dist_m": 0.086958,
+    "min_dist_is_lower_bound": true,
+    "min_hull_m": 0.086958,
+    "min_box_m": 0.15,
+    "min_surface_m": null,
+    "n_steps_lt1cm": 0,
+    "n_steps_lt3mm": 0,
+    "n_steps_interpenetration": 0,
+    "n_steps_box_overlap": 0,
+    "n_steps_hull_overlap": 0,
+    "n_surface_evals": 0,
+    "first_lt1cm_step": null,
+    "close_pairs": {},
+    "prox_time_s": 2.04,
+    "eval_seed": 100183,
+    "eval_success": true,
+    "eval_steps": 338
+   }
+  },
+  {
+   "seed": 100184,
+   "success": true,
+   "steps": 362,
+   "wall": 2.3838319778442383,
+   "ever_grasp": {
+    "red": true,
+    "green": true
+   },
+   "max_red_bottom": 0.10357997011137224,
+   "events": [
+    [
+     2,
+     "sort: concurrent=False"
+    ],
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     80,
+     "right: descend"
+    ],
+    [
+     97,
+     "right: close"
+    ],
+    [
+     113,
+     "right: lift"
+    ],
+    [
+     137,
+     "right: picked red gripper=0.193 ok=True"
+    ],
+    [
+     137,
+     "left: pregrasp"
+    ],
+    [
+     213,
+     "left: descend"
+    ],
+    [
+     234,
+     "left: close"
+    ],
+    [
+     250,
+     "left: lift"
+    ],
+    [
+     274,
+     "left: picked green gripper=0.179 ok=True"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.06,
+    "green": 0.06
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.1929018795490265,
+    0.1791764348745346
+   ],
+   "attempts": {
+    "right": 1,
+    "left": 1
+   },
+   "final": {
+    "red": [
+     0.2538,
+     -0.478,
+     0.015
+    ],
+    "green": [
+     0.2542,
+     -0.1232,
+     0.015
+    ]
+   },
+   "category": "success",
+   "arm_proximity": {
+    "seed": 100184,
+    "success_tracker": true,
+    "steps_tracker": 362,
+    "min_dist_m": 0.077291,
+    "min_dist_is_lower_bound": true,
+    "min_hull_m": 0.077291,
+    "min_box_m": 0.128778,
+    "min_surface_m": null,
+    "n_steps_lt1cm": 0,
+    "n_steps_lt3mm": 0,
+    "n_steps_interpenetration": 0,
+    "n_steps_box_overlap": 0,
+    "n_steps_hull_overlap": 0,
+    "n_surface_evals": 0,
+    "first_lt1cm_step": null,
+    "close_pairs": {},
+    "prox_time_s": 2.38,
+    "eval_seed": 100184,
+    "eval_success": true,
+    "eval_steps": 362
+   }
+  },
+  {
+   "seed": 100185,
+   "success": true,
+   "steps": 351,
+   "wall": 2.4312915802001953,
+   "ever_grasp": {
+    "red": true,
+    "green": true
+   },
+   "max_red_bottom": 0.1124225939357893,
+   "events": [
+    [
+     2,
+     "sort: concurrent=False"
+    ],
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     84,
+     "right: descend"
+    ],
+    [
+     98,
+     "right: close"
+    ],
+    [
+     114,
+     "right: lift"
+    ],
+    [
+     139,
+     "right: picked red gripper=0.250 ok=True"
+    ],
+    [
+     139,
+     "left: pregrasp"
+    ],
+    [
+     201,
+     "left: descend"
+    ],
+    [
+     222,
+     "left: close"
+    ],
+    [
+     238,
+     "left: lift"
+    ],
+    [
+     262,
+     "left: picked green gripper=0.181 ok=True"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.08,
+    "green": 0.07
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.24983960390090942,
+    0.1805880218744278
+   ],
+   "attempts": {
+    "right": 1,
+    "left": 1
+   },
+   "final": {
+    "red": [
+     0.2533,
+     -0.4798,
+     0.015
+    ],
+    "green": [
+     0.2524,
+     -0.1199,
+     0.015
+    ]
+   },
+   "category": "success",
+   "arm_proximity": {
+    "seed": 100185,
+    "success_tracker": true,
+    "steps_tracker": 351,
+    "min_dist_m": 0.100446,
+    "min_dist_is_lower_bound": true,
+    "min_hull_m": 0.100446,
+    "min_box_m": 0.123258,
+    "min_surface_m": null,
+    "n_steps_lt1cm": 0,
+    "n_steps_lt3mm": 0,
+    "n_steps_interpenetration": 0,
+    "n_steps_box_overlap": 0,
+    "n_steps_hull_overlap": 0,
+    "n_surface_evals": 0,
+    "first_lt1cm_step": null,
+    "close_pairs": {},
+    "prox_time_s": 2.43,
+    "eval_seed": 100185,
+    "eval_success": true,
+    "eval_steps": 351
+   }
+  },
+  {
+   "seed": 100186,
+   "success": true,
+   "steps": 336,
+   "wall": 2.060628652572632,
+   "ever_grasp": {
+    "red": true,
+    "green": true
+   },
+   "max_red_bottom": 0.10474181518206901,
+   "events": [
+    [
+     2,
+     "sort: concurrent=False"
+    ],
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     80,
+     "right: descend"
+    ],
+    [
+     97,
+     "right: close"
+    ],
+    [
+     113,
+     "right: lift"
+    ],
+    [
+     137,
+     "right: picked red gripper=0.198 ok=True"
+    ],
+    [
+     137,
+     "left: pregrasp"
+    ],
+    [
+     191,
+     "left: descend"
+    ],
+    [
+     212,
+     "left: close"
+    ],
+    [
+     228,
+     "left: lift"
+    ],
+    [
+     252,
+     "left: picked green gripper=0.190 ok=True"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.07,
+    "green": 0.06
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.19843125343322754,
+    0.19047433137893677
+   ],
+   "attempts": {
+    "right": 1,
+    "left": 1
+   },
+   "final": {
+    "red": [
+     0.2544,
+     -0.4792,
+     0.015
+    ],
+    "green": [
+     0.2544,
+     -0.1229,
+     0.015
+    ]
+   },
+   "category": "success",
+   "arm_proximity": {
+    "seed": 100186,
+    "success_tracker": true,
+    "steps_tracker": 336,
+    "min_dist_m": 0.093862,
+    "min_dist_is_lower_bound": true,
+    "min_hull_m": 0.093862,
+    "min_box_m": 0.15,
+    "min_surface_m": null,
+    "n_steps_lt1cm": 0,
+    "n_steps_lt3mm": 0,
+    "n_steps_interpenetration": 0,
+    "n_steps_box_overlap": 0,
+    "n_steps_hull_overlap": 0,
+    "n_surface_evals": 0,
+    "first_lt1cm_step": null,
+    "close_pairs": {},
+    "prox_time_s": 2.06,
+    "eval_seed": 100186,
+    "eval_success": true,
+    "eval_steps": 336
+   }
+  },
+  {
+   "seed": 100187,
+   "success": true,
+   "steps": 344,
+   "wall": 2.210381031036377,
+   "ever_grasp": {
+    "red": true,
+    "green": true
+   },
+   "max_red_bottom": 0.10369139465375002,
+   "events": [
+    [
+     2,
+     "sort: concurrent=False"
+    ],
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     80,
+     "right: descend"
+    ],
+    [
+     97,
+     "right: close"
+    ],
+    [
+     113,
+     "right: lift"
+    ],
+    [
+     137,
+     "right: picked red gripper=0.183 ok=True"
+    ],
+    [
+     137,
+     "left: pregrasp"
+    ],
+    [
+     195,
+     "left: descend"
+    ],
+    [
+     216,
+     "left: close"
+    ],
+    [
+     232,
+     "left: lift"
+    ],
+    [
+     256,
+     "left: picked green gripper=0.195 ok=True"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.07,
+    "green": 0.07
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.18275940418243408,
+    0.1953762173652649
+   ],
+   "attempts": {
+    "right": 1,
+    "left": 1
+   },
+   "final": {
+    "red": [
+     0.2541,
+     -0.4788,
+     0.015
+    ],
+    "green": [
+     0.2538,
+     -0.1219,
+     0.015
+    ]
+   },
+   "category": "success",
+   "arm_proximity": {
+    "seed": 100187,
+    "success_tracker": true,
+    "steps_tracker": 344,
+    "min_dist_m": 0.072627,
+    "min_dist_is_lower_bound": true,
+    "min_hull_m": 0.072627,
+    "min_box_m": 0.142987,
+    "min_surface_m": null,
+    "n_steps_lt1cm": 0,
+    "n_steps_lt3mm": 0,
+    "n_steps_interpenetration": 0,
+    "n_steps_box_overlap": 0,
+    "n_steps_hull_overlap": 0,
+    "n_surface_evals": 0,
+    "first_lt1cm_step": null,
+    "close_pairs": {},
+    "prox_time_s": 2.21,
+    "eval_seed": 100187,
+    "eval_success": true,
+    "eval_steps": 344
+   }
+  },
+  {
+   "seed": 100188,
+   "success": true,
+   "steps": 344,
+   "wall": 2.110150098800659,
+   "ever_grasp": {
+    "red": true,
+    "green": true
+   },
+   "max_red_bottom": 0.10373457817432621,
+   "events": [
+    [
+     2,
+     "sort: concurrent=False"
+    ],
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     72,
+     "right: descend"
+    ],
+    [
+     93,
+     "right: close"
+    ],
+    [
+     109,
+     "right: lift"
+    ],
+    [
+     133,
+     "right: picked red gripper=0.197 ok=True"
+    ],
+    [
+     133,
+     "left: pregrasp"
+    ],
+    [
+     191,
+     "left: descend"
+    ],
+    [
+     212,
+     "left: close"
+    ],
+    [
+     228,
+     "left: lift"
+    ],
+    [
+     252,
+     "left: picked green gripper=0.181 ok=True"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.09,
+    "green": 0.08
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.1970246285200119,
+    0.18086862564086914
+   ],
+   "attempts": {
+    "right": 1,
+    "left": 1
+   },
+   "final": {
+    "red": [
+     0.2541,
+     -0.4792,
+     0.015
+    ],
+    "green": [
+     0.2517,
+     -0.1232,
+     0.015
+    ]
+   },
+   "category": "success",
+   "arm_proximity": {
+    "seed": 100188,
+    "success_tracker": true,
+    "steps_tracker": 344,
+    "min_dist_m": 0.08937,
+    "min_dist_is_lower_bound": true,
+    "min_hull_m": 0.08937,
+    "min_box_m": 0.15,
+    "min_surface_m": null,
+    "n_steps_lt1cm": 0,
+    "n_steps_lt3mm": 0,
+    "n_steps_interpenetration": 0,
+    "n_steps_box_overlap": 0,
+    "n_steps_hull_overlap": 0,
+    "n_surface_evals": 0,
+    "first_lt1cm_step": null,
+    "close_pairs": {},
+    "prox_time_s": 2.11,
+    "eval_seed": 100188,
+    "eval_success": true,
+    "eval_steps": 344
+   }
+  },
+  {
+   "seed": 100189,
+   "success": true,
+   "steps": 356,
+   "wall": 2.959697961807251,
+   "ever_grasp": {
+    "red": true,
+    "green": true
+   },
+   "max_red_bottom": 0.11339135509600798,
+   "events": [
+    [
+     2,
+     "sort: concurrent=False"
+    ],
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     84,
+     "right: descend"
+    ],
+    [
+     101,
+     "right: close"
+    ],
+    [
+     117,
+     "right: lift"
+    ],
+    [
+     142,
+     "right: picked red gripper=0.226 ok=True"
+    ],
+    [
+     142,
+     "left: pregrasp"
+    ],
+    [
+     224,
+     "left: descend"
+    ],
+    [
+     230,
+     "left: close"
+    ],
+    [
+     246,
+     "left: lift"
+    ],
+    [
+     270,
+     "left: picked green gripper=0.196 ok=True"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.08,
+    "green": 0.07
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.22648058831691742,
+    0.19593286514282227
+   ],
+   "attempts": {
+    "right": 1,
+    "left": 1
+   },
+   "final": {
+    "red": [
+     0.2537,
+     -0.4831,
+     0.015
+    ],
+    "green": [
+     0.2543,
+     -0.1212,
+     0.015
+    ]
+   },
+   "category": "success",
+   "arm_proximity": {
+    "seed": 100189,
+    "success_tracker": true,
+    "steps_tracker": 356,
+    "min_dist_m": 0.045784,
+    "min_dist_is_lower_bound": true,
+    "min_hull_m": 0.045784,
+    "min_box_m": 0.121132,
+    "min_surface_m": null,
+    "n_steps_lt1cm": 0,
+    "n_steps_lt3mm": 0,
+    "n_steps_interpenetration": 0,
+    "n_steps_box_overlap": 0,
+    "n_steps_hull_overlap": 0,
+    "n_surface_evals": 0,
+    "first_lt1cm_step": null,
+    "close_pairs": {},
+    "prox_time_s": 2.96,
+    "eval_seed": 100189,
+    "eval_success": true,
+    "eval_steps": 356
+   }
+  },
+  {
+   "seed": 100190,
+   "success": true,
+   "steps": 333,
+   "wall": 2.6253461837768555,
+   "ever_grasp": {
+    "red": true,
+    "green": true
+   },
+   "max_red_bottom": 0.10874867456106116,
+   "events": [
+    [
+     2,
+     "sort: concurrent=False"
+    ],
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     84,
+     "right: descend"
+    ],
+    [
+     90,
+     "right: close"
+    ],
+    [
+     106,
+     "right: lift"
+    ],
+    [
+     131,
+     "right: picked red gripper=0.220 ok=True"
+    ],
+    [
+     131,
+     "left: pregrasp"
+    ],
+    [
+     190,
+     "left: descend"
+    ],
+    [
+     211,
+     "left: close"
+    ],
+    [
+     227,
+     "left: lift"
+    ],
+    [
+     251,
+     "left: picked green gripper=0.194 ok=True"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.05,
+    "green": 0.06
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.2203797847032547,
+    0.19391587376594543
+   ],
+   "attempts": {
+    "right": 1,
+    "left": 1
+   },
+   "final": {
+    "red": [
+     0.2533,
+     -0.48,
+     0.015
+    ],
+    "green": [
+     0.2537,
+     -0.1203,
+     0.015
+    ]
+   },
+   "category": "success",
+   "arm_proximity": {
+    "seed": 100190,
+    "success_tracker": true,
+    "steps_tracker": 333,
+    "min_dist_m": 0.102852,
+    "min_dist_is_lower_bound": true,
+    "min_hull_m": 0.102852,
+    "min_box_m": 0.112401,
+    "min_surface_m": null,
+    "n_steps_lt1cm": 0,
+    "n_steps_lt3mm": 0,
+    "n_steps_interpenetration": 0,
+    "n_steps_box_overlap": 0,
+    "n_steps_hull_overlap": 0,
+    "n_surface_evals": 0,
+    "first_lt1cm_step": null,
+    "close_pairs": {},
+    "prox_time_s": 2.63,
+    "eval_seed": 100190,
+    "eval_success": true,
+    "eval_steps": 333
+   }
+  },
+  {
+   "seed": 100191,
+   "success": true,
+   "steps": 327,
+   "wall": 2.326934576034546,
+   "ever_grasp": {
+    "red": true,
+    "green": true
+   },
+   "max_red_bottom": 0.10871502015208365,
+   "events": [
+    [
+     2,
+     "sort: concurrent=False"
+    ],
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     84,
+     "right: descend"
+    ],
+    [
+     90,
+     "right: close"
+    ],
+    [
+     106,
+     "right: lift"
+    ],
+    [
+     130,
+     "right: picked red gripper=0.201 ok=True"
+    ],
+    [
+     130,
+     "left: pregrasp"
+    ],
+    [
+     181,
+     "left: descend"
+    ],
+    [
+     202,
+     "left: close"
+    ],
+    [
+     218,
+     "left: lift"
+    ],
+    [
+     242,
+     "left: picked green gripper=0.197 ok=True"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.07,
+    "green": 0.07
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.20115633308887482,
+    0.19652558863162994
+   ],
+   "attempts": {
+    "right": 1,
+    "left": 1
+   },
+   "final": {
+    "red": [
+     0.2545,
+     -0.4778,
+     0.015
+    ],
+    "green": [
+     0.2539,
+     -0.1225,
+     0.015
+    ]
+   },
+   "category": "success",
+   "arm_proximity": {
+    "seed": 100191,
+    "success_tracker": true,
+    "steps_tracker": 327,
+    "min_dist_m": 0.100407,
+    "min_dist_is_lower_bound": true,
+    "min_hull_m": 0.100407,
+    "min_box_m": 0.15,
+    "min_surface_m": null,
+    "n_steps_lt1cm": 0,
+    "n_steps_lt3mm": 0,
+    "n_steps_interpenetration": 0,
+    "n_steps_box_overlap": 0,
+    "n_steps_hull_overlap": 0,
+    "n_surface_evals": 0,
+    "first_lt1cm_step": null,
+    "close_pairs": {},
+    "prox_time_s": 2.33,
+    "eval_seed": 100191,
+    "eval_success": true,
+    "eval_steps": 327
+   }
+  },
+  {
+   "seed": 100192,
+   "success": true,
+   "steps": 358,
+   "wall": 2.5665595531463623,
+   "ever_grasp": {
+    "red": true,
+    "green": true
+   },
+   "max_red_bottom": 0.11195254270743367,
+   "events": [
+    [
+     2,
+     "sort: concurrent=False"
+    ],
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     84,
+     "right: descend"
+    ],
+    [
+     98,
+     "right: close"
+    ],
+    [
+     114,
+     "right: lift"
+    ],
+    [
+     139,
+     "right: picked red gripper=0.212 ok=True"
+    ],
+    [
+     139,
+     "left: pregrasp"
+    ],
+    [
+     213,
+     "left: descend"
+    ],
+    [
+     234,
+     "left: close"
+    ],
+    [
+     250,
+     "left: lift"
+    ],
+    [
+     274,
+     "left: picked green gripper=0.189 ok=True"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.05,
+    "green": 0.06
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.21225176751613617,
+    0.18902599811553955
+   ],
+   "attempts": {
+    "right": 1,
+    "left": 1
+   },
+   "final": {
+    "red": [
+     0.2537,
+     -0.4755,
+     0.015
+    ],
+    "green": [
+     0.2543,
+     -0.1204,
+     0.015
+    ]
+   },
+   "category": "success",
+   "arm_proximity": {
+    "seed": 100192,
+    "success_tracker": true,
+    "steps_tracker": 358,
+    "min_dist_m": 0.093176,
+    "min_dist_is_lower_bound": true,
+    "min_hull_m": 0.093176,
+    "min_box_m": 0.09504,
+    "min_surface_m": null,
+    "n_steps_lt1cm": 0,
+    "n_steps_lt3mm": 0,
+    "n_steps_interpenetration": 0,
+    "n_steps_box_overlap": 0,
+    "n_steps_hull_overlap": 0,
+    "n_surface_evals": 0,
+    "first_lt1cm_step": null,
+    "close_pairs": {},
+    "prox_time_s": 2.57,
+    "eval_seed": 100192,
+    "eval_success": true,
+    "eval_steps": 358
+   }
+  },
+  {
+   "seed": 100193,
+   "success": true,
+   "steps": 332,
+   "wall": 2.2671711444854736,
+   "ever_grasp": {
+    "red": true,
+    "green": true
+   },
+   "max_red_bottom": 0.10120540286288898,
+   "events": [
+    [
+     2,
+     "sort: concurrent=False"
+    ],
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     60,
+     "right: descend"
+    ],
+    [
+     81,
+     "right: close"
+    ],
+    [
+     97,
+     "right: lift"
+    ],
+    [
+     121,
+     "right: picked red gripper=0.185 ok=True"
+    ],
+    [
+     121,
+     "left: pregrasp"
+    ],
+    [
+     203,
+     "left: descend"
+    ],
+    [
+     209,
+     "left: close"
+    ],
+    [
+     225,
+     "left: lift"
+    ],
+    [
+     249,
+     "left: picked green gripper=0.188 ok=True"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.03,
+    "green": 0.07
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.18480291962623596,
+    0.18836422264575958
+   ],
+   "attempts": {
+    "right": 1,
+    "left": 1
+   },
+   "final": {
+    "red": [
+     0.2541,
+     -0.4782,
+     0.015
+    ],
+    "green": [
+     0.2542,
+     -0.1206,
+     0.015
+    ]
+   },
+   "category": "success",
+   "arm_proximity": {
+    "seed": 100193,
+    "success_tracker": true,
+    "steps_tracker": 332,
+    "min_dist_m": 0.109554,
+    "min_dist_is_lower_bound": true,
+    "min_hull_m": 0.109554,
+    "min_box_m": 0.15,
+    "min_surface_m": null,
+    "n_steps_lt1cm": 0,
+    "n_steps_lt3mm": 0,
+    "n_steps_interpenetration": 0,
+    "n_steps_box_overlap": 0,
+    "n_steps_hull_overlap": 0,
+    "n_surface_evals": 0,
+    "first_lt1cm_step": null,
+    "close_pairs": {},
+    "prox_time_s": 2.27,
+    "eval_seed": 100193,
+    "eval_success": true,
+    "eval_steps": 332
+   }
+  },
+  {
+   "seed": 100194,
+   "success": true,
+   "steps": 356,
+   "wall": 2.995821237564087,
+   "ever_grasp": {
+    "red": true,
+    "green": true
+   },
+   "max_red_bottom": 0.1118126637532767,
+   "events": [
+    [
+     2,
+     "sort: concurrent=False"
+    ],
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     84,
+     "right: descend"
+    ],
+    [
+     95,
+     "right: close"
+    ],
+    [
+     111,
+     "right: lift"
+    ],
+    [
+     136,
+     "right: picked red gripper=0.226 ok=True"
+    ],
+    [
+     136,
+     "left: pregrasp"
+    ],
+    [
+     218,
+     "left: descend"
+    ],
+    [
+     224,
+     "left: close"
+    ],
+    [
+     240,
+     "left: lift"
+    ],
+    [
+     264,
+     "left: picked green gripper=0.178 ok=True"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.08,
+    "green": 0.05
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.22633656859397888,
+    0.1776622235774994
+   ],
+   "attempts": {
+    "right": 1,
+    "left": 1
+   },
+   "final": {
+    "red": [
+     0.2541,
+     -0.4821,
+     0.015
+    ],
+    "green": [
+     0.2528,
+     -0.1191,
+     0.015
+    ]
+   },
+   "category": "success",
+   "arm_proximity": {
+    "seed": 100194,
+    "success_tracker": true,
+    "steps_tracker": 356,
+    "min_dist_m": 0.079781,
+    "min_dist_is_lower_bound": true,
+    "min_hull_m": 0.079781,
+    "min_box_m": 0.079781,
+    "min_surface_m": null,
+    "n_steps_lt1cm": 0,
+    "n_steps_lt3mm": 0,
+    "n_steps_interpenetration": 0,
+    "n_steps_box_overlap": 0,
+    "n_steps_hull_overlap": 0,
+    "n_surface_evals": 0,
+    "first_lt1cm_step": null,
+    "close_pairs": {},
+    "prox_time_s": 3.0,
+    "eval_seed": 100194,
+    "eval_success": true,
+    "eval_steps": 356
+   }
+  },
+  {
+   "seed": 100195,
+   "success": true,
+   "steps": 415,
+   "wall": 2.689875602722168,
+   "ever_grasp": {
+    "red": true,
+    "green": true
+   },
+   "max_red_bottom": 0.11129377358731841,
+   "events": [
+    [
+     2,
+     "sort: concurrent=False"
+    ],
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     84,
+     "right: descend"
+    ],
+    [
+     98,
+     "right: close"
+    ],
+    [
+     114,
+     "right: lift"
+    ],
+    [
+     139,
+     "right: picked red gripper=0.216 ok=True"
+    ],
+    [
+     139,
+     "left: pregrasp"
+    ],
+    [
+     219,
+     "left: descend"
+    ],
+    [
+     236,
+     "left: close"
+    ],
+    [
+     252,
+     "left: lift"
+    ],
+    [
+     276,
+     "left: picked green gripper=0.179 ok=True"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.07,
+    "green": 0.06
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.21618026494979858,
+    0.17902430891990662
+   ],
+   "attempts": {
+    "right": 1,
+    "left": 1
+   },
+   "final": {
+    "red": [
+     0.2545,
+     -0.4766,
+     0.015
+    ],
+    "green": [
+     0.251,
+     -0.1218,
+     0.015
+    ]
+   },
+   "category": "success",
+   "arm_proximity": {
+    "seed": 100195,
+    "success_tracker": true,
+    "steps_tracker": 415,
+    "min_dist_m": 0.122504,
+    "min_dist_is_lower_bound": true,
+    "min_hull_m": 0.122504,
+    "min_box_m": 0.146127,
+    "min_surface_m": null,
+    "n_steps_lt1cm": 0,
+    "n_steps_lt3mm": 0,
+    "n_steps_interpenetration": 0,
+    "n_steps_box_overlap": 0,
+    "n_steps_hull_overlap": 0,
+    "n_surface_evals": 0,
+    "first_lt1cm_step": null,
+    "close_pairs": {},
+    "prox_time_s": 2.69,
+    "eval_seed": 100195,
+    "eval_success": true,
+    "eval_steps": 415
+   }
+  },
+  {
+   "seed": 100196,
+   "success": true,
+   "steps": 379,
+   "wall": 3.0033531188964844,
+   "ever_grasp": {
+    "red": true,
+    "green": true
+   },
+   "max_red_bottom": 0.10324071659162803,
+   "events": [
+    [
+     2,
+     "sort: concurrent=False"
+    ],
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     80,
+     "right: descend"
+    ],
+    [
+     97,
+     "right: close"
+    ],
+    [
+     113,
+     "right: lift"
+    ],
+    [
+     137,
+     "right: picked red gripper=0.183 ok=True"
+    ],
+    [
+     137,
+     "left: pregrasp"
+    ],
+    [
+     219,
+     "left: descend"
+    ],
+    [
+     240,
+     "left: close"
+    ],
+    [
+     256,
+     "left: lift"
+    ],
+    [
+     281,
+     "left: picked green gripper=0.236 ok=True"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.08,
+    "green": 0.07
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.18264137208461761,
+    0.2357759326696396
+   ],
+   "attempts": {
+    "right": 1,
+    "left": 1
+   },
+   "final": {
+    "red": [
+     0.2537,
+     -0.4798,
+     0.015
+    ],
+    "green": [
+     0.2529,
+     -0.1161,
+     0.015
+    ]
+   },
+   "category": "success",
+   "arm_proximity": {
+    "seed": 100196,
+    "success_tracker": true,
+    "steps_tracker": 379,
+    "min_dist_m": 0.051575,
+    "min_dist_is_lower_bound": true,
+    "min_hull_m": 0.051575,
+    "min_box_m": 0.092232,
+    "min_surface_m": null,
+    "n_steps_lt1cm": 0,
+    "n_steps_lt3mm": 0,
+    "n_steps_interpenetration": 0,
+    "n_steps_box_overlap": 0,
+    "n_steps_hull_overlap": 0,
+    "n_surface_evals": 0,
+    "first_lt1cm_step": null,
+    "close_pairs": {},
+    "prox_time_s": 3.0,
+    "eval_seed": 100196,
+    "eval_success": true,
+    "eval_steps": 379
+   }
+  },
+  {
+   "seed": 100197,
+   "success": true,
+   "steps": 335,
+   "wall": 2.1010193824768066,
+   "ever_grasp": {
+    "red": true,
+    "green": true
+   },
+   "max_red_bottom": 0.10193528491813443,
+   "events": [
+    [
+     2,
+     "sort: concurrent=False"
+    ],
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     65,
+     "right: descend"
+    ],
+    [
+     86,
+     "right: close"
+    ],
+    [
+     102,
+     "right: lift"
+    ],
+    [
+     126,
+     "right: picked red gripper=0.192 ok=True"
+    ],
+    [
+     126,
+     "left: pregrasp"
+    ],
+    [
+     190,
+     "left: descend"
+    ],
+    [
+     211,
+     "left: close"
+    ],
+    [
+     227,
+     "left: lift"
+    ],
+    [
+     251,
+     "left: picked green gripper=0.195 ok=True"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.06,
+    "green": 0.08
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.19207262992858887,
+    0.195213183760643
+   ],
+   "attempts": {
+    "right": 1,
+    "left": 1
+   },
+   "final": {
+    "red": [
+     0.255,
+     -0.478,
+     0.015
+    ],
+    "green": [
+     0.2547,
+     -0.122,
+     0.015
+    ]
+   },
+   "category": "success",
+   "arm_proximity": {
+    "seed": 100197,
+    "success_tracker": true,
+    "steps_tracker": 335,
+    "min_dist_m": 0.074534,
+    "min_dist_is_lower_bound": true,
+    "min_hull_m": 0.074534,
+    "min_box_m": 0.139123,
+    "min_surface_m": null,
+    "n_steps_lt1cm": 0,
+    "n_steps_lt3mm": 0,
+    "n_steps_interpenetration": 0,
+    "n_steps_box_overlap": 0,
+    "n_steps_hull_overlap": 0,
+    "n_surface_evals": 0,
+    "first_lt1cm_step": null,
+    "close_pairs": {},
+    "prox_time_s": 2.1,
+    "eval_seed": 100197,
+    "eval_success": true,
+    "eval_steps": 335
+   }
+  },
+  {
+   "seed": 100198,
+   "success": true,
+   "steps": 343,
+   "wall": 2.251851797103882,
+   "ever_grasp": {
+    "red": true,
+    "green": true
+   },
+   "max_red_bottom": 0.1024111532495812,
+   "events": [
+    [
+     2,
+     "sort: concurrent=False"
+    ],
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     67,
+     "right: descend"
+    ],
+    [
+     88,
+     "right: close"
+    ],
+    [
+     104,
+     "right: lift"
+    ],
+    [
+     128,
+     "right: picked red gripper=0.190 ok=True"
+    ],
+    [
+     128,
+     "left: pregrasp"
+    ],
+    [
+     210,
+     "left: descend"
+    ],
+    [
+     221,
+     "left: close"
+    ],
+    [
+     237,
+     "left: lift"
+    ],
+    [
+     261,
+     "left: picked green gripper=0.190 ok=True"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.04,
+    "green": 0.04
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.19002746045589447,
+    0.1903083622455597
+   ],
+   "attempts": {
+    "right": 1,
+    "left": 1
+   },
+   "final": {
+    "red": [
+     0.2546,
+     -0.4794,
+     0.015
+    ],
+    "green": [
+     0.2542,
+     -0.122,
+     0.015
+    ]
+   },
+   "category": "success",
+   "arm_proximity": {
+    "seed": 100198,
+    "success_tracker": true,
+    "steps_tracker": 343,
+    "min_dist_m": 0.081819,
+    "min_dist_is_lower_bound": true,
+    "min_hull_m": 0.081819,
+    "min_box_m": 0.138652,
+    "min_surface_m": null,
+    "n_steps_lt1cm": 0,
+    "n_steps_lt3mm": 0,
+    "n_steps_interpenetration": 0,
+    "n_steps_box_overlap": 0,
+    "n_steps_hull_overlap": 0,
+    "n_surface_evals": 0,
+    "first_lt1cm_step": null,
+    "close_pairs": {},
+    "prox_time_s": 2.25,
+    "eval_seed": 100198,
+    "eval_success": true,
+    "eval_steps": 343
+   }
+  },
+  {
+   "seed": 100199,
+   "success": true,
+   "steps": 209,
+   "wall": 4.682422161102295,
+   "ever_grasp": {
+    "red": true,
+    "green": true
+   },
+   "max_red_bottom": 0.10360885952842694,
+   "events": [
+    [
+     2,
+     "sort: concurrent=True"
+    ],
+    [
+     2,
+     "right: pregrasp"
+    ],
+    [
+     2,
+     "left: pregrasp"
+    ],
+    [
+     70,
+     "right: descend"
+    ],
+    [
+     72,
+     "left: descend"
+    ],
+    [
+     91,
+     "right: close"
+    ],
+    [
+     93,
+     "left: close"
+    ],
+    [
+     107,
+     "right: lift"
+    ],
+    [
+     109,
+     "left: lift"
+    ],
+    [
+     131,
+     "right: picked red gripper=0.198 ok=True"
+    ],
+    [
+     133,
+     "left: picked green gripper=0.191 ok=True"
+    ]
+   ],
+   "front_err_cm": {
+    "red": 0.07,
+    "green": 0.08
+   },
+   "wrist": [],
+   "wrist_err_cm": [],
+   "grasp_q": [
+    0.19818753004074097,
+    0.19145038723945618
+   ],
+   "attempts": {
+    "right": 1,
+    "left": 1
+   },
+   "final": {
+    "red": [
+     0.2539,
+     -0.4784,
+     0.015
+    ],
+    "green": [
+     0.2542,
+     -0.1218,
+     0.015
+    ]
+   },
+   "category": "success",
+   "arm_proximity": {
+    "seed": 100199,
+    "success_tracker": true,
+    "steps_tracker": 209,
+    "min_dist_m": 7e-05,
+    "min_dist_is_lower_bound": false,
+    "min_hull_m": -0.019265,
+    "min_box_m": 0.039382,
+    "min_surface_m": 7e-05,
+    "n_steps_lt1cm": 79,
+    "n_steps_lt3mm": 68,
+    "n_steps_interpenetration": 66,
+    "n_steps_box_overlap": 0,
+    "n_steps_hull_overlap": 73,
+    "n_surface_evals": 85,
+    "first_lt1cm_step": 56,
+    "close_pairs": {
+     "left/gripper_link|right/gripper_link": 43,
+     "left/gripper_link|right/wrist_link": 36
+    },
+    "prox_time_s": 4.68,
+    "eval_seed": 100199,
+    "eval_success": true,
+    "eval_steps": 209
+   }
+  }
+ ]
+}

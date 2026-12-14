@@ -1,0 +1,32 @@
+{
+ "args": {
+  "method": "teacher",
+  "ckpt": null,
+  "n_exec": null,
+  "task": "sort",
+  "condition": "nominal",
+  "max_steps": null,
+  "sheets": [],
+  "sheet_every": 20,
+  "tag": "refine_sort_teacher_nominal"
+ },
+ "episodes": [
+  {
+   "seed": 100012,
+   "success": true,
+   "steps": 84,
+   "min_hull": -0.021595646704004153,
+   "min_surface": 5.06577159650668e-05,
+   "n_hull_lt1cm": 24,
+   "n_surf_lt1cm": 24,
+   "n_surf_lt3mm": 22,
+   "n_surf_lt1p5mm": 21,
+   "surf_pairs": {
+    "left/gripper_link|right/wrist_link": 14,
+    "left/gripper_link|right/gripper_link": 10
+   },
+   "time": 0.9477601051330566
+  }
+ ],
+ "wall_s": 1.771674394607544
+}
