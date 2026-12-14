@@ -57,6 +57,7 @@ class TrainConfig:
     chunk_decay: float = 0.0                 # w_k = exp(-decay k)
     state_noise: float = 0.0                 # Gaussian noise added to normalized proprio input (train only)
     recovery_noise_rad: float = 0.0          # perturb arm angles and adjust relative labels to keep absolute goals
+    real_loss_fraction: Optional[float] = None  # weight of the real-domain mean in mixed training
     log_every: int = 100
     save_every_epochs: int = 5
     # policy execution defaults written into the checkpoint
@@ -88,6 +89,18 @@ def recovery_sample(state, relative, noise, right_only, bounds=None):
     if right_only:
         noise[:, :6] = 0
     return state + noise, relative - noise[:, None]
+
+
+def action_loss(diff, weights, real, real_fraction=None):
+    """Average over supervised elements, optionally mixing independent domain means."""
+    numerator = (diff * weights).sum(dim=(1, 2))
+    mass = weights.expand_as(diff).sum(dim=(1, 2))
+    if real_fraction is None:
+        return numerator.sum() / mass.sum().clamp_min(1.)
+    total = torch.stack([(mass * domain).sum() for domain in (real, ~real)])
+    loss = torch.stack([(numerator * domain).sum() for domain in (real, ~real)]) / total.clamp_min(1.)
+    fractions = total.new_tensor([real_fraction, 1.-real_fraction]) * (total > 0)
+    return (loss * fractions).sum() / fractions.sum().clamp_min(1e-8)
 
 
 def load_checkpoint(path: str, map_location="cpu") -> Dict:
@@ -137,6 +150,8 @@ def train(cfg: TrainConfig) -> Dict:
     t_start = time.time()
     if not math.isfinite(cfg.recovery_noise_rad) or cfg.recovery_noise_rad < 0:
         raise ValueError("Expected nonnegative finite recovery noise")
+    if cfg.real_loss_fraction is not None and not 0 < cfg.real_loss_fraction < 1:
+        raise ValueError("Mixed real loss fraction must be between 0 and 1")
     torch.set_num_threads(cfg.num_threads)
     torch.manual_seed(cfg.seed)
     rng = np.random.default_rng(cfg.seed)
@@ -152,10 +167,17 @@ def train(cfg: TrainConfig) -> Dict:
     tr_idx, va_idx = ds.split_episodes(cfg.val_frac, seed=cfg.seed)
     if not len(tr_idx):
         raise ValueError("No training frames left after splitting episodes")
+    if cfg.real_loss_fraction is not None and (not ds.real[tr_idx].any() or ds.real[tr_idx].all()):
+        raise ValueError("Mixed training needs both real and simulated training windows")
     init = load_checkpoint(cfg.init_ckpt) if cfg.init_ckpt else None
     aux_dim = ds.aux.shape[1] if cfg.aux_weight > 0 else 0
     mcfg = dataclasses.replace(cfg.model, cameras=tuple(ds.cameras), image_size=tuple(ds.image_size), aux_dim=aux_dim)
     if init is not None:
+        if cfg.data.recording_bank:
+            prev = init["train_cfg"]
+            if (tuple(prev["data"].get("recording_bank", ())) != cfg.data.recording_bank
+                    or prev["seed"] != cfg.seed or prev["val_frac"] != cfg.val_frac):
+                raise ValueError("Parent and child use different validation groups")
         # architecture comes from the init checkpoint (must be compatible with the data)
         icfg = init["model_cfg"]
         mcfg = ModelConfig(**{k: (tuple(v) if isinstance(v, list) else v) for k, v in icfg.items()})
@@ -204,6 +226,9 @@ def train(cfg: TrainConfig) -> Dict:
         recovery_bounds = tuple(torch.tensor(x, dtype=torch.float32, device=device) for x in (*limits(), STEP))
     kw = torch.exp(-cfg.chunk_decay * torch.arange(K, dtype=torch.float32)).view(1, K, 1)
     meta = {"task": tasks[0] if len(tasks) == 1 else None,
+            "train_real_frames": int(ds.real[tr_idx].sum()), "val_real_frames": int(ds.real[va_idx].sum()),
+            "real_loss_fraction": cfg.real_loss_fraction,
+            "val_episode_seeds": [ds.ep_meta[i]["seed"] for i in np.unique(ds.ep_id[va_idx])],
             "unreachable_frames": int((~ds.reachable).sum()),
             "right_only": cfg.right_only, "joint_targets": cfg.data.joint_targets,
             "n_params": count_params(model), "frames": ds.num_frames, "train_frames": len(tr_idx), "val_frames": len(va_idx),
@@ -233,7 +258,7 @@ def train(cfg: TrainConfig) -> Dict:
         w = kw.to(tgt.device) * (torch.where(b["pad"], cfg.pad_weight, 1.0) * b["valid"].float()).unsqueeze(-1)
         active = slice(6, None) if cfg.right_only else slice(None)
         diff = _loss_fn(o["action"][..., active], tgt[..., active], cfg.loss)
-        l_act = (diff * w).sum() / w.expand_as(diff).sum().clamp_min(1.0)
+        l_act = action_loss(diff, w, b["real"], cfg.real_loss_fraction if train_mode else None)
         loss = l_act
         l_aux = torch.zeros((), device=tgt.device)
         if aux_dim and "aux" in o:
@@ -243,24 +268,31 @@ def train(cfg: TrainConfig) -> Dict:
             pred_abs = from_rel(norm.unnorm(o["action"][:, 0:1], "act"), observed)
             tgt_abs = from_rel(relative[:, 0:1], observed)
             err0 = (pred_abs[..., active] - tgt_abs[..., active]).abs().mean()
-        return loss, {"loss": loss.item(), "act": l_act.item(), "aux": l_aux.item(), "err0_rad": err0.item()}
+        metrics = {"loss": loss.item(), "act": l_act.item(), "aux": l_aux.item(), "err0_rad": err0.item()}
+        if not train_mode:
+            metrics["weight"] = w.sum().item()
+        return loss, metrics
 
     def run_val(mdl):
         if len(va_idx) == 0:
             return {}
         mdl.eval()
         agg: Dict[str, float] = {}
-        n = 0
+        n = mass = 0
         vidx = va_idx if len(va_idx) <= 4000 else np.random.default_rng(0).choice(va_idx, 4000, replace=False)
         with torch.no_grad():
             for b in ds.iterate(vidx, 256, False, rng, drop_last=False):
                 _, m = compute(to_dev(b), False, mdl)
                 bs = len(b["state"])
+                weight = m.pop("weight")
+                mass += weight
                 for k, v in m.items():
-                    agg[k] = agg.get(k, 0.0) + v * bs
+                    agg[k] = agg.get(k, 0.0) + v * (weight if k == "act" else bs)
                 n += bs
         mdl.train()
-        return {k: v / n for k, v in agg.items()}
+        val = {k: v / (mass if k == "act" else n) for k, v in agg.items()}
+        val["loss"] = val["act"] + cfg.aux_weight * val["aux"]
+        return val
 
     eval_model = copy.deepcopy(model) if ema is not None else model
     log = {"meta": meta, "train": [], "val": []}
@@ -280,14 +312,16 @@ def train(cfg: TrainConfig) -> Dict:
     run = {"loss": 0.0, "n": 0}
     t_ep = time.time()
     for epoch in range(cfg.epochs):
-        for b in ds.iterate(tr_idx, cfg.batch_size, True, rng):
+        mixed = cfg.real_loss_fraction is not None
+        order = ds.mixed_order(tr_idx, rng) if mixed else tr_idx
+        for b in ds.iterate(order, cfg.batch_size, not mixed, rng):
             for g in opt.param_groups:
                 g["lr"] = lr_at(step)
             try:
                 loss, m = compute(to_dev(b), True, model)
                 opt.zero_grad(set_to_none=True)
                 loss.backward()
-                gn = torch.nn.utils.clip_grad_norm_(model.parameters(), cfg.grad_clip)
+                gn = torch.nn.utils.clip_grad_norm_(model.parameters(), cfg.grad_clip, error_if_nonfinite=True)
                 opt.step()
             except torch.cuda.OutOfMemoryError:
                 if cfg.require_cuda:

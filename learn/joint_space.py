@@ -81,6 +81,33 @@ def reachable_targets(observations, targets):
     return np.all(np.abs(targets - observations) <= STEP + 1e-6, axis=1)
 
 
+def rollout_labels(states, expert, issued, task, *, bounds=None):
+    """Independent DAgger corrections anchored to what actually moved the arm.
+
+    A student step invalidates later labels in that chunk. The next query
+    starts at the student's last command, not an unexecuted expert proposal.
+    """
+    measured, expert, issued = map(_checked, (states, expert, issued))
+    if (measured.ndim != 2 or not len(measured) or measured.shape != expert.shape
+            or measured.shape != issued.shape or task not in ("lift", "stack", "sort")):
+        raise ValueError("Invalid DAgger trajectory")
+    lo, hi = bounds or limits()
+    active = slice(None) if task == "sort" else slice(6, None)
+    previous = np.concatenate([measured[:1], issued[:-1]])
+    invalid = (issued < lo-1e-6) | (issued > hi+1e-6) | (np.abs(issued-previous) > STEP+1e-6)
+    if invalid[:, active].any():
+        raise ValueError("Out-of-range or discontinuous issued DAgger commands")
+    q = project(measured, (lo, hi))
+    # Vectorized equivalent of issuing bounded_chunk(expert[t:t+1], ...)
+    # at each recorded observation, even after a student override.
+    target = np.clip(expert, measured - STEP, measured + STEP)
+    target = np.clip(np.clip(target, lo, hi), previous - STEP, previous + STEP)
+    if task != "sort":
+        q[:, :6] = INACTIVE
+        target[:, :6] = INACTIVE
+    return q, target.astype(np.float32)
+
+
 def corrected_episode(states, commands, task, *, use_motion, bounds=None):
     """Constrain a complete trajectory before creating overlapping windows."""
     states, commands = _checked(states), _checked(commands)

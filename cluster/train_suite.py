@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 from concurrent.futures import ProcessPoolExecutor
+from dataclasses import replace
 import multiprocessing as mp
 import os
 from pathlib import Path
@@ -154,9 +155,20 @@ class Suite:
         write_json(self.output / f"{name}_collection.json", result)
         return dest
 
+    def training_config(self, name, paths, **kwargs):
+        """One recipe for fitting, cache checks, downstream transfer and evaluation."""
+        cfg = parameters(self.task, paths, self.work / "models" / name, **kwargs)
+        if self.reset_bank is None:
+            return cfg
+        from cluster.calibrated import load_bank
+        bank = tuple(sorted(row["episode"] for row in load_bank(self.reset_bank, self.task)))
+        data = replace(cfg.data, recording_bank=bank, exclude_padding=True, executed_anchors=True)
+        return replace(cfg, data=data, pad_weight=0.,
+                       real_loss_fraction=.5 if name == "mixed144" else None)
+
     def fit(self, name, paths, **kwargs):
-        dest = self.work / "models" / name
-        cfg = parameters(self.task, paths, dest, **kwargs)
+        cfg = self.training_config(name, paths, **kwargs)
+        dest = Path(cfg.out_dir)
         trained = cached_training(cfg)
         if trained is None:
             trained = train_subprocess(cfg)
@@ -215,8 +227,8 @@ class Suite:
         sim = self.work / "sim"
         parent = self.work / "models/dagger2"
         prev = self.work / "models/dagger1/ckpt_last.pt"
-        parent_cfg = parameters(self.task, [sim / "servo", sim / "rollout1", sim / "rollout2"],
-                                parent, init=prev, epochs=8, lr=1.5e-4)
+        parent_cfg = self.training_config("dagger2", [sim / "servo", sim / "rollout1", sim / "rollout2"],
+                                          init=prev, epochs=8, lr=1.5e-4)
         if not (parent / "completed.json").is_file() or not cached_training(parent_cfg):
             raise ValueError("Missing verified DAgger parent from the same run")
         init = parent / "ckpt_last.pt"

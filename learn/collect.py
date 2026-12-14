@@ -175,6 +175,11 @@ def run_episode(job: Dict) -> Dict:
         elif actor == "mixture":
             if rng.uniform() < job["beta"]:
                 a = noisy if job["noise_in_mixture"] else a_exp
+                if _W["reset_bank"]:
+                    from learn.joint_space import bounded_chunk
+                    a = bounded_chunk(a[None], states[-1], _W["task"] != "sort",
+                                      previous=exec_acts[-1] if exec_acts else None,
+                                      bounds=student.bounds)[0]
                 # Do not resume an old student chunk after teacher intervention.
                 student.record_override(a)
             else:

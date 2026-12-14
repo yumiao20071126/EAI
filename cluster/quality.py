@@ -7,7 +7,7 @@ import numpy as np
 
 from cluster.real_profile import training_id
 from learn.common import DEFAULT_CAMERAS, decode_jpeg
-from learn.joint_space import STEP, corrected_episode, reachable_targets
+from learn.joint_space import STEP, corrected_episode, reachable_targets, rollout_labels
 
 
 def audit(cfg):
@@ -50,9 +50,19 @@ def audit(cfg):
             failed += int(not success)
             if cfg.actor in ("expert", "dart") and (not success or collision):
                 continue
-            q, u = corrected_episode(data["state"], data["expert_action"], cfg.task, use_motion=False)
-            if np.any(np.abs(np.diff(u, axis=0)) > STEP + 1e-6):
-                raise ValueError(f"Discontinuous supervision in {path}")
+            if cfg.actor in ("mixture", "student"):
+                q, u = rollout_labels(data["state"], data["expert_action"], data["action"], cfg.task)
+                src = data["src"]
+                if src.shape != (n,) or not np.isin(src, (0, 1)).all():
+                    raise ValueError(f"Invalid DAgger action sources in {path}")
+                sl = slice(None) if cfg.task == "sort" else slice(6, None)
+                if not cfg.noise_in_mixture and not np.allclose(
+                        u[src == 0, sl], data["action"][src == 0, sl], atol=1e-6, rtol=0):
+                    raise ValueError(f"Recorded teacher override differs from supervision in {path}")
+            else:
+                q, u = corrected_episode(data["state"], data["expert_action"], cfg.task, use_motion=False)
+                if np.any(np.abs(np.diff(u, axis=0)) > STEP + 1e-6):
+                    raise ValueError(f"Discontinuous supervision in {path}")
             frames += n
             masked += int((~reachable_targets(q, u)).sum())
             kept[source] += 1

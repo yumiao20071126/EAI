@@ -12,6 +12,8 @@ Sample i = frame t of some episode:
 from __future__ import annotations
 
 import dataclasses
+import hashlib
+import json
 import math
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -92,6 +94,11 @@ class DataConfig:
     # Existing runs retain their original conventions. Corrections are
     # episode-local and applied before both normalization and chunk assembly.
     joint_targets: Literal["original", "bounded", "motion"] = "original"
+    # Full training bank (including IDs whose synthetic attempts were filtered).
+    # Same IDs across warm starts keep a recording and all its variants together.
+    recording_bank: Tuple[int, ...] = ()
+    exclude_padding: bool = False
+    executed_anchors: bool = False
     image_size: Optional[Tuple[int, int]] = None  # resize stored images to this (None = as stored)
     drop_failed_demos: bool = True               # drop unsuccessful episodes collected by expert/dart actors
     drop_failed_all: bool = False                # drop ALL unsuccessful episodes (not recommended for DAgger)
@@ -113,6 +120,8 @@ class DataConfig:
 class ChunkDataset:
     def __init__(self, dirs: Sequence[str], cfg: DataConfig = DataConfig(), verbose: bool = True):
         self.cfg = cfg
+        if cfg.executed_anchors and (cfg.joint_targets == "original" or cfg.chunk_target != "mask_student"):
+            raise ValueError("Executed anchors require bounded targets and student-window masking")
         if cfg.joint_targets != "original" and cfg.chunk_target == "integrated":
             raise ValueError("Integrated deltas bypass the bounded absolute trajectory")
         files: List[Path] = []
@@ -163,18 +172,32 @@ class ChunkDataset:
                 if not np.isfinite(st).all() or not np.isfinite(ea).all():
                     raise ValueError(f"Non-finite observations or labels in {f}")
                 if cfg.joint_targets != "original":
-                    from learn.joint_space import corrected_episode
+                    from learn.joint_space import corrected_episode, rollout_labels
                     if cfg.joint_targets not in ("bounded", "motion"):
                         raise ValueError("Unknown joint target representation")
-                    st, ea = corrected_episode(st, ea, str(z["task"]),
-                                               use_motion=actor == "real" and cfg.joint_targets == "motion")
+                    if cfg.executed_anchors and actor in ("student", "mixture"):
+                        if "src" not in z or "action" not in z:
+                            raise ValueError(f"Missing DAgger execution history in {f}")
+                        st, ea = rollout_labels(st, ea, z["action"], str(z["task"]))
+                    else:
+                        st, ea = corrected_episode(st, ea, str(z["task"]),
+                                                   use_motion=actor == "real" and cfg.joint_targets == "motion")
                 src = z["src"].astype(np.int64) if "src" in z else np.zeros(T, np.int64)
                 aux = self._select_aux(z, T)
                 task = str(z["task"])
-                if task not in TASKS or src.shape != (T,):
+                if task not in TASKS or src.shape != (T,) or not np.isin(src, (0, 1)).all():
                     raise ValueError(f"Invalid task or source flags in {f}")
+                recording = int(z["seed"]) if actor == "real" else None
+                if cfg.recording_bank and actor != "real":
+                    domain = json.loads(str(z["domain_json"]))
+                    if domain["source"] == "recorded":
+                        recording = domain["episode"]
+                        if type(recording) is not int:
+                            raise ValueError(f"Missing source episode in {f}")
+                if cfg.recording_bank and recording is not None and recording not in cfg.recording_bank:
+                    raise ValueError(f"Recording {recording} outside the training bank in {f}")
                 self.ep_meta.append({"file": str(f), "T": T, "success": succ, "actor": actor, "task": task,
-                                     "seed": int(z["seed"])})
+                                     "seed": int(z["seed"]), "recording": recording})
             e = len(self.ep_imgs)
             self.ep_imgs.append(imgs)
             states.append(st)
@@ -198,6 +221,7 @@ class ChunkDataset:
             self.reachable = reachable_targets(self.states, self.actions)
         self.aux = np.concatenate(auxs) if auxs[0] is not None else np.zeros((len(self.states), 0), np.float32)
         self.ep_id = np.concatenate(ep_ids)
+        self.real = np.array([e["actor"] == "real" for e in self.ep_meta], dtype=bool)[self.ep_id]
         self.t = np.concatenate(ts)
         self.task = np.concatenate(tasks)
         self.ep_len = np.asarray(lens)
@@ -287,6 +311,8 @@ class ChunkDataset:
     def loss_mask(self, idx: np.ndarray) -> np.ndarray:
         """bool [B,K]: True = element is a valid training target (padding handled separately)."""
         valid = self.reachable[self.chunk_idx[idx]]
+        if self.cfg.exclude_padding:
+            valid &= ~self.pad[idx]
         if self.cfg.chunk_target == "mask_student":
             valid &= ~self.student_win[idx]
         return valid
@@ -296,11 +322,27 @@ class ChunkDataset:
         if len(idx) > max_samples:
             idx = np.random.default_rng(0).choice(idx, max_samples, replace=False)
         rel = self.rel_targets(idx)
-        mask = self.loss_mask(idx) if self.cfg.joint_targets != "original" else None
+        mask = self.loss_mask(idx) if self.cfg.joint_targets != "original" or self.cfg.exclude_padding else None
         return Normalizer.compute(self.states[idx], rel, self.aux[idx] if self.aux.shape[1] else None, valid=mask)
 
     def split_episodes(self, val_frac: float = 0.05, seed: int = 0, min_val: int = 1) -> Tuple[np.ndarray, np.ndarray]:
         """Return (train_sample_idx, val_sample_idx) split by episode."""
+        if self.cfg.recording_bank:
+            if not 0 <= val_frac < 1:
+                raise ValueError("Expected 0 <= val_frac < 1")
+            bank = sorted(set(self.cfg.recording_bank))
+            n = min(len(bank)-1, max(min_val, round(len(bank) * val_frac))) if val_frac else 0
+            val_records = set(np.random.default_rng(seed).permutation(bank)[:n].tolist())
+            def is_validation(meta):
+                if meta["recording"] is not None:
+                    return meta["recording"] in val_records
+                # A stable assignment for unpaired HOME and V2 simulator seeds,
+                # independent of the number/order of successful episodes.
+                key = f"{seed}:{meta['task']}:sim:{meta['seed']}".encode()
+                return int.from_bytes(hashlib.sha256(key).digest()[:8], "big") < val_frac * 2**64
+            flags = np.array([is_validation(m) for m in self.ep_meta], dtype=bool)
+            is_val = flags[self.ep_id[self.sample_idx]]
+            return self.sample_idx[~is_val], self.sample_idx[is_val]
         n_ep = len(self.ep_len)
         n_val = 0 if val_frac <= 0 else max(min_val, int(round(n_ep * val_frac)))
         n_val = min(n_val, n_ep - 1)
@@ -333,9 +375,25 @@ class ChunkDataset:
             "target": torch.from_numpy(self.rel_targets(idx)),
             "pad": torch.from_numpy(self.pad[idx]),
             "valid": torch.from_numpy(self.loss_mask(idx)),
+            "real": torch.from_numpy(self.real[idx]),
             "aux": torch.from_numpy(self.aux[idx]),
             "task": torch.from_numpy(self.task[idx]),
         }
+
+    def mixed_order(self, idx, rng):
+        """Interleave independently shuffled real and sim frames without duplicating examples."""
+        idx = np.asarray(idx)
+        real = self.real[idx]
+        if not real.any() or real.all():
+            raise ValueError("Mixed training needs both real and simulated training windows")
+        size = len(idx)
+        # Random phase avoids preferentially placing one source in a dropped tail.
+        ranks = (np.arange(size + 1) * int(real.sum()) + rng.integers(size)) // size
+        slots = np.diff(ranks).astype(bool)
+        order = np.empty_like(idx)
+        order[slots] = rng.permutation(idx[real])
+        order[~slots] = rng.permutation(idx[~real])
+        return order
 
     def iterate(self, idx: np.ndarray, batch_size: int, shuffle: bool, rng: np.random.Generator, drop_last: bool = True,
                 prefetch: int = 3):

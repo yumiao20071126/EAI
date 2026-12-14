@@ -5,7 +5,7 @@ import argparse
 import os
 from pathlib import Path
 
-from cluster.train_suite import LOW, TASKS, Suite, parameters
+from cluster.train_suite import LOW, TASKS, Suite
 from learn.common import setup_env_vars
 from learn.joint_space import PROTOCOL
 from learn.provenance import cached_training
@@ -37,7 +37,7 @@ def recipe(suite, name):
 def verified(suite, name):
     paths, options = recipe(suite, name)
     folder = suite.work / "models" / name
-    cfg = parameters(suite.task, paths, folder, **options)
+    cfg = suite.training_config(name, paths, **options)
     if not (folder / "completed.json").is_file() or not cached_training(cfg):
         raise RuntimeError(f"Expected verified {name} weights for {suite.task}")
     return folder / "ckpt_last.pt"
