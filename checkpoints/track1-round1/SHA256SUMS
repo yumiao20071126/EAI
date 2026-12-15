@@ -1,0 +1,5 @@
+53752660fc354bfaee45479a0b030845988db2c71c966b1ea41041a4e4a553ac  checkpoints/track1-round1/dagger2/lift/ckpt_last.pt
+5a55b7b3221c4308fa55602871775965a381186c13c2112667bafc0ea6f8886b  checkpoints/track1-round1/dagger2/stack/ckpt_last.pt
+d55a375c64ebb6dc87644e0bc378e78e217f34c59fed17457eea011ef267c498  checkpoints/track1-round1/mixed144/lift/ckpt_last.pt
+b4e25c08ec04973a09dfa045ce2eb8fec86d2c243de5d5ebe3f9622c0d9d4cfc  checkpoints/track1-round1/mixed144/sort/ckpt_last.pt
+896023bf648ab197453f68f63003e17e467ea3d2996b022b5e61287a5052c9d0  checkpoints/track1-round1/mixed144/stack/ckpt_last.pt
