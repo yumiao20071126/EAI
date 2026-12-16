@@ -1,0 +1,27 @@
+{
+  "code": "2194224289a858af1497efb1397ab98db64d3f7adc1a25e2c2754ce9a5ac0eca",
+  "dataset_sha256": "a5fdbe5774d60cdd3e1e1791410e44f163126ab122407b45e706768b72ad71b8",
+  "git": "ea233e44114af924975a1ad7a552ef4d7347dbf1",
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition, 595.112.07",
+  "packages": {
+    "av": "19.1.0",
+    "cv2": "4.11.0",
+    "gymnasium": "1.4.0",
+    "matplotlib": "3.11.2",
+    "mujoco": "4.0.1",
+    "numpy": "2.5.3",
+    "pillow": "13.0.0",
+    "pyarrow": "26.0.1",
+    "scipy": "1.18.1",
+    "torch": "2.14.0+cu130"
+  },
+  "platform": "linux",
+  "python": "3.12.16",
+  "scripts": {
+    "frozen.py": "79aa772d029c37a95ee3a26f15e1bfb17329b0279808aca778aaf11053e85648",
+    "label_audit.py": "f3d7e470a776b5f76665b35c5ccbd07d9dba8b17531d61e4c8637868bce5d97f",
+    "matched.py": "cb8ec2cbe699f354bfea3f538fd6e81283ed4afc80b8700711104e69eece2f15",
+    "run.py": "cd8c3fea31d4bdff6daa2f5c1c233b75e376527b9bd9ff352f45a56bab9cc964"
+  },
+  "task_suite": "real-start-v1"
+}

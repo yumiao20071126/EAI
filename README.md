@@ -8,6 +8,12 @@ Track 1 · 双臂 SO-101
 
 独立策略优先选 Lift、Stack 的 `dagger2` 和 Sort 的 `mixed144`。V2 Hybrid 三项均用 `mixed144`，备用视觉 IK 无需权重。两种控制模式各通过 300/300 次**虚拟控制台仿真**，实体机械臂尚待验证。
 
+## 第二批校准实验（2026-12-16）
+
+[实验结果与对照图](results/track1-round2/README.md) · [19 份实验权重](checkpoints/track1-round2/README.md) · [2,650 局记录](results/track1-round2/episodes.csv) · [复现步骤](exp/mortis/README.md)
+
+用课程录像校准仿真起点后，两批 Hybrid 在虚拟控制台都通过 300/300 局。独立分拣模型在另 50 个强扰动场景中，第一批成功 17 次，第二批成功 3 次。现场联调继续选第一批。堆叠实验固定更新 1,950 步，纯录像微调完成 0/150 次，仿真与录像混训完成 79/150 次。
+
 ## 实验与部署资料
 
 - [零分诊断与微调对照](docs/zero-score-analysis.md) · [Sort 修复和补跑说明](docs/sort-repair.md)
